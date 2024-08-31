@@ -36,7 +36,7 @@ The following step should be performed by every student in the team, including t
    | Student  | Full Name            | SFSU Email            | GitHub Username      | Discord Username      |  Role(s)  | Contract Signed (Yes or No) |
    |:--------:|:--------------------:|:---------------------:|:--------------------:|:---------------------:|:---------:|:---------------------------:|
    |    #1    |                      |                       |                      |                       | Team-lead |             No              |
-   |    #2    |                      |                       |                      |                       |           |             No              |
+   |    #2    |Marko Tanjuakio       |  923425409@sfsu.edu   |   SticksForArms      |  StickInAHotdog       |           |             Yes             |
    |    #3    |                      |                       |                      |                       |           |             No              |
    |    #4    |                      |                       |                      |                       |           |             No              |
    |    #5    |                      |                       |                      |                       |           |             No              |
