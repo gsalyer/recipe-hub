@@ -39,7 +39,7 @@ The following step should be performed by every student in the team, including t
    |    #2    |Marko Tanjuakio       |  923425409@sfsu.edu   |   SticksForArms      |  StickInAHotdog       |           |             Yes             |
    |    #3    |    Arye Oskotsky                  | 922523027@sfsu.edu                      |          OskoPoland            |       Clartye                |           |             Yes              |
    |    #4    | Adrian Jimenez   |ajimenez35@sfsu.edu   | Keyroguepuma    | keyroguepuma                |           |             Yes              |
-   |    #5    |                      |                       |                      |                       |           |             No              |
+   |    #5    | Edwin Wu             | 921988688@sfsu.edu    | swurlybox            | swurlybox             |           |             Yes             |
    |    #6    |                      |                       |                      |                       |           |             No              |
    |    #7    |                      |                       |                      |                       |           |             No              |
 
