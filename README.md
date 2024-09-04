@@ -38,7 +38,7 @@ The following step should be performed by every student in the team, including t
    |    #1    |Arvin Ghanizadeh                      |  aghanizadeh@sfsu.edu                     |arvinghanizadeh                      |Roro5194                       | Team-lead |             Yes              |
    |    #2    |Marko Tanjuakio       |  923425409@sfsu.edu   |   SticksForArms      |  StickInAHotdog       |           |             Yes             |
    |    #3    |    Arye Oskotsky                  | 922523027@sfsu.edu                      |          OskoPoland            |       Clartye                |           |             Yes              |
-   |    #4    |                      |                       |                      |                       |           |             No              |
+   |    #4    | Adrian Jimenez   |ajimenez35@sfsu.edu   | Keyroguepuma    | keyroguepuma                |           |             Yes              |
    |    #5    |                      |                       |                      |                       |           |             No              |
    |    #6    |                      |                       |                      |                       |           |             No              |
    |    #7    |                      |                       |                      |                       |           |             No              |
