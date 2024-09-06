@@ -40,7 +40,7 @@ The following step should be performed by every student in the team, including t
    |    #3    |    Arye Oskotsky                  | 922523027@sfsu.edu                      |          OskoPoland            |       Clartye                |           |             Yes              |
    |    #4    | Adrian Jimenez   |ajimenez35@sfsu.edu   | Keyroguepuma    | keyroguepuma                |           |             Yes              |
    |    #5    | Edwin Wu             | 921988688@sfsu.edu    | swurlybox            | swurlybox             |           |             Yes             |
-   |    #6    |                      |                       |                      |                       |           |             No              |
+   |    #6    |Jaime Garcia                      |jgarcia72@mail.sfsu.edu                       |JaimeG2504                      |jaimegm2504                       |           |             Yes              |
    |    #7    |                      |                       |                      |                       |           |             No              |
 
    - A role, in this course, indicates the main responsibility each student will handle, but **EVERY STUDENT** must 
