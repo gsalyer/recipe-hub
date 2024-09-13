@@ -41,7 +41,7 @@ The following step should be performed by every student in the team, including t
    |    #4    | Adrian Jimenez   |ajimenez35@sfsu.edu   | Keyroguepuma    | keyroguepuma                |           |             Yes              |
    |    #5    | Edwin Wu             | 921988688@sfsu.edu    | swurlybox            | swurlybox             |           |             Yes             |
    |    #6    |Jaime Garcia                      |jgarcia72@mail.sfsu.edu                       |JaimeG2504                      |jaimegm2504                       |           |             Yes              |
-   |    #7    |                      |                       |                      |                       |           |             No              |
+   |    #7    | Garrett Salyer                     | gsalyer@sfsu.edu                      | gsalyer                     | syblix                      | Software Architect          |             Yes              |
 
    - A role, in this course, indicates the main responsibility each student will handle, but **EVERY STUDENT** must 
      contribute to **ALL** aspects of the project and documentation for this course.
