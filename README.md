@@ -38,8 +38,8 @@ The following step should be performed by every student in the team, including t
    |    #1    |Arvin Ghanizadeh                      |  aghanizadeh@sfsu.edu                     |arvinghanizadeh                      |Roro5194                       | Team-lead |             Yes              |
    |    #2    |Marko Tanjuakio       |  923425409@sfsu.edu   |   SticksForArms      |  StickInAHotdog       | Github Master |             Yes             |
    |    #3    |    Arye Oskotsky                  | 922523027@sfsu.edu                      |          OskoPoland            |       Clartye                | Technical Writer |             Yes              |
-   |    #4    | Adrian Jimenez   |ajimenez35@sfsu.edu   | Keyroguepuma    | keyroguepuma                | Backend Lead |             Yes              |
-   |    #5    | Edwin Wu             | 921988688@sfsu.edu    | swurlybox            | swurlybox             |           |             Yes             |
+   |    #4    | Adrian Jimenez   |ajimenez35@sfsu.edu   | Keyroguepuma    | keyroguepuma                | Database Admin |             Yes              |
+   |    #5    | Edwin Wu             | 921988688@sfsu.edu    | swurlybox            | swurlybox             | Backend Lead |             Yes             |
    |    #6    |Jaime Garcia                      |jgarcia72@mail.sfsu.edu                       |JaimeG2504                      |jaimegm2504                       | Frontend Lead |             Yes              |
    |    #7    | Garrett Salyer                     | gsalyer@sfsu.edu                      | gsalyer                     | syblix                      | Software Architect          |             Yes              |
 
