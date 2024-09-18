@@ -16,9 +16,9 @@ up to date with the latest information.
 
   - | **Item**               | **Credentials**                                      |
     |------------------------|------------------------------------------------------|
-    | **Website URL**        | (Public IP) 54.177.160.13 (Private IP) 172.31.21.148     |
+    | **Website URL**        | http://54.177.160.13:3000/     |
     | **SSH URL**            | ec2-54-177-160-13.us-west-1.compute.amazonaws.com                                     |
-    | **SSH Username**       | None                             |
+    | **SSH Username**       | ec2-user                             |
     | **SSH Password/Key**   | CSC648PemKey.pem                           |
     | **Database URL**       | database-test1.c7sguwa00v51.us-west-1.rds.amazonaws.com                              |
     | **Database Username**  | admin                        |
@@ -63,6 +63,8 @@ up to date with the latest information.
   - Instructions on how to securely store, retrieve, and rotate API keys and other sensitive secrets.
   - Includes guidance on using vaults or environment variables for enhanced security.
 
+  - No API Keys or Secrets yet. Team has yet to gain knowledge in this field.
+
 
 ## Security Guidelines
 
@@ -70,13 +72,20 @@ up to date with the latest information.
   - Ensure that only authorized personnel have access to the credentials in this folder.
   - Regularly review and update access permissions to maintain security.
 
+  - Only those with Github access to this repository will have access to the credentials in this folder
+  - Access permissions will be regularly reviewed on a weekly basis.
+
 - **Key Rotation**
   - Follow the recommended practices for rotating SSH keys, API keys, and other sensitive credentials.
   - Update the documentation in this folder whenever changes are made.
 
+  - Sensitive Credentials such as SSH keys and API keys will remain permanent unless there is a need to change keys. Old keys will be deprecated, and subsequent access to SSH or APIs will require new key pairs to be generated.
+
 - **Incident Reporting**
   - Report any suspicious activity or potential security breaches immediately.
   - Follow the company's incident response procedures as outlined in the security policy.
+
+  - Any suspicious activity will be reported to the whole team, and the team will investigate the security breach and make security patches to prevent further security breaches.
 
 ## Contact Information
 
