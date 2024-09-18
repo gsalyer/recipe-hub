@@ -25,24 +25,30 @@ up to date with the latest information.
     | **Database Password**  | TeamPhyveT5                        |
 
 
-  1) Download the PEM file located in the applications/credentials folder of the Git Repo. This is the key that will be needed to SSH access into the cloud server.
+  1. Download the PEM file located in the applications/credentials folder of the Git Repo. This is the key that will be needed to SSH access into the cloud server.
 
-  2) Change the permissions of the PEM file to read only. (2 methods)
+  2. Change the permissions of the PEM file to read only. (2 methods)
     - For Linux/Mac Terminal: chmod 400 {PEM_filename}
     - For Windows: Use the GUI method
       - In the File Explorer, navigate to where the PEM file is located in your file system.
+      
       - Right click on the PEM file and Select Properties. This will open a window containing information about the file.
+      
       - Navigate to the Security tab and disable inheritance. Then remove all users from the permission entries table (except the current user). If you end up removing all users, add yourself back into the permission entry table, giving yourself Read access.
+      
       - Edit the current user to only have read access.
 
-  3) Attempt to SSH into the cloud server.
+  3. Attempt to SSH into the cloud server.
     - Navigate to the folder containing the PEM file.
+
     - Obtain the DNS IPv4 endpoint for the Cloud Server Instance. Since the DNS endpoint is randomized on reinitialization of the Cloud Server Instance, you may have to ask the software engineering team for the new DNS endpoint. Or if you have access to the instance on AWS, you may copy the Public IPv4 DNS address in the Instance Details. Try the endpoint detailed in the credentials folder.
+
     - Type in the following command into the terminal, replacing the PEM file and the IPv4 address placeholders with their respective strings. The Public IPv4 DNS changes, so check before connecting.
+
     - ssh -i {PEM_filename_including_extension} ec2-user@{IPv4_address}
     - Example: ssh -i CSC648PemKey.pem ec2-user@ec2-54-177-160-13.us-west-1.compute.amazonaws.com
 
-  4) Confirm any messages printed by the terminal by either entering ‘y’ or ‘Enter’. If successful you will now have SSH Access to the cloud server! If you have any issues, questions, or concerns, contact the software engineering team.
+  4. Confirm any messages printed by the terminal by either entering ‘y’ or ‘Enter’. If successful you will now have SSH Access to the cloud server! If you have any issues, questions, or concerns, contact the software engineering team.
 
 
 - **SSH Access to Database**
