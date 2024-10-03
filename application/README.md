@@ -28,7 +28,20 @@ Oh, and if you see a file doing something unique… it’s not a bug, it’s a f
 
 ---
 
+RecipeHub Project Overview <a name="Overview"></a>
 
+    RecipeHub is a social website designed for users to quickly and easily upload, organize, and collaborate on recipes.
 
+---
 
+Features <a name="Features"></a>
 
+    RecipeHub Features go here :)
+
+---
+
+Installation <a name="Installation"></a>
+
+    To install RecipeHub simply clone the repository. Once cloned navigate to the root folder and type the following in order:
+    1. npm i (to install all dependencies)
+    2. npm run dev (to run the program)

@@ -1,37 +1,82 @@
 //Main driver or entry point for our node/express server.
-import express, {Express, Request, Response} from "express";
-import path from 'path';
-const handlebars = require('express-handlebars'); //Typescript format import
-                                                  //does not work for handlebars
+import express, { Express, Request, Response } from "express";
+import path from "path";
+import session from "express-session";
+
+// Typescript import format does not work for the following
+const mysqlStore = require("express-mysql-session");
+const handlebars = require("express-handlebars");
 
 // TODO: Convert basic port setup to .dotenv instead of static
 const port = 3000;
 
-console.log(__dirname)
-const app : Express = express();
+console.log(__dirname);
 
-app.engine('hbs', handlebars.engine({
-  layoutsDir: path.join(__dirname,"views/layout"),
-  partialsDir: path.join(__dirname, 'views/partials'),
-  extname: '.hbs',
-  defaultLayout: 'layout',
-})
+// Application obj setup
+const app: Express = express();
+// const sessionStorage = new mysqlStore({} /*require(db configuration file)*/);
+
+// Handbars application setup
+app.engine(
+  "hbs",
+  handlebars.engine({
+    layoutsDir: path.join(__dirname, "views/layout"),
+    partialsDir: path.join(__dirname, "views/partials"),
+    extname: ".hbs",
+    defaultLayout: "layout",
+  })
 );
 
-app.set('view engine', 'hbs');
-app.set('views', './views');
+// Session setup - unfinished requires sessionStorage to have a db configuration
+// app.use(
+//   session({
+//     /* key equiv here*/
+//     secret: "temp key",
+//     store: sessionStorage,
+//     resave: false,
+//     saveUninitialized: false,
+//     cookie: {
+//       secure: false,
+//       maxAge: 1000 * 60 * 60 * 2, //2 hour sessions
+//     },
+//   })
+// );
 
-app.set('views', path.join(__dirname, 'views'));
-app.use(express.static(path.join(__dirname, '../public')));
+app.set("view engine", "hbs");
+app.set("views", "./views");
 
+app.set("views", path.join(__dirname, "views"));
+app.use(express.static(path.join(__dirname, "../public")));
 
-
-
-app.get('/', (req : Request, res : Response) => {
+app.get("/", (req: Request, res: Response) => {
   //render about page
-  res.render('about',{title: 'About Me'});
-})
+  res.render("about", { title: "About Me" });
+});
 
 app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`)
-})
+  console.log(`Example app listening on port ${port}`);
+});
+
+// HTML Error rout
+app.use(
+  (
+    err: {
+      [x: string]: number;
+      message: any;
+    },
+    req: any,
+    res: {
+      [x: string]: any;
+      locals: { message: any; error: any };
+    },
+    next: any
+  ) => {
+    res.locals.message = err.message;
+    res.locals.error = err;
+    console.log(err);
+    res.status(err.status || 500);
+    res.render("error");
+  }
+);
+
+module.exports = app;
