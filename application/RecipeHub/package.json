@@ -17,6 +17,9 @@
     "ts-node": "^10.9.2"
   },
   "dependencies": {
-    "@types/express": "^5.0.0"
+    "@types/express": "^5.0.0",
+    "@types/mysql2": "github:types/mysql2",
+    "aws-ssl-profiles": "^1.1.2",
+    "mysql2-promise": "^0.1.4"
   }
 }
