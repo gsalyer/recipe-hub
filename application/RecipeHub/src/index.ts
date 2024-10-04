@@ -1,10 +1,13 @@
 //Main driver or entry point for our node/express server.
-import express, { Express, Request, Response } from "express";
-import path from "path";
-import session from "express-session";
+import express, { Express, Request, Response } from 'express';
+import path from 'path';
+// import MySQLStore from 'express-mysql-session';
+// requires js import otherwise the MySqlStore() argument wont take pool
+import session from 'express-session';
+const MySQLStore = require('express-mysql-session')(session) 
+import pool from './conf/dbsetup';
 
 // Typescript import format does not work for the following
-const mysqlStore = require("express-mysql-session");
 const handlebars = require("express-handlebars");
 
 // TODO: Convert basic port setup to .dotenv instead of static
@@ -14,7 +17,7 @@ console.log(__dirname);
 
 // Application obj setup
 const app: Express = express();
-// const sessionStorage = new mysqlStore({} /*require(db configuration file)*/);
+const sessionStorage = new MySQLStore({}, pool)
 
 // Handbars application setup
 app.engine(
@@ -27,20 +30,22 @@ app.engine(
   })
 );
 
-// Session setup - unfinished requires sessionStorage to have a db configuration
-// app.use(
-//   session({
-//     /* key equiv here*/
-//     secret: "temp key",
-//     store: sessionStorage,
-//     resave: false,
-//     saveUninitialized: false,
-//     cookie: {
-//       secure: false,
-//       maxAge: 1000 * 60 * 60 * 2, //2 hour sessions
-//     },
-//   })
-// );
+const appSession  = session({
+  secret: 'tempsecret',
+  store: sessionStorage,
+  resave: false,
+  saveUninitialized: false,
+  // cookie stores session information
+  //   - on login we call req.session.save() => push information into the session
+  //     which is stored in the browser memory
+  //   - once saved then middleware can access session info to determine whether 
+  //     a user is logged 
+  cookie: {
+    secure: false, //Eventually set to true for HTTPS connections
+    maxAge: 1000 * 60 * 60 * 2, //2 hour sessions in milliseconds
+  }
+});
+app.use(appSession);
 
 app.set("view engine", "hbs");
 app.set("views", "./views");
@@ -54,7 +59,8 @@ app.get("/", (req: Request, res: Response) => {
 });
 
 app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`);
+  console.log(`Example app listening on port ${port} 
+  @ http://localhost:${port}`);
 });
 
 // HTML Error rout

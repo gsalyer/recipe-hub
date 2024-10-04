@@ -11,6 +11,7 @@
   "license": "ISC",
   "description": "",
   "devDependencies": {
+    "@types/node": "^22.7.4",
     "express": "^4.21.0",
     "express-handlebars": "^8.0.1",
     "nodemon": "^3.1.7",
@@ -18,8 +19,12 @@
   },
   "dependencies": {
     "@types/express": "^5.0.0",
+    "@types/express-mysql-session": "^3.0.6",
     "@types/mysql2": "github:types/mysql2",
     "aws-ssl-profiles": "^1.1.2",
+    "express-mysql-session": "^3.0.3",
+    "express-session": "^1.18.0",
+    "mysql2": "^3.11.3",
     "mysql2-promise": "^0.1.4"
   }
 }

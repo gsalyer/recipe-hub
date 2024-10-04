@@ -1,9 +1,9 @@
 // Setup Database connection
-import mysql from 'mysql2/promise';
+import {Pool, createPool} from 'mysql2';
 import awsCaBundle from 'aws-ssl-profiles';
 
 // Setup DB connection pool - splits single DB thread into multiple local threads
-const pool = mysql.createPool({
+const pool : Pool = createPool({
     // RDS Link
     host: process.env.AWS_RDS_LINK,
     // RDS SSL Requirement
@@ -17,4 +17,4 @@ const pool = mysql.createPool({
     keepAliveInitialDelay: 0,
 });
 
-export = pool;
+export default pool;
