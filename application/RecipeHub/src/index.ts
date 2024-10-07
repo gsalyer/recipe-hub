@@ -5,7 +5,7 @@ import path from 'path';
 // requires js import otherwise the MySqlStore() argument wont take pool
 import session from 'express-session';
 const MySQLStore = require('express-mysql-session')(session) 
-import { AppDataSource } from './data-source';
+import { AppDataSource } from './dataSource';
 
 // Typescript import format does not work for the following
 const handlebars = require("express-handlebars");

@@ -1,5 +1,5 @@
 import { error } from "console";
-import { AppDataSource } from "./data-source"
+import { AppDataSource } from "./dataSource"
 import { RegisteredUser } from "./entity/User"
 
 async function dbtest() {
