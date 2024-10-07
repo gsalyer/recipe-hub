@@ -2,7 +2,7 @@ import "reflect-metadata"
 import { DataSource } from "typeorm"
 import { RegisteredUser } from './entity/User'
 
-export const AppDataSource = new DataSource({
+const AppDataSource = new DataSource({
     type: "mysql",
     host: "localhost",
     port: 3306,
@@ -15,3 +15,11 @@ export const AppDataSource = new DataSource({
     migrations: [],
     subscribers: [],
 })
+
+AppDataSource.initialize().then(() => {
+    console.log('Database has connected');
+}).then((err) => {
+    console.error(err)
+})
+
+export { AppDataSource }
