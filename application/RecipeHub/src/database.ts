@@ -6,7 +6,7 @@ AppDataSource.initialize().then(async () => {
     console.log("Connected to the database succesfully");
 
     //Creating a repository for the user table
-   const userRepository = AppDataSource.getRepository(Registered_User);
+    const userRepository = AppDataSource.getRepository(Registered_User);
 
     //Creating a new user
     const testUser = new Registered_User();

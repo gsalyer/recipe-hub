@@ -1,6 +1,6 @@
 import "reflect-metadata"
 import { DataSource } from "typeorm"
-import { Registered_User } from './entity/User'
+import { RegisteredUser } from './entity/User'
 
 export const AppDataSource = new DataSource({
     type: "mysql",
@@ -11,7 +11,7 @@ export const AppDataSource = new DataSource({
     database: "recipeHubDB",
     synchronize: false,
     logging: false,
-    entities: [Registered_User],
+    entities: [RegisteredUser],
     migrations: [],
     subscribers: [],
 })

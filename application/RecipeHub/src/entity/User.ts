@@ -1,7 +1,7 @@
 import { Entity, PrimaryGeneratedColumn, Column } from "typeorm"
 
-@Entity({name: 'Registered_User'})
-export class Registered_User {
+@Entity({name: 'RegisteredUser'})
+export class RegisteredUser {
 
     @PrimaryGeneratedColumn()
     user_ID: number
