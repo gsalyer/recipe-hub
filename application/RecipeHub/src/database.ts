@@ -1,15 +1,15 @@
 import { error } from "console";
 import { AppDataSource } from "./data-source"
-import { Registered_User } from "./entity/User"
+import { RegisteredUser } from "./entity/User"
 
 AppDataSource.initialize().then(async () => {
     console.log("Connected to the database succesfully");
 
     //Creating a repository for the user table
-    const userRepository = AppDataSource.getRepository(Registered_User);
+    const userRepository = AppDataSource.getRepository(RegisteredUser);
 
     //Creating a new user
-    const testUser = new Registered_User();
+    const testUser = new RegisteredUser();
     testUser.first_name = "Diego";
     testUser.last_name = "martinez";
     testUser.username = "diego2004";
