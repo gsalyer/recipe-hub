@@ -1,0 +1,24 @@
+import { error } from "console";
+import { AppDataSource } from "./dataSource"
+import { RegisteredUser } from "./entity/User"
+
+async function dbtest() {
+    //Creating a repository for the user table
+    const userRepository = AppDataSource.getRepository(RegisteredUser);
+
+    //Creating a new user
+    const testUser = new RegisteredUser();
+    testUser.first_name = "Diego";
+    testUser.last_name = "martinez";
+    testUser.username = "diego2004";
+    testUser.password = "samplePassowrd";
+    testUser.email = "diegom20@gmail.com";
+
+    //Inserting new User into the repository
+    await userRepository.save(testUser);
+
+    //Extrating all the users from 'Registered_User'
+    const users = await userRepository.find();
+    console.log(users);
+}
+
