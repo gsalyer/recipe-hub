@@ -18,10 +18,12 @@
     "ts-node": "^10.9.2"
   },
   "dependencies": {
+    "@types/bcrypt": "^5.0.2",
     "@types/express": "^5.0.0",
     "@types/express-mysql-session": "^3.0.6",
     "@types/mysql2": "github:types/mysql2",
     "aws-ssl-profiles": "^1.1.2",
+    "bcrypt": "^5.1.1",
     "express-mysql-session": "^3.0.3",
     "express-session": "^1.18.0",
     "mysql2": "^3.11.3",
