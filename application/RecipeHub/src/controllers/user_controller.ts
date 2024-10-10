@@ -8,3 +8,5 @@ export const registerUser = async (req: Request, res: Response) => { };
 // TODO: Login existing user
 export const loginUser = async (req: Request, res: Response) => { };
 
+// TODO: Get user profile
+export const getProfile = async (req: Request, res: Response) => { };
