@@ -25,6 +25,7 @@
     "aws-ssl-profiles": "^1.1.2",
     "express-mysql-session": "^3.0.3",
     "express-session": "^1.18.0",
+    "handlebars-helper-inlinesvg": "^1.0.4",
     "mysql2": "^3.11.3",
     "mysql2-promise": "^0.1.4",
     "reflect-metadata": "^0.2.2",

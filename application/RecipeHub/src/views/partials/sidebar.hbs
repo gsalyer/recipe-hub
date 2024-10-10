@@ -1,0 +1,62 @@
+{{! Convert width to relative measure }}
+
+{{! Sidebar container }}
+<div
+  class="d-flex flex-column flex-shrink-0 p-3 bg-light"
+  style="width: 280px;"
+  id="collapsed-nav"
+>
+  {{! Homepage linkg container with logo }}
+  <a href="">
+    {{! TODO: Insert Logo Here }}
+    <svg></svg>
+    <span class="fs-4">RecipeHub</span>
+  </a>
+  <hr />
+  <ul class="nav nav-pills flex-column mb-aut">
+    <li class="nav-item">
+      <a href="#" class="nav-link active" aria-current="page">
+        {{inlineSVG
+          "/public/svg/src\public\svg\home-icon-silhouette-svgrepo-com.svg"
+          class="bi pe-none me-2"
+          width="16"
+          height="16"
+        }}
+        "Home"
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="#" class="nav-link active" aria-current="page">
+        {{inlineSVG
+          "/public/svg/src\public\svg\home-icon-silhouette-svgrepo-com.svg"
+          class="bi pe-none me-2"
+          width="16"
+          height="16"
+        }}
+        "Login"
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="#" class="nav-link active" aria-current="page">
+        {{inlineSVG
+          "/public/svg/src\public\svg\home-icon-silhouette-svgrepo-com.svg"
+          class="bi pe-none me-2"
+          width="16"
+          height="16"
+        }}
+        "Register"
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="#" class="nav-link active" aria-current="page">
+        {{inlineSVG
+          "/public/svg/src\public\svg\home-icon-silhouette-svgrepo-com.svg"
+          class="bi pe-none me-2"
+          width="16"
+          height="16"
+        }}
+        "My Cookbooks"
+      </a>
+    </li>
+  </ul>
+</div>

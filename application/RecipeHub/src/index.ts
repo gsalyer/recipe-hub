@@ -2,10 +2,10 @@
 import express, { Express, Request, Response } from 'express';
 import path from 'path';
 // import MySQLStore from 'express-mysql-session';
-// requires js import otherwise the MySqlStore() argument wont take pool
 import session from 'express-session';
 const MySQLStore = require('express-mysql-session')(session) 
 import { AppDataSource } from './dataSource';
+const inlineSVG = require('handlebars-helper-inlinesvg');
 
 // Typescript import format does not work for the following
 const handlebars = require("express-handlebars");
@@ -17,7 +17,7 @@ console.log(__dirname);
 
 // Application obj setup
 const app: Express = express();
-const sessionStorage = new MySQLStore({}, AppDataSource)
+// const sessionStorage = new MySQLStore({}, AppDataSource)
 
 // Handbars application setup
 app.engine(
@@ -27,15 +27,15 @@ app.engine(
     partialsDir: path.join(__dirname, "views/partials"),
     extname: ".hbs",
     defaultLayout: "layout",
+    helpers: {
+      inlineSVG: inlineSVG
+    }
   })
 );
 
-
-
-
 const appSession  = session({
   secret: 'tempsecret',
-  store: sessionStorage,
+  // store: sessionStorage,
   resave: false,
   saveUninitialized: false,
   // cookie stores session information
