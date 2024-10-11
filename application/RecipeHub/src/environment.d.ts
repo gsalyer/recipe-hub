@@ -12,3 +12,5 @@ declare global {
         }
     }
 }
+
+// TODO: Replace with dotenv
