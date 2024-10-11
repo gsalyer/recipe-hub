@@ -1,12 +1,13 @@
-import { Request, Response } from 'express';
-// TODO: import model
-import bcrypt from 'bcrypt';
+import { Request, Response } from "express";
+import { User } from "../models/user_model";
+
+import bcrypt from "bcrypt";
 
 // TODO: Register new user
-export const registerUser = async (req: Request, res: Response) => { };
+export const registerUser = async (req: Request, res: Response) => {};
 
 // TODO: Login existing user
-export const loginUser = async (req: Request, res: Response) => { };
+export const loginUser = async (req: Request, res: Response) => {};
 
 // TODO: Get user profile
-export const getProfile = async (req: Request, res: Response) => { };
+export const getProfile = async (req: Request, res: Response) => {};
