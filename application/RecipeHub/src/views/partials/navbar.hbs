@@ -12,21 +12,15 @@
         data-target="#collapsed-nav"
         style="width: 36px; height: 36px"
       >
-        {{inlineSVG
-          "\public\svg\menu-collapsed-svgrepo-com.svg"
-          class="bi pe-none me-2"
+        {{svg 'menu-collapsed' class="bi pe-none me-2"
           width="16"
-          height="16"
-        }}
+          height="16"}}
       </button>
       {{! Logo - STORING TEMP SVG}}
       <a href="#" class="navbar-brand:href">
-        {{inlineSVG
-          "\public\svg\menu-collapsed-svgrepo-com.svg"
-          class="bi pe-none me-2"
+        {{svg 'home' class="bi pe-none me-2"
           width="16"
-          height="16"
-        }}
+          height="16"}}
       </a>
     </div>
 
@@ -35,6 +29,7 @@
 
     <div class="d-flex align-items-center">
         {{!-- Searchbar --}}
+        <button class="btn btn-primary">temp</button>
         {{!-- Profile Logo Link --}}
     </div>
   </div>
