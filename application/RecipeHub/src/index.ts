@@ -57,6 +57,10 @@ app.get("/", (req: Request, res: Response) => {
   //render about page
   res.render("about", { title: "About Me" });
 });
+// Route for the registration page
+app.get('/registration', (req, res) => {
+  res.render('layout/registration', { title: 'Registration Page' });
+});
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port} 
