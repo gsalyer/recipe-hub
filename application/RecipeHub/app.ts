@@ -86,16 +86,8 @@ app.get('/registration', (req, res) => {
   res.render('registration', { title: 'Registration Page' });
 });
 
-// TESTING LOCALHOST CONNECTION AFTER REFACTOR
-// import { UserModel } from './src/controllers/Users';
 app.use(express.json());
 app.use(express.urlencoded({extended : false}));
-// app.post("/searchUser", async (req: Request, res: Response) => {
-//   console.log(req.body.searchStr);
-//   const results = await UserModel.search(req.body.searchStr);
-//   res.send(results);
-// });
-// -------------------------------------------------
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port} 

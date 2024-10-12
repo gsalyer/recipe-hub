@@ -3,10 +3,10 @@ import { User } from "../models/user_model";
 import awsCaBundle from "aws-ssl-profiles";
 
 import "reflect-metadata";
-import { RegisteredUser } from "../models/Users";
-import { Cookbook } from "../models/CookBook";
-import { Recipe } from "../models/Recipe";
-import { RecipeToCookbook } from "../models/RecipeToCookbook";
+import { RegisteredUser } from "../models/entities/Users";
+import { Cookbook } from "../models/entities/CookBook";
+import { Recipe } from "../models/entities/Recipe";
+import { RecipeToCookbook } from "../models/entities/RecipeToCookbook";
 
 const dotenv = require("dotenv");
 dotenv.config();
@@ -17,7 +17,7 @@ const AppDataSource = new DataSource({
   port: 3306,
   username: process.env.USER,
   password: process.env.PASSWORD,
-  database: "recipeHubDB",
+  database: "recipeHubdb",
   synchronize: false,
   logging: false,
   entities: [RegisteredUser,Cookbook,Recipe,RecipeToCookbook],
