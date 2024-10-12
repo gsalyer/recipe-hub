@@ -1,11 +1,10 @@
 //Main driver or entry point for our node/express server.
 import express, { Express, Request, Response } from "express";
 import path from "path";
-// import MySQLStore from 'express-mysql-session';
 import session from "express-session";
 import fs from "fs";
-import ltx from "ltx";
-import handlebar from "handlebars";
+import * as ltx from "ltx";
+import handlebar, { partials } from "handlebars";
 import { AppDataSource } from "./dataSource";
 
 // Typescript import format does not work for the following
@@ -35,6 +34,7 @@ app.engine(
 
         try {
           let xmlContent = fs.readFileSync(path, "utf-8");
+
           const svg = ltx.parse(xmlContent);
           delete svg.attrs.xmlns;
           delete svg.attrs["xmlns:xlink"];
@@ -42,7 +42,7 @@ app.engine(
           return new handlebar.SafeString(svg.root().toString());
         } catch (error) {
           // Catches broken svg files & parse errors
-          console.error(error);
+          // console.error(error);
           const altPath = __dirname + "/public/images/image-not-found-icon.png";
           return new handlebar.SafeString(`<img src="${altPath}">`);
         }

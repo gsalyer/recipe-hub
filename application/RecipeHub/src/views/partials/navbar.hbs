@@ -1,37 +1,107 @@
 <style>
-  .navbar { justify-content: space-between; } .gap { flex: 1; }
+  .navbar { justify-content: space-between; width: 100%;} .gap { flex: 1; }
+  .container-fluid { width: 100%; }
+  .navbutton {width: 5rem; height: 3rem; margin-right: 1.5rem}
 </style>
+<script>
+  function openCollapsedNav() {
+      let sidebar = $('[id^=collapsed-nav]').css({
+        'width':'250px';
+      })
+  }
+</script>
 
-<nav class="navbar navbar-expand-md navbar-light bg-light">
-  <div class="container-fluid">
-    <div class="d-flex align-items-center">
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="px-0 container-fluid">
+    <div class="d-flex align-items-center" style="background-color: blue;">
       {{! Collapse Sidebar button }}
       <button
         class="btn btn-primary"
-        data-toggle="collapse"
-        data-target="#collapsed-nav"
-        style="width: 36px; height: 36px"
+        {{!-- data-toggle="collapse"
+        data-target="#collapsed-nav" --}}
+        style="width: 5rem; height: 3rem; margin-right: 3rem"
+        onclick="openCollapsedNav()"
       >
-        {{svg 'menu-collapsed' class="bi pe-none me-2"
-          width="16"
-          height="16"}}
+        {{svg "menu-collapsed" class="bi pe-none me-2" width="30" height="30"}}
       </button>
       {{! Logo - STORING TEMP SVG}}
       <a href="#" class="navbar-brand:href">
-        {{svg 'home' class="bi pe-none me-2"
-          width="16"
-          height="16"}}
+        {{svg "menu-collapsed" class="bi pe-none me-2" width="30" height="30"}}
       </a>
     </div>
 
-    {{!-- GAP --}}
+    {{! GAP }}
     <div class="gap"></div>
 
     <div class="d-flex align-items-center">
-        {{!-- Searchbar --}}
-        <button class="btn btn-primary">temp</button>
-        {{!-- Profile Logo Link --}}
+      {{! Searchbar }}
+    <button class="btn btn-primary" >Profile</button>
+    
+    {{! Profile Logo Link }}
     </div>
   </div>
 </nav>
 
+{{! Convert width to relative measure }}
+
+{{! Sidebar container }}
+<div
+  class="p-3 bg-light"
+  style="width: 280px;"
+  id="collapsed-nav"
+  style="display: none"
+>
+  {{! Homepage linkg container with logo }}
+  <a href="">
+    {{! TODO: Insert Logo Here }}
+    <svg></svg>
+    <span class="fs-4">RecipeHub</span>
+  </a>
+  <hr />
+  <ul class="nav nav-pills flex-column mb-aut">
+    <li class="nav-item">
+      <a href="#" class="nav-link active" aria-current="page">
+        {{svg
+          "public/svg/src\public\svg\home-icon-silhouette-svgrepo-com.svg"
+          class="bi pe-none me-2"
+          width="16"
+          height="16"
+        }}
+        "Home"
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="#" class="nav-link active" aria-current="page">
+        {{svg
+          "/public/svg/src\public\svg\home-icon-silhouette-svgrepo-com.svg"
+          class="bi pe-none me-2"
+          width="16"
+          height="16"
+        }}
+        "Login"
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="#" class="nav-link active" aria-current="page">
+        {{svg
+          "/public/svg/src\public\svg\home-icon-silhouette-svgrepo-com.svg"
+          class="bi pe-none me-2"
+          width="16"
+          height="16"
+        }}
+        "Register"
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="#" class="nav-link active" aria-current="page">
+        {{svg
+          "/public/svg/src\public\svg\home-icon-silhouette-svgrepo-com.svg"
+          class="bi pe-none me-2"
+          width="16"
+          height="16"
+        }}
+        "My Cookbooks"
+      </a>
+    </li>
+  </ul>
+</div>
