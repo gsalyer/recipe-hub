@@ -3,14 +3,16 @@ import express, { Express, Request, Response } from 'express';
 // import MySQLStore from 'express-mysql-session';
 // requires js import otherwise the MySqlStore() argument wont take pool
 import session from 'express-session';
-//const MySQLStore = require('express-mysql-session')(session) 
 import { AppDataSource } from './src/config/data_source';
 import handlebar from 'handlebars';
 import ltx from 'ltx'
 import fs from 'fs'
+import path from 'path';
+
 
 // Typescript import format does not work for the following
 const handlebars = require("express-handlebars");
+const MySQLStore = require('express-mysql-session')(session) 
 
 // TODO: Convert basic port setup to .dotenv instead of static
 const port = process.env.AWS_RDS_PORT || 3000;
@@ -18,14 +20,14 @@ console.log(port);
 
 // Application obj setup
 const app: Express = express();
-//const sessionStorage = new MySQLStore({}, AppDataSource );
+// const sessionStorage = new MySQLStore({}, AppDataSource );
 
 // Handbars application setup
 app.engine(
   "hbs",
   handlebars.engine({
-    layoutsDir: "./src/views/layouts",
-    partialsDir: "./src/views/partials",
+    layoutsDir: path.join(__dirname, 'src/views/layouts'),
+    partialsDir: path.join(__dirname, 'src/views/partials'),
     extname: ".hbs",
     defaultLayout: "layout",
     helpers : {
@@ -81,18 +83,18 @@ app.get("/", (req: Request, res: Response) => {
 });
 // Route for the registration page
 app.get('/registration', (req, res) => {
-  res.render('layout/registration', { title: 'Registration Page' });
+  res.render('registration', { title: 'Registration Page' });
 });
 
 // TESTING LOCALHOST CONNECTION AFTER REFACTOR
-import { UserModel } from './src/controllers/Users';
+// import { UserModel } from './src/controllers/Users';
 app.use(express.json());
 app.use(express.urlencoded({extended : false}));
-app.post("/searchUser", async (req: Request, res: Response) => {
-  console.log(req.body.searchStr);
-  const results = await UserModel.search(req.body.searchStr);
-  res.send(results);
-});
+// app.post("/searchUser", async (req: Request, res: Response) => {
+//   console.log(req.body.searchStr);
+//   const results = await UserModel.search(req.body.searchStr);
+//   res.send(results);
+// });
 // -------------------------------------------------
 
 app.listen(port, () => {
