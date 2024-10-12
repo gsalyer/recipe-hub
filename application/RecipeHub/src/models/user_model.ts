@@ -1,5 +1,4 @@
 // TODO: Example model for user using TypeORM
-import { Request, Response } from "express";
 import { Entity, PrimaryGeneratedColumn, Column, BaseEntity } from "typeorm";
 import { AppDataSource } from "../config/data_source";
 
@@ -21,22 +20,19 @@ export class User extends BaseEntity {
 const userRepository = AppDataSource.getRepository(User);
 
 // Create new user
-export const createUser = async (req: Request, res: Response) => {
-  const { name, email, password } = req.body;
+export const createUser = async (userData: {name: string, email: string, password: string}) => {
 
   const user = User.create();
-  user.name = name;
-  user.email = email;
-  user.password = password;
+  user.name = userData.name;
+  user.email = userData.email;
+  user.password = userData.password;
 
   await userRepository.save(user);
-  res.send(user);
+  return user;
 };
 
 // Find user by email
-export const findUserByEmail = async (req: Request, res: Response) => {
-  const { email } = req.body;
-
+export const findUserByEmail = async (email: string) => {
   const user = await userRepository.findOneBy({ email });
-  res.send(user);
+  return user;
 };
