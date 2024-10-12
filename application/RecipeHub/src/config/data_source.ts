@@ -1,5 +1,5 @@
 import { DataSource } from "typeorm";
-import { User } from "../src/models/user_model";
+import { User } from "../models/user_model";
 import awsCaBundle from "aws-ssl-profiles";
 const env = process.env;
 
@@ -10,9 +10,7 @@ export const MysqlDataSource = new DataSource({
   ssl: awsCaBundle,
   username: env.AWS_RDS_USER,
   password: env.AWS_RDS_PASS,
-  entities: [
-    User
-  ],
+  entities: [User],
 });
 
 MysqlDataSource.initialize()

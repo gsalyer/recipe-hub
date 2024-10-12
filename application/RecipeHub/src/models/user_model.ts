@@ -1,7 +1,7 @@
 // TODO: Example model for user using TypeORM
 import { Request, Response } from "express";
 import { Entity, PrimaryGeneratedColumn, Column, BaseEntity } from "typeorm";
-import { MysqlDataSource } from "../../config/data_source";
+import { MysqlDataSource } from "../config/data_source";
 
 @Entity()
 export class User extends BaseEntity {
@@ -24,7 +24,7 @@ const userRepository = MysqlDataSource.getRepository(User);
 export const createUser = async (req: Request, res: Response) => {
   const { name, email, password } = req.body;
 
-  const user = new User();
+  const user = User.create();
   user.name = name;
   user.email = email;
   user.password = password;
