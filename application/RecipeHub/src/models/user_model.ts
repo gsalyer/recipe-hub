@@ -17,6 +17,8 @@ export class User extends BaseEntity {
   password!: string;
 }
 
+const userRepository = MysqlDataSource.getRepository(User);
+
 // Create new user
 export const createUser = async () => {};
 
