@@ -1,15 +1,15 @@
 import { DataSource } from "typeorm";
 import { User } from "../models/user_model";
 import awsCaBundle from "aws-ssl-profiles";
-const env = process.env;
+
 
 export const MysqlDataSource = new DataSource({
   type: "mysql",
-  host: env.AWS_RDS_LINK,
-  port: Number(env.AWS_RDS_PORT),
+  host: process.env.AWS_RDS_LINK,
+  port: Number(process.env.AWS_RDS_PORT),
   ssl: awsCaBundle,
-  username: env.AWS_RDS_USER,
-  password: env.AWS_RDS_PASS,
+  username: process.env.AWS_RDS_USER,
+  password: process.env.AWS_RDS_PASS,
   entities: [User],
 });
 
