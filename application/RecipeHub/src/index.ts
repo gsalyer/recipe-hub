@@ -9,6 +9,7 @@ import { AppDataSource } from "./dataSource";
 
 // Typescript import format does not work for the following
 const handlebars = require("express-handlebars");
+const MySQLStore = require("express-mysql-session");
 
 // TODO: Convert basic port setup to .dotenv instead of static
 const port = 3000;
@@ -17,7 +18,7 @@ console.log(__dirname);
 
 // Application obj setup
 const app: Express = express();
-// const sessionStorage = new MySQLStore({}, AppDataSource)
+const sessionStorage = new MySQLStore({}, AppDataSource)
 
 // Handbars application setup
 app.engine(
@@ -68,19 +69,20 @@ const appSession = session({
 });
 app.use(appSession);
 
-app.set("view engine", "hbs");
-app.set("views", "./views");
 
 app.set("views", path.join(__dirname, "views"));
+app.set("view engine", "hbs");
+
 app.use(express.static(path.join(__dirname, "/public")));
 
 app.get("/", (req: Request, res: Response) => {
   //render about page
   res.render("about", { title: "About Me" });
 });
+
 // Route for the registration page
 app.get("/registration", (req, res) => {
-  res.render("layout/registration", { title: "Registration Page" });
+  res.render("registration", { title: "Registration Page" });
 });
 
 app.listen(port, () => {

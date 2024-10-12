@@ -14,13 +14,19 @@
 
     {{!-- Title passed during res.render call --}}
     <title>{{{title}}}</title>
-
+    <style>
+      .container {
+        max-width: 100%;
+        padding: 0px;
+      }
+    </style>
   </head>
   <body>
-    {{!-- {{> header}} --}}
-    {{> navbar}}
-    {{{body}}}
-    {{!-- {{> footer}} --}}
-
+    <div class="container" style="width: 100%;">
+      {{!-- {{> header}} --}}
+      {{> navbar}}
+      {{{body}}}
+      {{!-- {{> footer}} --}}
+    </div>    
   </body>
 </html>
