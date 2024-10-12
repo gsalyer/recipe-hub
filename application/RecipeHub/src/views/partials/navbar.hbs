@@ -1,107 +1,143 @@
 <style>
-  .navbar { justify-content: space-between; width: 100%;} .gap { flex: 1; }
-  .container-fluid { width: 100%; }
-  .navbutton {width: 5rem; height: 3rem; margin-right: 1.5rem}
+  .sidebar {
+    height: 100%; /* 100% Full-height */
+    width: 0; /* 0 width - change this with JavaScript */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Stay on top */
+    top: 0;
+    left: 0;
+    background-color: #111; /* Black*/
+    overflow-x: hidden; /* Disable horizontal scroll */
+    padding-top: 60px; /* Place content 60px from the top */
+    transition: 0.5s; /* 0.5 second transition effect to slide in the sidebar */
+  }
+
+  .sidebar a {
+    padding: 0px 8px 8px 32px;
+    text-decoration: none;
+    font-size: 25px;
+    color: #black;
+    display: block;
+    transition: 0.3s;
+    justify-content: center;
+  }
+
+  .sidebar a:hover {
+  color: #f1f1f1;
+}
+
+.sidebar .closebtn {
+  position: absolute;
+  top: 0;
+  right: 25px;
+  font-size: 36px;
+  margin-left: 50px;
+  align-items: center;
+}
+
+/* The button used to open the sidebar */
+.btn {
+  height: 4rem;
+  margin-right: 1.5rem !important;
+  margin-left: 2rem !important;
+  color: black !important;
+  font-size: 25px !important;
+  font-weight: bold;
+}
+
+/* Style page content - use this if you want to push the page content to the right when you open the side navigation */
+#main {
+  transition: margin-left .5s; /* If you want a transition effect */
+  width: 100%;
+  display: inline-block;
+}
+
+/* On smaller screens, where height is less than 450px, change the style of the sidenav (less padding and a smaller font size) */
+@media screen and (max-height: 450px) {
+  .sidebar {padding-top: 15px;}
+  .sidebar a {font-size: 18px;}
+  nav {
+    flex-direction: column;
+  }
+  .nav-left .nav-right {
+    margin-top: 10px;
+    justify-content: center;
+  }
+}
+
+/* Navbar Styling */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #333;
+}
+
+.nav-left .nav-right {
+  display: flex;
+  gap: 15px;
+}
+
+a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 4px;
+    }
+
+a:hover {
+  background-color: #555; /* Hover effect */
+}
+
 </style>
 <script>
-  function openCollapsedNav() {
-      let sidebar = $('[id^=collapsed-nav]').css({
-        'width':'250px';
-      })
+  function openNav() {
+      document.getElementById('mySidebar').style.width = '250px';
+  }
+
+  function closeNave() {
+    document.getElementById("mySidebar").style.width = "0";
   }
 </script>
 
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-  <div class="px-0 container-fluid">
-    <div class="d-flex align-items-center" style="background-color: blue;">
-      {{! Collapse Sidebar button }}
-      <button
-        class="btn btn-primary"
-        {{!-- data-toggle="collapse"
-        data-target="#collapsed-nav" --}}
-        style="width: 5rem; height: 3rem; margin-right: 3rem"
-        onclick="openCollapsedNav()"
-      >
-        {{svg "menu-collapsed" class="bi pe-none me-2" width="30" height="30"}}
+{{!-- <div class="main">
+  <div style="align-items: left;">
+      <button class="openbtn" onclick="openNav()"> Open sidebar</button>
+  </div>
+  <buttton class="openbtn">poop</buttton>
+</div> --}}
+
+<nav class="navbar navbar-expand-lg navbar-light bg-dark" style="width: 100%;">
+  <div class="container-fluid">
+    <div class="main nav-left">
+      <button class="btn bg-light" onclick="openNav()">
+        {{svg 'menu-collapsed' height='40' width='40'}}
       </button>
-      {{! Logo - STORING TEMP SVG}}
-      <a href="#" class="navbar-brand:href">
-        {{svg "menu-collapsed" class="bi pe-none me-2" width="30" height="30"}}
-      </a>
+      <button class="btn bg-light"><small>logo here</small></button>
     </div>
-
-    {{! GAP }}
-    <div class="gap"></div>
-
-    <div class="d-flex align-items-center">
-      {{! Searchbar }}
-    <button class="btn btn-primary" >Profile</button>
-    
-    {{! Profile Logo Link }}
+    <div class="main spacer"></div>
+    <div class="main nav-right">
+      <button class="btn bg-light">
+        cum
+      </button>
     </div>
   </div>
 </nav>
 
-{{! Convert width to relative measure }}
 
-{{! Sidebar container }}
-<div
-  class="p-3 bg-light"
-  style="width: 280px;"
-  id="collapsed-nav"
-  style="display: none"
->
-  {{! Homepage linkg container with logo }}
-  <a href="">
-    {{! TODO: Insert Logo Here }}
-    <svg></svg>
-    <span class="fs-4">RecipeHub</span>
+<div id="mySidebar" class="sidebar">
+  <a href="javascript:void(0)" class="closebtn" onclick="closeNave()">
+    Close
   </a>
-  <hr />
-  <ul class="nav nav-pills flex-column mb-aut">
-    <li class="nav-item">
-      <a href="#" class="nav-link active" aria-current="page">
-        {{svg
-          "public/svg/src\public\svg\home-icon-silhouette-svgrepo-com.svg"
-          class="bi pe-none me-2"
-          width="16"
-          height="16"
-        }}
-        "Home"
-      </a>
-    </li>
-    <li class="nav-item">
-      <a href="#" class="nav-link active" aria-current="page">
-        {{svg
-          "/public/svg/src\public\svg\home-icon-silhouette-svgrepo-com.svg"
-          class="bi pe-none me-2"
-          width="16"
-          height="16"
-        }}
-        "Login"
-      </a>
-    </li>
-    <li class="nav-item">
-      <a href="#" class="nav-link active" aria-current="page">
-        {{svg
-          "/public/svg/src\public\svg\home-icon-silhouette-svgrepo-com.svg"
-          class="bi pe-none me-2"
-          width="16"
-          height="16"
-        }}
-        "Register"
-      </a>
-    </li>
-    <li class="nav-item">
-      <a href="#" class="nav-link active" aria-current="page">
-        {{svg
-          "/public/svg/src\public\svg\home-icon-silhouette-svgrepo-com.svg"
-          class="bi pe-none me-2"
-          width="16"
-          height="16"
-        }}
-        "My Cookbooks"
-      </a>
-    </li>
-  </ul>
+  <hr>
+  <a href="javascript:void(0)" onclick="closeNave()">
+    Login
+  </a>
+  <a href="/registration" onclick="closeNave()">
+    Register
+  </a>
+  <a href="javascript:void(0)" onclick="closeNave()">
+    Home
+  </a>
 </div>
