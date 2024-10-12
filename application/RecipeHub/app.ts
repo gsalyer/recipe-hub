@@ -1,36 +1,33 @@
 //Main driver or entry point for our node/express server.
 import express, { Express, Request, Response } from 'express';
-import path from 'path';
 // import MySQLStore from 'express-mysql-session';
 // requires js import otherwise the MySqlStore() argument wont take pool
 import session from 'express-session';
 const MySQLStore = require('express-mysql-session')(session) 
+import "dotenv/config";
 import { AppDataSource } from './dataSource';
 
 // Typescript import format does not work for the following
 const handlebars = require("express-handlebars");
 
 // TODO: Convert basic port setup to .dotenv instead of static
-const port = 3000;
-
-console.log(__dirname);
+const port = process.env.AWS_RDS_PORT;
+console.log(port);
 
 // Application obj setup
 const app: Express = express();
-const sessionStorage = new MySQLStore({}, AppDataSource)
+const sessionStorage = new MySQLStore({}, AppDataSource );
 
 // Handbars application setup
 app.engine(
   "hbs",
   handlebars.engine({
-    layoutsDir: path.join(__dirname, "views/layout"),
-    partialsDir: path.join(__dirname, "views/partials"),
+    layoutsDir: "./src/views/layouts",
+    partialsDir: "./src/views/partials",
     extname: ".hbs",
     defaultLayout: "layout",
   })
 );
-
-
 
 
 const appSession  = session({
@@ -51,10 +48,9 @@ const appSession  = session({
 app.use(appSession);
 
 app.set("view engine", "hbs");
-app.set("views", "./views");
+app.set("views", "./src/views");
 
-app.set("views", path.join(__dirname, "views"));
-app.use(express.static(path.join(__dirname, "/public")));
+app.use(express.static("./src/public"));
 
 app.get("/", (req: Request, res: Response) => {
   //render about page
