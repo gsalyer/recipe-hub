@@ -6,16 +6,16 @@ import { MysqlDataSource } from "../config/data_source";
 @Entity()
 export class User extends BaseEntity {
   @PrimaryGeneratedColumn()
-  id!: number;
+  id: number;
 
   @Column()
-  name!: string;
+  name: string;
 
   @Column()
-  email!: string;
+  email: string;
 
   @Column()
-  password!: string;
+  password: string;
 }
 
 const userRepository = MysqlDataSource.getRepository(User);
