@@ -5,10 +5,10 @@ import { registerUser, loginUser, getProfile } from '../controllers/user_control
 const router = Router();
 
 // TODO: Public routes
-router.post('/register', middleware1, registerUser); // Register a new user
-router.post('/login', middleware2, loginUser); // Login a user
+router.post('/register', registerUser); // Register a new user
+router.post('/login', loginUser); // Login a user
 
 // TODO: Protected route (user must be authenticated)
-router.get('/profile', middleware3, getProfile); // Get user profile
+router.get('/profile', getProfile); // Get user profile
 
 export default router;
