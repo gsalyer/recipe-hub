@@ -1,11 +1,11 @@
 {
   "name": "recipehub",
   "version": "1.0.0",
-  "main": "app.js",
+  "main": "app.ts",
   "scripts": {
     "build": "npx tsc",
     "start": "nodemon dist/app.js",
-    "dev": "nodemon src/app.ts",
+    "dev": "nodemon app.ts",
     "db": "nodemon src/database.ts"
   },
   "author": "",
