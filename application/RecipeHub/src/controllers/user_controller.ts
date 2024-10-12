@@ -1,33 +1,30 @@
-import { Request, Response } from "express";
-import { createUser, findUserByEmail } from "../models/user_model";
+import { Request, Response, NextFunction } from "express";
+import { UserError } from "@source/utils/user_error";
+import { createUser, findUserByEmail } from "@source/models/user_model";
 
 import bcrypt from "bcrypt";
 
 // TODO: Register new user
-export const registerUser = async (req: Request, res: Response) => {
+export const registerUser = async (req: Request, res: Response, next: NextFunction) => {
   const { name, email, password } = req.body;
 
   const retrievedUser = await findUserByEmail(email);
   if (retrievedUser) {
-    //TODO: Proper error handling
-    console.log("User already exists");
-    return res.status(400);
+    throw new UserError("User already exists", "/register", 400);
   } else {
     try {
       const saltRounds = 10;
       const passHash = await bcrypt.hash(password, saltRounds);
       const newUser = await createUser({ name, email, password: passHash });
 
-      // TODO: Redirect to login page
-      console.log("User " + newUser.id + " created");
-      return res.status(201);
+      console.log("New user created: ", newUser);
     } catch (err) {
       // TODO: Proper error handling
       console.log(err);
-      return res.status(500);
+      next(err);
     }
   }
 };
 
 // TODO: Login existing user
-// export const loginUser = async (req: Request, res: Response) => {};
+// export const loginUser = async (req: Request, res: Response, next: NextFunction) => {};

@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { registerUser, loginUser, getProfile } from '../controllers/user_controller';
+import { registerUser, loginUser, getProfile } from '@source/controllers/user_controller';
 // TODO: Import middleware
 
 const router = Router();
