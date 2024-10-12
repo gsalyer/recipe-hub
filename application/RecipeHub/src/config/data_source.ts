@@ -1,5 +1,5 @@
 import { DataSource } from "typeorm";
-import { User } from "../models/user_model";
+import { User } from "../models/ex_user_model";
 import awsCaBundle from "aws-ssl-profiles";
 
 import "reflect-metadata";

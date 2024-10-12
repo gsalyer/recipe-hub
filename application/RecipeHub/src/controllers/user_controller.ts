@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import { UserError } from "@source/utils/user_error";
-import { createUser, findUserByEmail } from "@source/models/user_model";
+import { createUser, findUserByEmail } from "@application/src/models/ex_user_model";
 
 import bcrypt from "bcrypt";
 

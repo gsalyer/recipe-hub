@@ -10,3 +10,6 @@ export const RecipeModel : DynamicObject = {};
 
 //TODO: Implement Ranking Algorithm for Recipes
 RecipeModel.rank = async function(){}
+
+//TODO: Implement Search Algorithm for Recipes
+RecipeModel.search = async function(){}
