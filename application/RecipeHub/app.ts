@@ -5,6 +5,9 @@ import express, { Express, Request, Response } from 'express';
 import session from 'express-session';
 //const MySQLStore = require('express-mysql-session')(session) 
 import { AppDataSource } from './src/config/data_source';
+import handlebar from 'handlebars';
+import ltx from 'ltx'
+import fs from 'fs'
 
 // Typescript import format does not work for the following
 const handlebars = require("express-handlebars");
@@ -25,6 +28,27 @@ app.engine(
     partialsDir: "./src/views/partials",
     extname: ".hbs",
     defaultLayout: "layout",
+    helpers : {
+      // Helper to create dynamic SVGs in templates
+      svg: (icon: string, options: { hash: string }) => {
+        let path = __dirname + "/public/svg/" + icon + ".svg";
+
+        try {
+          let xmlContent = fs.readFileSync(path, "utf-8");
+
+          const svg = ltx.parse(xmlContent);
+          delete svg.attrs.xmlns;
+          delete svg.attrs["xmlns:xlink"];
+          Object.assign(svg.attrs, options.hash);
+          return new handlebar.SafeString(svg.root().toString());
+        } catch (error) {
+          // Catches broken svg files & parse errors
+          // console.error(error);
+          const altPath = __dirname + "/public/images/image-not-found-icon.png";
+          return new handlebar.SafeString(`<img src="${altPath}">`);
+        }
+      },
+    }
   })
 );
 

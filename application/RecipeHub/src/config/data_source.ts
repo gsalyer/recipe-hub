@@ -26,17 +26,6 @@ const AppDataSource = new DataSource({
 });
 
 
-//export const MysqlDataSource = new DataSource({
-//   type: "mysql",
-//   host: process.env.AWS_RDS_LINK,
-//   port: Number(process.env.AWS_RDS_PORT),
-//   ssl: awsCaBundle,
-//   username: process.env.AWS_RDS_USER,
-//   password: process.env.AWS_RDS_PASS,
-//   entities: [User],
-// });
-
-
 //this is asynchronous... It takes a while to initialize
 AppDataSource.initialize()
   .then(() => {
