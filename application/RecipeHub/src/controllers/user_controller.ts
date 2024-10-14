@@ -1,61 +1,70 @@
 import { Request, Response, NextFunction } from "express";
 import { UserError } from "../utils/user_error";
-import { createUser, findUserByEmail } from "../models/ex_user_model";
+import { createUser, findUserByEmail } from "../services/ex_user_model";
 
 import bcrypt from "bcrypt";
 import { AppDataSource } from "../config/data_source";
-import { RegisteredUser } from "../models/entities/Users";
-import { UserModel } from "../models/user_model";
+import { RegisteredUser } from "../entities/Users";
+import { UserModel } from "../services/user_model";
 
 // TODO: Register new user
-export const registerUser = async (req: Request, res: Response, next: NextFunction) => {
+export const registerUser = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const { firstName, lastName, username, password, confirmPassword, email } =
+      req.body;
 
-  try{
-    const { firstName, lastName, username, password, confirmPassword, email} = req.body;
-
-    if(password != confirmPassword){
+    if (password != confirmPassword) {
       console.log("Password and Confirm password doesnt match");
-      res.redirect('/registration');
+      res.redirect("/registration");
       return;
     }
 
-    let isUserValid = await UserModel.register(firstName, lastName, username, password, email);
+    let isUserValid = await UserModel.register(
+      firstName,
+      lastName,
+      username,
+      password,
+      email
+    );
 
-    if (isUserValid == true){
-      console.log("Success")
-      res.redirect('/');
+    if (isUserValid == true) {
+      console.log("Success");
+      res.redirect("/");
       return;
-    }else{
-      console.log("username or email already exist")
-      res.redirect('/registration')
+    } else {
+      console.log("username or email already exist");
+      res.redirect("/registration");
       return;
     }
-}
-catch(err){
-  console.log(err);
-  next(err);
-}
-
-
+  } catch (err) {
+    console.log(err);
+    next(err);
+  }
 };
 
 // TODO: Login existing user
-export const loginUser = async (req: Request, res: Response, next: NextFunction) => {
-
-  try{
-    const {username, password} = req.body;
+export const loginUser = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const { username, password } = req.body;
 
     let doesAccountExist = await UserModel.authenticate(username, password);
 
-    if(doesAccountExist == true){
+    if (doesAccountExist == true) {
       console.log("Success");
-      res.send('Valid Credentials, Logged in!');
-    }else{
-      console.log("Invalid credentials")
-      res.send("Invalid Credentials!")
+      res.send("Valid Credentials, Logged in!");
+    } else {
+      console.log("Invalid credentials");
+      res.send("Invalid Credentials!");
     }
-  }
-  catch(err){
+  } catch (err) {
     next(err);
   }
 };
