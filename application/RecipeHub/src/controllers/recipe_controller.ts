@@ -1,4 +1,5 @@
 import { Request, Response, NextFunction } from "express";
+import { RecipeModel } from "../services/recipe_model";
 
 export const getAllRecipes = async (
   req: Request,
@@ -6,7 +7,11 @@ export const getAllRecipes = async (
   next: NextFunction
 ) => {
     try {
-        res.send("All recipes");
+        const retrievedRecipes = await RecipeModel.search();
+        if (typeof(retrievedRecipes) === "undefined") {console.log('found nothing');}
+        res.locals.recipes = retrievedRecipes;
+        console.log(res.locals.recipes);
+        res.render('index', {title: 'Rendered'});
     } catch (err) {
         next(err);
     }

@@ -12,4 +12,13 @@ export const RecipeModel: DynamicObject = {};
 RecipeModel.rank = async function () {};
 
 //TODO: Implement Search Algorithm for Recipes
-RecipeModel.search = async function () {};
+RecipeModel.search = async function () {
+  // TODO: REMOVE BEFORE MERGE
+  let recipes = await AppDataSource.manager.query('SELECT * FROM recipehubdb.recipe');
+
+  // Appending usernames to JSON to mimic left join that will be present eventually placed in search
+  const testRecipes = recipes.map((element : object) => ({...element, "username" : "testname" }))
+
+  return testRecipes;
+};
+
