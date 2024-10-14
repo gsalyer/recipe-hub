@@ -9,6 +9,9 @@ import ltx from 'ltx'
 import fs from 'fs'
 import path from 'path';
 
+// Import routers
+const userRouter = require('./src/routes/user_routes');
+
 
 // Typescript import format does not work for the following
 const handlebars = require("express-handlebars");
@@ -76,6 +79,10 @@ app.set("view engine", "hbs");
 app.set("views", "./src/views");
 
 app.use(express.static("./src/public"));
+app.use(express.json());
+app.use(express.urlencoded({extended : false}));
+
+app.use("/user", userRouter);
 
 app.get("/", (req: Request, res: Response) => {
   //render about page
@@ -85,9 +92,6 @@ app.get("/", (req: Request, res: Response) => {
 app.get('/registration', (req, res) => {
   res.render('registration', { title: 'Registration Page' });
 });
-
-app.use(express.json());
-app.use(express.urlencoded({extended : false}));
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port} 
