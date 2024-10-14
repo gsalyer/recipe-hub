@@ -41,15 +41,21 @@ catch(err){
 
 // TODO: Login existing user
 export const loginUser = async (req: Request, res: Response, next: NextFunction) => {
-  const {username, password} = req.body;
 
-  let doesAccountExist = await UserModel.authenticate(username, password);
+  try{
+    const {username, password} = req.body;
 
-  if(doesAccountExist == true){
-    console.log("Success");
-    res.send('Valid Credentials, Logged in!');
-  }else{
-    console.log("Invalid credentials")
-    res.send("Invalid Credentials!")
+    let doesAccountExist = await UserModel.authenticate(username, password);
+
+    if(doesAccountExist == true){
+      console.log("Success");
+      res.send('Valid Credentials, Logged in!');
+    }else{
+      console.log("Invalid credentials")
+      res.send("Invalid Credentials!")
+    }
+  }
+  catch(err){
+    next(err);
   }
 };
