@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from "express";
-//import { UserError } from "../utils/user_error";
-//import { createUser, findUserByEmail } from "../models/ex_user_model";
+import { UserError } from "../utils/user_error";
+import { createUser, findUserByEmail } from "../models/ex_user_model";
 
 import bcrypt from "bcrypt";
 import { AppDataSource } from "../config/data_source";
@@ -10,21 +10,31 @@ import { UserModel } from "../models/user_model";
 // TODO: Register new user
 export const registerUser = async (req: Request, res: Response, next: NextFunction) => {
 
-  const { firstName, lastName, username, password, confirmPassword, email} = req.body;
+  try{
+    const { firstName, lastName, username, password, confirmPassword, email} = req.body;
 
-  if(password != confirmPassword){
-    console.log("Password and Confirm password doesnt match");
-  }
+    if(password != confirmPassword){
+      console.log("Password and Confirm password doesnt match");
+      res.redirect('/registration');
+      return;
+    }
 
-  let isUserValid = await UserModel.register(firstName, lastName, username, password, email);
+    let isUserValid = await UserModel.register(firstName, lastName, username, password, email);
 
-  if (isUserValid == true){
-    console.log("Success")
-    res.redirect('/');
-  }else{
-    console.log("username or email already exist")
-    res.redirect('/registration')
-  }
+    if (isUserValid == true){
+      console.log("Success")
+      res.redirect('/');
+      return;
+    }else{
+      console.log("username or email already exist")
+      res.redirect('/registration')
+      return;
+    }
+}
+catch(err){
+  console.log(err);
+  next(err);
+}
 
 
 };
