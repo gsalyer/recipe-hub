@@ -10,7 +10,18 @@ interface DynamicObject{
 export const RecipeModel : DynamicObject = {};
 
 //TODO: Implement Ranking Algorithm for Recipes
-RecipeModel.rank = async function(){}
+RecipeModel.rank = async function(recipes : Recipe[]){
+
+    // for (let recipe of recipes){
+    //     console.log(recipe.starRating);
+    // }
+    
+
+    //sort these based off of star rating (DESC order)
+    return recipes.sort((a, b) => {
+        return b.starRating - a.starRating;
+    })
+}
 
 //TODO: Implement Search Algorithm for Recipes
 RecipeModel.search = async function(searchStr : string){
@@ -38,7 +49,7 @@ RecipeModel.search = async function(searchStr : string){
     // add that recipe
     // otherwise dont add that recipe
 
-    console.log(recipes)
+    //console.log(recipes)
 
     let filteredRecipes : Recipe[] = [];
     for (let recipe of recipes){

@@ -1,5 +1,5 @@
 import exp = require("constants")
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn, OneToMany,} from "typeorm"
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn, OneToMany, Double,} from "typeorm"
 import { RegisteredUser } from "./Users"
 import { RecipeToCookbook } from "./RecipeToCookbook"
 
@@ -43,7 +43,7 @@ export class Recipe {
     image: string
 
 
-    @Column({name: 'star_rating'})
+    @Column({type: "double", name: 'star_rating'})
     starRating: number
 
 
