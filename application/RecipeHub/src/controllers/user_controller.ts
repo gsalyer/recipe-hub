@@ -37,7 +37,9 @@ export const loginUser = async (req: Request, res: Response, next: NextFunction)
 
   if(doesAccountExist == true){
     console.log("Success");
+    res.send('Valid Credentials, Logged in!');
   }else{
     console.log("Invalid credentials")
+    res.send("Invalid Credentials!")
   }
 };
