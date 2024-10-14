@@ -1,1 +1,10 @@
-// TODO: Placeholder for middleware implementation
+import { Request, Response, NextFunction } from "express";
+
+export const testMiddleware = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+    console.log("Middleware is working");
+    next();
+};
