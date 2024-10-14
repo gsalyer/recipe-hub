@@ -32,7 +32,7 @@ export class RegisteredUser {
 
 
     @Column({
-        length: 45
+        length: 75
     })
     password: string
 

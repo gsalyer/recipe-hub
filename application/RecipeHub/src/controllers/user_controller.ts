@@ -20,8 +20,10 @@ export const registerUser = async (req: Request, res: Response, next: NextFuncti
 
   if (isUserValid == true){
     console.log("Success")
+    res.redirect('/');
   }else{
     console.log("username or email already exist")
+    res.redirect('/registration')
   }
 
 
