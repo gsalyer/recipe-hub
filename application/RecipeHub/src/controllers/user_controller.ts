@@ -3,28 +3,39 @@ import { UserError } from "@source/utils/user_error";
 import { createUser, findUserByEmail } from "@application/src/models/ex_user_model";
 
 import bcrypt from "bcrypt";
+import { AppDataSource } from "../config/data_source";
+import { RegisteredUser } from "../models/entities/Users";
+import { UserModel } from "../models/user_model";
 
 // TODO: Register new user
 export const registerUser = async (req: Request, res: Response, next: NextFunction) => {
-  const { name, email, password } = req.body;
 
-  const retrievedUser = await findUserByEmail(email);
-  if (retrievedUser) {
-    throw new UserError("User already exists", "/register", 400);
-  } else {
-    try {
-      const saltRounds = 10;
-      const passHash = await bcrypt.hash(password, saltRounds);
-      const newUser = await createUser({ name, email, password: passHash });
+  const { firstName, lastName, username, password, confirmPassword, email} = req.body;
 
-      console.log("New user created: ", newUser);
-    } catch (err) {
-      // TODO: Proper error handling
-      console.log(err);
-      next(err);
-    }
+  if(password != confirmPassword){
+    console.log("Password and Confirm password doesnt match");
   }
+
+  let isUserValid = await UserModel.register(firstName, lastName, username, password, email);
+
+  if (isUserValid == true){
+    console.log("Success")
+  }else{
+    console.log("username or email already exist")
+  }
+
+
 };
 
 // TODO: Login existing user
-// export const loginUser = async (req: Request, res: Response, next: NextFunction) => {};
+export const loginUser = async (req: Request, res: Response, next: NextFunction) => {
+  const {username, password} = req.body;
+
+  let doesAccountExist = await UserModel.authenticate(username, password);
+
+  if(doesAccountExist == true){
+    console.log("Success");
+  }else{
+    console.log("Invalid credentials")
+  }
+};

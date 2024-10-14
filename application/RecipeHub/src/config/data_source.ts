@@ -7,6 +7,7 @@ import { RegisteredUser } from "../models/entities/Users";
 import { Cookbook } from "../models/entities/CookBook";
 import { Recipe } from "../models/entities/Recipe";
 import { RecipeToCookbook } from "../models/entities/RecipeToCookbook";
+import { dbTest } from "../tests/db_test";
 
 const dotenv = require("dotenv");
 dotenv.config();
@@ -30,6 +31,8 @@ const AppDataSource = new DataSource({
 AppDataSource.initialize()
   .then(() => {
     console.log("Data Source has been initialized!");
+    dbTest();
+    
   })
   .catch((err) => {
     console.log("Error during Data Source initialization", err);
