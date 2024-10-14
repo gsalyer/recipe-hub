@@ -11,6 +11,7 @@ import path from 'path';
 
 // Import routers
 const userRouter = require('./src/routes/user_routes');
+const recipeRouter = require('./src/routes/recipe_routes');
 
 
 // Typescript import format does not work for the following
@@ -83,6 +84,7 @@ app.use(express.json());
 app.use(express.urlencoded({extended : false}));
 
 app.use("/user", userRouter);
+app.use("/recipe", recipeRouter);
 
 app.get("/", (req: Request, res: Response) => {
   //render about page

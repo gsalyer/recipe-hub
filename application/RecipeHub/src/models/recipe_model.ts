@@ -1,5 +1,6 @@
 import { AppDataSource } from "../config/data_source";
 import { Recipe } from "./entities/Recipe";
+import { Like } from "typeorm";
 
 //Handles Database Logic concerning a Recipe
 interface DynamicObject{
@@ -12,4 +13,42 @@ export const RecipeModel : DynamicObject = {};
 RecipeModel.rank = async function(){}
 
 //TODO: Implement Search Algorithm for Recipes
-RecipeModel.search = async function(){}
+RecipeModel.search = async function(searchStr : string){
+
+    let tokens = searchStr.split(" ");
+    let recipes : Recipe[] = [];
+    const recipeRepository = await AppDataSource.getRepository(Recipe);
+
+    console.log(tokens) 
+
+    //Search on each token
+    //THIS ALGORITHM MAY BE VULNERABLE TO SQL-INJECTION, BUT IT'LL DO FOR NOW!!
+    for (let token of tokens){
+        let result : Recipe[] = await recipeRepository.find({
+            where : [{name: Like(`%${token}%`)},
+            {ingredientList: Like(`%${token}%`)},
+            {instructions: Like(`%${token}%`)}]
+        });
+        recipes = recipes.concat(result);
+    } //LETS GOOOOOOO
+
+    //Remove duplicates
+    // go through each user
+    // if the recipeID doesn't exist in filtered
+    // add that recipe
+    // otherwise dont add that recipe
+
+    console.log(recipes)
+
+    let filteredRecipes : Recipe[] = [];
+    for (let recipe of recipes){
+        if(!filteredRecipes.find((fRecipe) => {
+            return fRecipe.recipeID == recipe.recipeID;
+        })){
+            filteredRecipes.push(recipe);
+        }
+    }
+
+    console.log(filteredRecipes);
+    return filteredRecipes;
+}
