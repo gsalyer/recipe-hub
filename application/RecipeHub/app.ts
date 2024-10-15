@@ -13,7 +13,6 @@ import path from "path";
 const userRouter = require("@routes/user_routes");
 const recipeRouter = require("@routes/recipe_routes");
 
-
 // Typescript import format does not work for the following
 const handlebars = require("express-handlebars");
 const MySQLStore = require("express-mysql-session")(session);
@@ -83,7 +82,6 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
 app.use("/user", userRouter);
-
 
 // app.get("/", (req: Request, res: Response) => {
 //   //render about page

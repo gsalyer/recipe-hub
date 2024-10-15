@@ -42,7 +42,7 @@ export class Recipe {
   })
   image: string;
 
-  @Column({ name: "star_rating" })
+  @Column({type: "double", name: 'star_rating'})
   starRating: number;
 
   @Column()
