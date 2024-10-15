@@ -1,11 +1,11 @@
 import { Request, Response, NextFunction } from "express";
-import { UserError } from "../utils/user_error";
+import { RedirectableError } from "../utils/";
 import { createUser, findUserByEmail } from "../services/ex_user_model";
 
 import bcrypt from "bcrypt";
 import { AppDataSource } from "../config/data_source";
-import { RegisteredUser } from "../entities/Users";
-import { UserModel } from "../services/user_model";
+import { RegisteredUser } from "../entities/user_entity";
+import { UserModel } from "../services/user_services";
 
 // TODO: Register new user
 export const registerUser = async (

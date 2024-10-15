@@ -3,9 +3,9 @@ import { User } from "../services/ex_user_model";
 import awsCaBundle from "aws-ssl-profiles";
 
 import "reflect-metadata";
-import { RegisteredUser } from "../entities/Users";
-import { Cookbook } from "../entities/CookBook";
-import { Recipe } from "../entities/Recipe";
+import { RegisteredUser } from "../entities/user_entity";
+import { Cookbook } from "../entities/cookbook_entity";
+import { Recipe } from "../entities/recipe_entity";
 import { RecipeToCookbook } from "../entities/RecipeToCookbook";
 
 const dotenv = require("dotenv");

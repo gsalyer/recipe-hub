@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import { RecipeModel } from "../services/recipe_model";
+import { RecipeModel } from "../services/recipe_service";
 
 export const getAllRecipes = async (
   req: Request,

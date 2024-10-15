@@ -1,6 +1,6 @@
 import { Index } from "typeorm";
 import { AppDataSource } from "../config/data_source";
-import { RegisteredUser } from "../entities/Users";
+import { RegisteredUser } from "../entities/user_entity";
 import bcrypt from "bcrypt";
 //Handles Database Logic concerning the User
 interface DynamicObject {

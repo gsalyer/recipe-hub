@@ -1,5 +1,5 @@
 import { AppDataSource } from "../config/data_source";
-import { Recipe } from "../entities/Recipe";
+import { Recipe } from "../entities/recipe_entity";
 
 //Handles Database Logic concerning a Recipe
 interface DynamicObject {
@@ -14,11 +14,15 @@ RecipeModel.rank = async function () {};
 //TODO: Implement Search Algorithm for Recipes
 RecipeModel.search = async function () {
   // TODO: REMOVE BEFORE MERGE
-  let recipes = await AppDataSource.manager.query('SELECT * FROM recipehubdb.recipe');
+  let recipes = await AppDataSource.manager.query(
+    "SELECT * FROM recipehubdb.recipe"
+  );
 
   // Appending usernames to JSON to mimic left join that will be present eventually placed in search
-  const testRecipes = recipes.map((element : object) => ({...element, "username" : "testname" }))
+  const testRecipes = recipes.map((element: object) => ({
+    ...element,
+    username: "testname",
+  }));
 
   return testRecipes;
 };
-
