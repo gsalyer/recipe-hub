@@ -1,6 +1,6 @@
 // TODO: Example model for user using TypeORM
 import { Entity, PrimaryGeneratedColumn, Column, BaseEntity } from "typeorm";
-import { AppDataSource } from "../config/data_source";
+import { AppDataSource } from "@config/data_source";
 
 @Entity()
 export class User extends BaseEntity {
@@ -20,8 +20,11 @@ export class User extends BaseEntity {
 const userRepository = AppDataSource.getRepository(User);
 
 // Create new user
-export const createUser = async (userData: {name: string, email: string, password: string}) => {
-
+export const createUser = async (userData: {
+  name: string;
+  email: string;
+  password: string;
+}) => {
   const user = User.create();
   user.name = userData.name;
   user.email = userData.email;

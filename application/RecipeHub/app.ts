@@ -1,22 +1,21 @@
 //Main driver or entry point for our node/express server.
-import express, { Express, Request, Response } from 'express';
+import express, { Express, Request, Response } from "express";
 // import MySQLStore from 'express-mysql-session';
 // requires js import otherwise the MySqlStore() argument wont take pool
-import session from 'express-session';
-import { AppDataSource } from './src/config/data_source';
-import handlebar from 'handlebars';
-import ltx from 'ltx'
-import fs from 'fs'
-import path from 'path';
+import session from "express-session";
+import { AppDataSource } from "@config/data_source";
+import handlebar from "handlebars";
+import ltx from "ltx";
+import fs from "fs";
+import path from "path";
 
 // Import routers
-const userRouter = require('./src/routes/user_routes');
-const recipeRouter = require('./src/routes/recipe_routes');
-
+const userRouter = require("@routes/user_routes");
+const recipeRouter = require("@routes/recipe_routes");
 
 // Typescript import format does not work for the following
 const handlebars = require("express-handlebars");
-const MySQLStore = require('express-mysql-session')(session) 
+const MySQLStore = require("express-mysql-session")(session);
 
 // TODO: Convert basic port setup to .dotenv instead of static
 const port = process.env.AWS_RDS_PORT || 3000;
@@ -30,11 +29,11 @@ const app: Express = express();
 app.engine(
   "hbs",
   handlebars.engine({
-    layoutsDir: path.join(__dirname, 'src/views/layouts'),
-    partialsDir: path.join(__dirname, 'src/views/partials'),
+    layoutsDir: path.join(__dirname, "src/views/layouts"),
+    partialsDir: path.join(__dirname, "src/views/partials"),
     extname: ".hbs",
     defaultLayout: "layout",
-    helpers : {
+    helpers: {
       // Helper to create dynamic SVGs in templates
       svg: (icon: string, options: { hash: string }) => {
         let path = __dirname + "/public/svg/" + icon + ".svg";
@@ -54,10 +53,9 @@ app.engine(
           return new handlebar.SafeString(`<img src="${altPath}">`);
         }
       },
-    }
+    },
   })
 );
-
 
 // const appSession  = session({
 //   secret: 'tempsecret',
@@ -67,8 +65,8 @@ app.engine(
 //   // cookie stores session information
 //   //   - on login we call req.session.save() => push information into the session
 //   //     which is stored in the browser memory
-//   //   - once saved then middleware can access session info to determine whether 
-//   //     a user is logged 
+//   //   - once saved then middleware can access session info to determine whether
+//   //     a user is logged
 //   cookie: {
 //     secure: false, //Eventually set to true for HTTPS connections
 //     maxAge: 1000 * 60 * 60 * 2, //2 hour sessions in milliseconds
@@ -81,7 +79,7 @@ app.set("views", "./src/views");
 
 app.use(express.static("./src/public"));
 app.use(express.json());
-app.use(express.urlencoded({extended : false}));
+app.use(express.urlencoded({ extended: false }));
 
 app.use("/user", userRouter);
 
@@ -92,8 +90,8 @@ app.use("/user", userRouter);
 
 app.use("/", recipeRouter);
 // Route for the registration page
-app.get('/registration', (req, res) => {
-  res.render('registration', { title: 'Registration Page' });
+app.get("/registration", (req, res) => {
+  res.render("registration", { title: "Registration Page" });
 });
 
 app.listen(port, () => {

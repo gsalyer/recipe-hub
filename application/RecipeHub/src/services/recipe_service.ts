@@ -1,5 +1,5 @@
-import { AppDataSource } from "../config/data_source";
-import { Recipe } from "../entities/recipe_entity";
+import { AppDataSource } from "@config/data_source";
+import { Recipe } from "@entities/recipe_entity";
 
 //Handles Database Logic concerning a Recipe
 interface DynamicObject {
