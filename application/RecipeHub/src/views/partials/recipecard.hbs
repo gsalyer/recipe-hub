@@ -1,8 +1,11 @@
 {{! Top level container is passing each recipe from res.locals.recipes using an each }}
 {{! To access passed in object use this.<parametername> }}
-<script>
-
-</script>
+<style>
+  .btn {
+    height: 2rem;
+    font-size: 15px !important;
+  }
+</style>
 
 <div class="card">
   {{! CARD IMAGE GOES HERE }}
@@ -22,22 +25,31 @@
       {{this.starRating}}
       {{! INSERT STAR SVG }}
     </p>
-    <span>
-      <a href="" class="btn btn-primary">
-        VIEW
-      </a>
-      <button
-        class="btn btn-secondary btn-sm dropdown-toggle dropdown-toggle-split"
+    <div class="col">
+      <div class="row">
+        <a href="" class="btn btn-primary btn-sm" role="button">
+          View
+        </a>
+        <form action="" class="form-inline">
+          <select name="" id="" class="custom-select">
+            <option selected>Rate</option>
+            <option value="1">One Stars</option>
+            <option value="2">Two Stars</option>
+            <option value="3">Three Stars</option>
+            <option value="4">Four Stars</option>
+            <option value="5">Five Stars</option>
+          </select>
+          <button tye="submit" class="btn btn-primary btn-sm">Rate</button>
+        </form>
+      </div>
+    </div>
+
+    {{! <button
+        class="btn btn-sm dropdown-toggle dropdown-toggle-split"
         data-toggle="dropdown"
         aria-haspopup="true"
         aria-expanded="false"
-      >
-        <span class="sr-only">Rate</span>
-      </button>
-      <div class="dropdown-menu">
-      </div>
-
-    </span>
+      > }}
 
   </div>
 </div>
