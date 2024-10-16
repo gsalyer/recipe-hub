@@ -9,6 +9,7 @@ import {
 } from "typeorm";
 import { RegisteredUser } from "./user_entity";
 import { RecipeToCookbook } from "./RecipeToCookbook";
+import { Review } from "./review_entity";
 
 @Entity({ name: "Recipe" })
 export class Recipe {
@@ -57,4 +58,7 @@ export class Recipe {
     (recipeAssociative) => recipeAssociative.recipe
   )
   recipeAssociative: RecipeToCookbook;
+
+  @OneToMany(() => Review, (review) => review.recipe)
+  review: Review;
 }
