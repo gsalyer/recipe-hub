@@ -75,7 +75,7 @@ app.engine(
 //app.use(appSession);
 
 app.set("view engine", "hbs");
-app.set("views", "./src/views");
+app.set("views", path.join(__dirname, "src/views"));
 
 app.use(express.static("./src/public"));
 app.use(express.json());

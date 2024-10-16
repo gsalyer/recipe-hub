@@ -3,16 +3,19 @@
   "version": "1.0.0",
   "main": "app.ts",
   "scripts": {
-    "build": "npx tsc && npx tsc-alias",
+    "build": "npx tsc && npx tsc-alias && npm run copy-views && npm run copy-public",
     "start": "nodemon dist/app.js",
     "dev": "nodemon app.ts",
-    "db": "nodemon src/database.ts"
+    "db": "nodemon src/database.ts",
+    "copy-views": "copyfiles -u 1 ./src/views/**/* ./dist/src",
+    "copy-public": "copyfiles -u 1 ./src/public/**/* ./dist/src"
   },
   "author": "",
   "license": "ISC",
   "description": "",
   "devDependencies": {
     "@types/node": "^22.7.4",
+    "copyfiles": "^2.4.1",
     "express": "^4.21.1",
     "express-handlebars": "^8.0.1",
     "nodemon": "^3.1.7",
@@ -30,7 +33,7 @@
     "dotenv": "^16.4.5",
     "express-mysql-session": "^3.0.3",
     "express-session": "^1.18.0",
-    "handlebar": "^1.0.0",
+    "handlebars": "^4.7.8",
     "handlebars-helper-inlinesvg": "^1.0.4",
     "ltx": "^3.0.0",
     "mysql2": "^3.11.3",
