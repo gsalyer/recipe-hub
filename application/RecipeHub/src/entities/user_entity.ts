@@ -42,5 +42,6 @@ export class RegisteredUser {
   email: string;
 
   @OneToMany(() => Recipe, (recipe) => recipe.user)
+  @JoinColumn({name: "fk_recipe"})
   recipe: Recipe;
 }
