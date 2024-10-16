@@ -7,6 +7,7 @@ import { RegisteredUser } from "@entities/user_entity";
 import { Cookbook } from "@entities/cookbook_entity";
 import { Recipe } from "@entities/recipe_entity";
 import { RecipeToCookbook } from "@entities/RecipeToCookbook";
+import { Review } from "@entities/review_entity";
 
 const dotenv = require("dotenv");
 dotenv.config();
@@ -20,7 +21,7 @@ export const AppDataSource = new DataSource({
   database: "recipeHubdb",
   synchronize: false,
   logging: false,
-  entities: [RegisteredUser, Cookbook, Recipe, RecipeToCookbook],
+  entities: [RegisteredUser, Cookbook, Recipe, RecipeToCookbook,Review],
   migrations: [],
   subscribers: [],
 });
