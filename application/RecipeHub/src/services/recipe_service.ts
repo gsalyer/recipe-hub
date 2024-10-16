@@ -78,6 +78,7 @@ RecipeModel.getRecipeUserData = async function(){
 
   //truncate sensitive details
   for (let entity of recipeUserData){
+    entity.starRating = Math.round(entity.starRating * 100)/100;
     entity.user.password = "";
     entity.user.email = "";
   }
@@ -107,6 +108,7 @@ RecipeModel.recalculateRating = async function(rid : number){
     average += review.starRating;
   }
   average = average / reviewArray.length;
+  average = Math.round(average * 100)/100;
 
   referencedRecipe.starRating = average;
 

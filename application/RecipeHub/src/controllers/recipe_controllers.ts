@@ -14,7 +14,7 @@ export const getAllRecipes = async (
       console.log("found nothing");
     }
     res.locals.recipes = retrievedRecipes;
-    console.log(res.locals.recipes);
+    //console.log(res.locals.recipes);
     res.render("index", { title: "Rendered" });
   } catch (err) {
     next(err);
@@ -39,6 +39,19 @@ export const searchRecipe = async (req: Request,res: Response,next: NextFunction
   } catch (err) {
       next(err);
   }
+}
+
+export const rateRecipe = async (req: Request,res: Response,next: NextFunction) => {
+  // const rid = req.body.rid;
+  // const rating = req.body.rating;
+  console.log(req.body);
+
+
+  const result = await ReviewModel.addReview(req.body.rid, req.body.rating);
+  const updated = await RecipeModel.recalculateRating(req.body.rid);
+  console.log("Added Review: " + result);
+  console.log("Recalculated: " + updated)
+  res.redirect('/');
 }
 
 export const test = async (req: Request,res: Response,next: NextFunction) => {
