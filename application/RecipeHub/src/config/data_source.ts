@@ -11,11 +11,7 @@ import { Review } from "../entities/review_entity"
 import path from "path";
 
 const dotenv = require("dotenv");
-dotenv.config({path : "src/.env"});
-
-console.log(process.env.USER);
-console.log(process.env.PASSWORD);
-console.log(process.env.HOST);
+dotenv.config();
 
 export const AppDataSource = new DataSource({
   type: "mysql",
@@ -30,3 +26,11 @@ export const AppDataSource = new DataSource({
   migrations: [],
   subscribers: [],
 });
+
+AppDataSource.initialize()
+  .then(() => {
+    console.log("Data Source has been initialized!");
+  })
+  .catch((err) => {
+    console.log("Error during Data Source initialization", err);
+  });

@@ -94,14 +94,6 @@ app.get("/registration", (req, res) => {
   res.render("registration", { title: "Registration Page" });
 });
 
-AppDataSource.initialize()
-  .then(() => {
-    console.log("Data Source has been initialized!");
-  })
-  .catch((err) => {
-    console.log("Error during Data Source initialization", err);
-  });
-
 app.listen(port, () => {
   console.log(`Example app listening on port ${port} 
   @ http://localhost:${port}`);
