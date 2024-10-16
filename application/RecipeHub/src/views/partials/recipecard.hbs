@@ -1,19 +1,44 @@
-{{!-- Top level container is passing each recipe from res.locals.recipes using an each --}}
-{{!-- To access passed in object use this.<parametername> --}}
+{{! Top level container is passing each recipe from res.locals.recipes using an each }}
+{{! To access passed in object use this.<parametername> }}
+<script>
+
+</script>
+
 <div class="card">
-    {{!-- CARD IMAGE GOES HERE --}}
-    <div class="card-body">
-        <h5 class="card-title">
-            {{this.name}}
-        </h5>
-        <p class="card-text">
-            Difficulty Rating : {{this.difficulty_rating}}
-            <br>
-            Star Rating : {{this.star_rating}} 
-            {{!-- INSERT STAR SVG --}}
-        </p>
-        <a href="" class="btn btn-primary">
-            VIEW
-        </a>
-    </div>
+  {{! CARD IMAGE GOES HERE }}
+  <div class="card-body">
+    <h5 class="card-title">
+      {{this.name}}
+    </h5>
+    <small class="card-text">
+      {{!-- {{this.username}} --}}
+      tes
+    </small>
+    <p class="card-text">
+
+      Difficulty Rating :
+      {{this.difficultyRating}}
+      <br />
+      Star Rating :
+      {{this.starRating}}
+      {{! INSERT STAR SVG }}
+    </p>
+    <span>
+      <a href="" class="btn btn-primary">
+        VIEW
+      </a>
+      <button
+        class="btn btn-secondary btn-sm dropdown-toggle dropdown-toggle-split"
+        data-toggle="dropdown"
+        aria-haspopup="true"
+        aria-expanded="false"
+      >
+        <span class="sr-only">Rate</span>
+      </button>
+      <div class="dropdown-menu">
+      </div>
+
+    </span>
+
+  </div>
 </div>

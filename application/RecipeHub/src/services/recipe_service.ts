@@ -1,3 +1,4 @@
+import { none, None } from "@sapphire/framework";
 import { AppDataSource } from "../config/data_source";
 import { Recipe } from "../entities/recipe_entity";
 import { Review } from "../entities/review_entity";
@@ -22,7 +23,9 @@ RecipeModel.rank = async function (recipes : Recipe[]) {
 
 //TODO: Implement Search Algorithm for Recipes
 RecipeModel.search = async function (searchStr : string) {
+  
   let tokens = searchStr.split(" ");
+  // let tokens =  typeof(searchStr) === "string" ? searchStr.split(" ") :  console.log('Finding all'); 
   let recipes : Recipe[] = [];
   const recipeRepository = await AppDataSource.getRepository(Recipe);
 

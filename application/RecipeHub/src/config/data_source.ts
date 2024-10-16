@@ -8,9 +8,14 @@ import { Cookbook } from "../entities/cookbook_entity";
 import { Recipe } from "../entities/recipe_entity";
 import { RecipeToCookbook } from "../entities/RecipeToCookbook";
 import { Review } from "../entities/review_entity"
+import path from "path";
 
 const dotenv = require("dotenv");
-dotenv.config();
+dotenv.config({path : "src/.env"});
+
+console.log(process.env.USER);
+console.log(process.env.PASSWORD);
+console.log(process.env.HOST);
 
 export const AppDataSource = new DataSource({
   type: "mysql",
