@@ -7,8 +7,8 @@
     "start": "nodemon dist/app.js",
     "dev": "nodemon app.ts",
     "db": "nodemon src/database.ts",
-    "copy-views": "copyfiles -u 1 ./src/views/**/* ./dist/src",
-    "copy-public": "copyfiles -u 1 ./src/public/**/* ./dist/src"
+    "copy-views": "copyfiles ./src/views/**/*.hbs './src/views/**/*.hbs' ./dist/",
+    "copy-public": "copyfiles ./src/public/**/* './src/public/**/*' ./dist/"
   },
   "author": "",
   "license": "ISC",
