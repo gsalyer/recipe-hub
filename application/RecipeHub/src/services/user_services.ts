@@ -1,4 +1,3 @@
-import { Index } from "typeorm";
 import { AppDataSource } from "../config/data_source";
 import { RegisteredUser } from "../entities/user_entity";
 import bcrypt from "bcrypt";
@@ -9,12 +8,11 @@ interface DynamicObject {
 
 export const UserModel: DynamicObject = {};
 
-//TODO: Implement Authenticate
 UserModel.authenticate = async function (
   inputUsername: string,
   inputPassword: string
 ) {
-  const userRepository = await AppDataSource.getRepository(RegisteredUser);
+  const userRepository = AppDataSource.getRepository(RegisteredUser);
 
   //Checking to see if the username
   let user = await userRepository.find({
@@ -32,7 +30,7 @@ UserModel.authenticate = async function (
   let checkPassword = bcrypt.compareSync(inputPassword, user[0].password);
 
   //Return false if theres no user otherwise return true and console.log the user
-  if (checkPassword == false) {
+  if (!checkPassword) {
     return false;
   } else {
     console.log(user);
@@ -40,7 +38,6 @@ UserModel.authenticate = async function (
   }
 };
 
-//TODO: Implement Register
 UserModel.register = async function (
   inputFirstName: string,
   inputLastName: string,
@@ -48,7 +45,7 @@ UserModel.register = async function (
   inputPassword: string,
   inputEmail: string
 ) {
-  const userRepository = await AppDataSource.getRepository(RegisteredUser);
+  const userRepository = AppDataSource.getRepository(RegisteredUser);
   const salt = bcrypt.genSaltSync(10);
 
   //Check if username already exists
@@ -59,7 +56,7 @@ UserModel.register = async function (
   });
 
   //If the username exist in the database return false
-  if (!(userUsername.length === 0)) {
+  if (userUsername.length != 0) {
     console.log("User already exist");
     return false;
   }
@@ -72,7 +69,7 @@ UserModel.register = async function (
   });
 
   //If the email exist in the database return false
-  if (!(userEmail.length === 0)) {
+  if ((userEmail.length === 0)) {
     console.log("Email already exist");
     return false;
   }
@@ -95,10 +92,10 @@ UserModel.register = async function (
   return true;
 };
 
-UserModel.search = async function (searchStr: string) {
+UserModel.search = async (searchStr: string) => {
   let tokens = searchStr.split(" ");
   let users: RegisteredUser[] = [];
-  const userRepository = await AppDataSource.getRepository(RegisteredUser);
+  const userRepository = AppDataSource.getRepository(RegisteredUser);
 
   console.log(tokens);
 
