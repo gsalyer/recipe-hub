@@ -11,7 +11,7 @@ import { RecipeToCookbook } from "@entities/RecipeToCookbook";
 const dotenv = require("dotenv");
 dotenv.config();
 
-const AppDataSource = new DataSource({
+export const AppDataSource = new DataSource({
   type: "mysql",
   host: process.env.HOST,
   port: 3306,
@@ -24,15 +24,3 @@ const AppDataSource = new DataSource({
   migrations: [],
   subscribers: [],
 });
-
-//this is asynchronous... It takes a while to initialize
-AppDataSource.initialize()
-  .then(() => {
-    console.log("Data Source has been initialized!");
-  })
-  .catch((err) => {
-    console.log("Error during Data Source initialization", err);
-  });
-
-// TODO: Possibly need to export after initialization
-export { AppDataSource };
