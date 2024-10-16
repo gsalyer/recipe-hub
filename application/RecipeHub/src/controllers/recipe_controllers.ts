@@ -9,7 +9,7 @@ export const getAllRecipes = async (
   next: NextFunction
 ) => {
   try {
-    const retrievedRecipes = await RecipeModel.search();
+    const retrievedRecipes = await RecipeModel.search("");
     if (typeof retrievedRecipes === "undefined") {
       console.log("found nothing");
     }
