@@ -3,15 +3,15 @@ import express, { Express, Request, Response } from "express";
 // import MySQLStore from 'express-mysql-session';
 // requires js import otherwise the MySqlStore() argument wont take pool
 import session from "express-session";
-import { AppDataSource } from "@config/data_source";
+import { AppDataSource } from "./src/config/data_source";
 import handlebar from "handlebars";
 import ltx from "ltx";
 import fs from "fs";
 import path from "path";
 
 // Import routers
-const userRouter = require("@routes/user_routes");
-const recipeRouter = require("@routes/recipe_routes");
+const userRouter = require("./src/routes/user_routes");
+const recipeRouter = require("./src/routes/recipe_routes");
 
 // Typescript import format does not work for the following
 const handlebars = require("express-handlebars");

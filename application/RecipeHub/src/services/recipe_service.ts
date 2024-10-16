@@ -1,5 +1,8 @@
-import { AppDataSource } from "@config/data_source";
-import { Recipe } from "@entities/recipe_entity";
+import { AppDataSource } from "../config/data_source";
+import { Recipe } from "../entities/recipe_entity";
+import { Review } from "../entities/review_entity";
+import { RegisteredUser } from "../entities/user_entity";
+import { UserModel } from "./user_services";
 import { Like } from 'typeorm';
 
 //Handles Database Logic concerning a Recipe
@@ -56,3 +59,56 @@ RecipeModel.search = async function (searchStr : string) {
   console.log(filteredRecipes);
   return filteredRecipes;
 };
+
+//TODO: Join Recipes with RegisteredUser Table
+RecipeModel.getRecipeUserData = async function(){
+  //grab the recipes
+  //grab the users for each recipe
+  //join the two tables together
+  //return an array of RecipeUserData
+  let recipeUserData : any[] = await AppDataSource.getRepository(Recipe)
+  .find({
+    relations : {
+      user : true
+    }
+  })
+
+  //truncate sensitive details
+  for (let entity of recipeUserData){
+    entity.user.password = "";
+    entity.user.email = "";
+  }
+  // console.log(recipes);
+  return recipeUserData;
+}
+
+RecipeModel.recalculateRating = async function(rid : number){
+  //grab all reviews referencing the recipe of this rid
+  const recipeRepository = await AppDataSource.getRepository(Recipe)
+  const referencedRecipe = await recipeRepository.findOne({
+    where : {recipeID : rid}
+  });
+
+  if(!referencedRecipe){
+    console.log(`[recalculateRating()] Recipe with ID ${rid} doesn't exist`)
+    return false;
+  }
+
+  const reviewArray : Review[] = await AppDataSource.getRepository(Review).find({
+    where : {recipe : referencedRecipe}
+  })
+
+  //calculate average
+  let average : number = 0;
+  for (let review of reviewArray){
+    average += review.starRating;
+  }
+  average = average / reviewArray.length;
+
+  referencedRecipe.starRating = average;
+
+  //update recipe's star rating
+  recipeRepository.save(referencedRecipe);
+  console.log(`Recalculated star rating for Recipe ${rid}`);
+  return true;
+}

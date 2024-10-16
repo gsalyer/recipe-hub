@@ -1,6 +1,6 @@
 // TODO: Example model for user using TypeORM
 import { Entity, PrimaryGeneratedColumn, Column, BaseEntity } from "typeorm";
-import { AppDataSource } from "@config/data_source";
+import { AppDataSource } from "../config/data_source";
 
 @Entity()
 export class User extends BaseEntity {
