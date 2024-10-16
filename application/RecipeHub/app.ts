@@ -94,6 +94,10 @@ app.get("/registration", (req, res) => {
   res.render("registration", { title: "Registration Page" });
 });
 
+app.get("/about", (req, res) => {
+  res.render("about", {title: "About Page"})
+})
+
 app.listen(port, () => {
   console.log(`Example app listening on port ${port} 
   @ http://localhost:${port}`);
