@@ -1,6 +1,6 @@
 import { Router } from "express";
 // import { registerUser, loginUser, getProfile } from '@controllers/user_controller';
-const { registerUser, loginUser } = require("@controllers/user_controller");
+const { registerUser, loginUser } = require("../controllers/user_controllers");
 // TODO: Import middleware
 
 const router = Router();

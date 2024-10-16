@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import { RecipeModel } from "@services/recipe_service";
+import { RecipeModel } from "../services/recipe_service";
 import { Recipe } from "../entities/recipe_entity";
 
 export const getAllRecipes = async (
@@ -38,4 +38,10 @@ export const searchRecipe = async (req: Request,res: Response,next: NextFunction
   } catch (err) {
       next(err);
   }
+}
+
+export const testJoin = async (req: Request,res: Response,next: NextFunction) => {
+  const result = await RecipeModel.getRecipeUserData();
+  console.log(result);
+  res.send(result);
 }

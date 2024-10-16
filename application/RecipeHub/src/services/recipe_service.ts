@@ -1,5 +1,7 @@
-import { AppDataSource } from "@config/data_source";
-import { Recipe } from "@entities/recipe_entity";
+import { AppDataSource } from "../config/data_source";
+import { Recipe } from "../entities/recipe_entity";
+import { RegisteredUser } from "../entities/user_entity";
+import { UserModel } from "./user_services";
 import { Like } from 'typeorm';
 
 //Handles Database Logic concerning a Recipe
@@ -56,3 +58,25 @@ RecipeModel.search = async function (searchStr : string) {
   console.log(filteredRecipes);
   return filteredRecipes;
 };
+
+//TODO: Join Recipes with RegisteredUser Table
+RecipeModel.getRecipeUserData = async function(){
+  //grab the recipes
+  //grab the users for each recipe
+  //join the two tables together
+  //return an array of RecipeUserData
+  let recipeUserData : any[] = await AppDataSource.getRepository(Recipe)
+  .find({
+    relations : {
+      user : true
+    }
+  })
+
+  //truncate sensitive details
+  for (let entity of recipeUserData){
+    entity.user.password = "";
+    entity.user.email = "";
+  }
+  // console.log(recipes);
+  return recipeUserData;
+}
