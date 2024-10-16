@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import { RecipeModel } from "../services/recipe_service";
+import { ReviewModel } from "../services/review_service";
 import { Recipe } from "../entities/recipe_entity";
 
 export const getAllRecipes = async (
@@ -40,8 +41,12 @@ export const searchRecipe = async (req: Request,res: Response,next: NextFunction
   }
 }
 
-export const testJoin = async (req: Request,res: Response,next: NextFunction) => {
-  const result = await RecipeModel.getRecipeUserData();
-  console.log(result);
+export const test = async (req: Request,res: Response,next: NextFunction) => {
+  // const rid = req.body.rid;
+  // const rating = req.body.rating;
+  const result = await ReviewModel.addReview(req.body.rid, req.body.rating);
+  const updated = await RecipeModel.recalculateRating(req.body.rid);
+  console.log("Added Review: " + result);
+  console.log("Recalculated: " + updated)
   res.send(result);
 }
