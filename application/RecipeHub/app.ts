@@ -3,6 +3,11 @@ import express, { Express, Request, Response } from "express";
 // import MySQLStore from 'express-mysql-session';
 // requires js import otherwise the MySqlStore() argument wont take pool
 import session from "express-session";
+
+// Load environment variables
+import { config } from "dotenv";
+config({ override: true });
+
 import { AppDataSource } from "./src/config/data_source";
 import handlebar from "handlebars";
 import ltx from "ltx";
@@ -17,9 +22,11 @@ const recipeRouter = require("./src/routes/recipe_routes");
 const handlebars = require("express-handlebars");
 const MySQLStore = require("express-mysql-session")(session);
 
+
+
 // TODO: Convert basic port setup to .dotenv instead of static
-const port = process.env.AWS_RDS_PORT || 3000;
-console.log(port);
+const port = +process.env.LOCAL_PORT;
+// console.log(port);
 
 // Application obj setup
 const app: Express = express();
@@ -95,13 +102,12 @@ app.get("/registration", (req, res) => {
 });
 
 app.get("/about", (req, res) => {
-  res.render("about", {title: "About Page"})
-})
+  res.render("about", { title: "About Page" });
+});
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port} 
-  @ http://localhost:${port}`);
-  console.log(AppDataSource.isInitialized);
+  -> http://localhost:${port}`);
 });
 
 // HTML Error rout
