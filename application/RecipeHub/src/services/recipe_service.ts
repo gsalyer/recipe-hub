@@ -22,7 +22,7 @@ RecipeModel.rank = async function (recipes : Recipe[]) {
 };
 
 //TODO: Implement Search Algorithm for Recipes
-RecipeModel.search = async function (searchStr : string) {
+RecipeModel.search = async function (searchStr : string, appendUserOption : boolean) {
   
   let tokens = searchStr.split(" ");
   // let tokens =  typeof(searchStr) === "string" ? searchStr.split(" ") :  console.log('Finding all'); 
@@ -33,14 +33,29 @@ RecipeModel.search = async function (searchStr : string) {
 
   //Search on each token
   //THIS ALGORITHM MAY BE VULNERABLE TO SQL-INJECTION, BUT IT'LL DO FOR NOW!!
-  for (let token of tokens){
+  if(appendUserOption == false){
+    for (let token of tokens){
       let result : Recipe[] = await recipeRepository.find({
           where : [{name: Like(`%${token}%`)},
           {ingredientList: Like(`%${token}%`)},
           {instructions: Like(`%${token}%`)}]
       });
       recipes = recipes.concat(result);
-  } //LETS GOOOOOOO
+    }
+  }
+  else{
+    for (let token of tokens){
+      let result : Recipe[] = await recipeRepository.find({
+          relations : {
+            user : true
+          },
+          where : [{name: Like(`%${token}%`)},
+          {ingredientList: Like(`%${token}%`)},
+          {instructions: Like(`%${token}%`)}]
+      });
+      recipes = recipes.concat(result);
+    }
+  }
 
   //Remove duplicates
   // go through each recipe
@@ -64,17 +79,29 @@ RecipeModel.search = async function (searchStr : string) {
 };
 
 //TODO: Join Recipes with RegisteredUser Table
-RecipeModel.getRecipeUserData = async function(){
+RecipeModel.getRecipeUserData = async function(searchStr : string, isRanked : string){
   //grab the recipes
   //grab the users for each recipe
   //join the two tables together
   //return an array of RecipeUserData
-  let recipeUserData : any[] = await AppDataSource.getRepository(Recipe)
-  .find({
-    relations : {
-      user : true
-    }
-  })
+
+  //find a way to use search and rank in here
+  // let recipeUserData : Recipe[] = await AppDataSource.getRepository(Recipe)
+  // .find({
+  //   relations : {
+  //     user : true
+  //   }
+  // })
+
+  let recipeUserData : Recipe[] = await RecipeModel.search(searchStr, true);
+
+  for (let recipe of recipeUserData){
+    console.log(recipe.user)
+  }
+
+  if (isRanked){
+    recipeUserData = await RecipeModel.rank(recipeUserData);
+  }
 
   //truncate sensitive details
   for (let entity of recipeUserData){
