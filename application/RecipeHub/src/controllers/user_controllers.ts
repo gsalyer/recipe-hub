@@ -58,10 +58,10 @@ export const loginUser = async (
 
     if (doesAccountExist == true) {
       console.log("Success");
-      res.send("Valid Credentials, Logged in!");
+      res.redirect("/");
     } else {
       console.log("Invalid credentials");
-      res.send("Invalid Credentials!");
+      res.redirect("/login");
     }
   } catch (err) {
     next(err);

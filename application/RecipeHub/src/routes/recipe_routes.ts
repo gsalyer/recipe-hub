@@ -10,7 +10,7 @@ const router = Router();
 
 router.get("/", getAllRecipes);
 
-router.post("/searchResults", searchRecipe); // TODO: Change to GET eventually
+router.post("/searchResults", getAllRecipes); // TODO: Change to GET eventually
 
 router.post("/rateRecipe", rateRecipe);
 

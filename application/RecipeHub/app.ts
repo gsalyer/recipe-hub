@@ -110,10 +110,6 @@ app.get("/about", (req, res) => {
 });
 
 
-//TODO: HOOK GET ROUTE TO LOGIN PAGE
-app.get("/login", (req, res) => {
-  res.render("about", {title: "Login Page"});
-});
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port} 

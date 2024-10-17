@@ -68,15 +68,15 @@
     </style>
 
     <!-- Search Form -->
-    <form id="search-form" action="/search" method="GET">
+    <form id="search-form" action="/searchResults" method="POST">
         <div class="search-bar">
-            <input type="text" name="query" id="search-input" placeholder="Search for recipes..." required>
+            <input type="text" name="searchStr" id="search-input" placeholder="Search for recipes..." required>
             <button type="submit">Search</button>
         </div>
 
         <!-- Checkbox -->
         <div class="filter-checkbox">
-            <input type="checkbox" id="filter-rating" name="filterRating" value="true">
+            <input type="checkbox" id="filter-rating" name="isRanked" value="true">
             <label for="filter-rating">4 stars and above</label>
         </div>
     </form>
