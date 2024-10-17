@@ -4,7 +4,7 @@ import "reflect-metadata";
 import { RegisteredUser } from "@entities/user_entity";
 import { Cookbook } from "@entities/cookbook_entity";
 import { Recipe } from "@entities/recipe_entity";
-import { RecipeToCookbook } from "@entities/RecipeToCookbook";
+import { RecipeToCookbook } from "@entities/recipetocookbook_entity";
 import { Review } from "@entities/review_entity";
 
 export const AppDataSource = new DataSource({

@@ -1,30 +1,25 @@
-import exp = require("constants")
-import { Entity, PrimaryGeneratedColumn, Column, OneToMany} from "typeorm"
-import { RecipeToCookbook } from "./RecipeToCookbook"
+import exp = require("constants");
+import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from "typeorm";
+import { RecipeToCookbook } from "./recipetocookbook_entity";
 
-
-@Entity({name: 'CookBook'})
+@Entity({ name: "CookBook" })
 export class Cookbook {
+  @PrimaryGeneratedColumn({ name: "cookbook_ID" })
+  cookbookID: number;
 
+  @Column({
+    length: 45,
+  })
+  name: string;
 
-    @PrimaryGeneratedColumn({name: 'cookbook_ID'})
-    cookbookID: number
+  @Column({
+    length: 300,
+  })
+  description: string;
 
-
-    @Column({
-        length: 45
-    })
-    name: string
-
-
-    @Column({
-        length: 300
-    })
-    description: string
-
-
-    @OneToMany(() => RecipeToCookbook, (cookbookAssociative) => cookbookAssociative.cookbook)
-    cookbookAssociative: RecipeToCookbook
-
-
+  @OneToMany(
+    () => RecipeToCookbook,
+    (cookbookAssociative) => cookbookAssociative.cookbook
+  )
+  cookbookAssociative: RecipeToCookbook;
 }

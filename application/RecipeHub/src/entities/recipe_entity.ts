@@ -8,7 +8,7 @@ import {
   OneToMany,
 } from "typeorm";
 import { RegisteredUser } from "./user_entity";
-import { RecipeToCookbook } from "./RecipeToCookbook";
+import { RecipeToCookbook } from "./recipetocookbook_entity";
 import { Review } from "./review_entity";
 
 @Entity({ name: "Recipe" })
@@ -43,7 +43,7 @@ export class Recipe {
   })
   image: string;
 
-  @Column({type: "double", name: 'star_rating'})
+  @Column({ type: "double", name: "star_rating" })
   starRating: number;
 
   @Column()
