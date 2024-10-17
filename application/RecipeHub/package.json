@@ -1,16 +1,58 @@
 {
   "name": "recipehub",
   "version": "1.0.0",
-  "main": "app.js",
+  "main": "app.ts",
   "scripts": {
-    "start": "nodemon app.js"
+    "build": "npx tsc && npx tsc-alias && npm run copy-views && npm run copy-public",
+    "start": "nodemon dist/app.js",
+    "dev": "nodemon app.ts",
+    "db": "nodemon src/database.ts",
+    "copy-views": "copyfiles ./src/views/**/*.hbs './src/views/**/*.hbs' ./dist/",
+    "copy-public": "copyfiles ./src/public/**/* './src/public/**/*' ./dist/"
   },
   "author": "",
   "license": "ISC",
   "description": "",
   "devDependencies": {
-    "express": "^4.21.0",
+    "@types/node": "^22.7.4",
+    "copyfiles": "^2.4.1",
+    "express": "^4.21.1",
     "express-handlebars": "^8.0.1",
-    "nodemon": "^3.1.5"
+    "nodemon": "^3.1.7",
+    "ts-node": "^10.9.2",
+    "tsc-alias": "^1.8.10"
+  },
+  "dependencies": {
+    "@types/bcrypt": "^5.0.2",
+    "@types/express": "^5.0.0",
+    "@types/express-mysql-session": "^3.0.6",
+    "@types/ltx": "^3.0.8",
+    "@types/mysql2": "github:types/mysql2",
+    "aws-ssl-profiles": "^1.1.2",
+    "bcrypt": "^5.1.1",
+    "dotenv": "^16.4.5",
+    "express-mysql-session": "^3.0.3",
+    "express-session": "^1.18.0",
+    "handlebars": "^4.7.8",
+    "handlebars-helper-inlinesvg": "^1.0.4",
+    "ltx": "^3.0.0",
+    "mysql2": "^3.11.3",
+    "mysql2-promise": "^0.1.4",
+    "reflect-metadata": "^0.2.2",
+    "tsconfig-paths": "^4.2.0",
+    "typeorm": "^0.3.20"
+  },
+  "nodemonConfig": {
+    "ignore": [
+      "**/*.test.ts",
+      "**/*.spec.ts",
+      ".git",
+      "node_modules"
+    ],
+    "watch": [
+      "src"
+    ],
+    "exec": "node -r tsconfig-paths/register -r ts-node/register",
+    "ext": "ts, js"
   }
 }

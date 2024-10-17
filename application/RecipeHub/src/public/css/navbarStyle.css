@@ -1,0 +1,147 @@
+/* Navbar Styles */
+.sidebar {
+    height: 100%; 
+    width: 0;
+    position: fixed; 
+    z-index: 1; 
+    top: 0;
+    left: 0;
+    background-color: #111;
+    overflow-x: hidden; 
+    padding-top: 60px; 
+    transition: 0.5s; 
+  }
+
+  .sidebar a {
+    padding: 0px 8px 8px 32px;
+    text-decoration: none;
+    font-size: 25px;
+    color: black;
+    display: block;
+    transition: 0.3s;
+    justify-content: center;
+  }
+
+  .sidebar a:hover {
+  color: #f1f1f1;
+}
+
+.sidebar .closebtn {
+  position: absolute;
+  top: 0;
+  right: 25px;
+  font-size: 36px;
+  margin-left: 50px;
+  align-items: center;
+}
+
+/* The button used to open the sidebar */
+.btn {
+  height: 4rem;
+  margin-right: 1.5rem !important;
+  margin-left: 2rem !important;
+  color: black !important;
+  font-size: 25px !important;
+  font-weight: bold;
+}
+
+/* Style page content - use this if you want to push the page content to the right when you open the side navigation */
+#main {
+  transition: margin-left .5s; /* If you want a transition effect */
+  width: 100%;
+  display: inline-block;
+}
+
+/* On smaller screens, where height is less than 450px, change the style of the sidenav (less padding and a smaller font size) */
+@media screen and (max-height: 450px) {
+  .sidebar {padding-top: 15px;}
+  .sidebar a {font-size: 18px;}
+  nav {
+    flex-direction: column;
+  }
+  .nav-left .nav-right {
+    margin-top: 10px;
+    justify-content: center;
+  }
+}
+
+/* Navbar Styling */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #333;
+}
+
+.nav-left .nav-right {
+  display: flex;
+  gap: 15px;
+}
+
+a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 4px;
+    }
+
+a:hover {
+  background-color: #555; /* Hover effect */
+}
+.nav-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-grow: 1;
+}
+
+.search-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%; /* Let it take full space */
+  max-width: 500px; /* Limit to a reasonable size */
+  margin: 0 auto;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  width: 100%; /* Make sure the search bar fills the width */
+  height: 45px; /* Uniform height */
+}
+
+.search-bar input[type="text"] {
+  flex-grow: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 25px 0 0 25px;
+  height: 45px; /* Ensure consistent height */
+}
+
+.search-bar button {
+  padding: 0 15px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 0 25px 25px 0;
+  cursor: pointer;
+  height: 45px; /* Match button height to input */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.filter-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 5px;
+}
+
+.filter-checkbox label {
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+}
