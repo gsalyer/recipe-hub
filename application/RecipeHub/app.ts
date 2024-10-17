@@ -100,6 +100,10 @@ app.use("/", recipeRouter);
 app.get("/registration", (req, res) => {
   res.render("registration", { title: "Registration Page" });
 });
+//Route for the login apage
+app.get('/login', (req, res) => {
+  res.render('login', { title: 'Login' });
+});
 
 app.get("/about", (req, res) => {
   res.render("about", { title: "About Page" });

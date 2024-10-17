@@ -89,7 +89,6 @@ a {
 a:hover {
   background-color: #555; /* Hover effect */
 }
-
 </style>
 <script>
   function openNav() {
@@ -107,23 +106,30 @@ a:hover {
   </div>
   <buttton class="openbtn">poop</buttton>
 </div> --}}
-
 <nav class="navbar navbar-expand-lg navbar-light bg-dark" style="width: 100%;">
-  <div class="container-fluid">
-    <div class="main nav-left">
+  <div class="container-fluid" style="display: flex; justify-content: space-between;">
+    
+    <!-- Left side (logo and menu button) -->
+    <div class="main nav-left" style="display: flex; align-items: center;">
       <button class="btn bg-light" onclick="openNav()">
         {{svg 'menu-collapsed' height='40' width='40'}}
       </button>
       <button class="btn bg-light"><small>logo here</small></button>
     </div>
-    <div class="main spacer"></div>
-    <div class="main nav-right">
-      <button class="btn bg-light">
-        button
-      </button>
+
+    <!-- Centered Search Bar -->
+    <div class="main nav-center" style="flex-grow: 1; display: flex; justify-content: center;">
+      {{> search}} <!-- Search partial here -->
     </div>
+
+    <!-- Right side (Button) -->
+    <div class="main nav-right" style="display: flex; align-items: center;">
+      <button class="btn bg-light">button</button>
+    </div>
+    
   </div>
 </nav>
+
 
 
 <div id="mySidebar" class="sidebar">
@@ -131,13 +137,13 @@ a:hover {
     Close
   </a>
   <hr>
-  <a href="javascript:void(0)" onclick="closeNave()">
+  <a href="/login" onclick="closeNave()">
     Login
   </a>
   <a href="/registration" onclick="closeNave()">
     Register
   </a>
-  <a href="javascript:void(0)" onclick="closeNave()">
+  <a href="/" onclick="closeNave()">
     Home
   </a>
 </div>
