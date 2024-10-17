@@ -1,5 +1,5 @@
 import exp = require("constants")
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn, OneToMany,} from "typeorm"
+import { Entity, PrimaryGeneratedColumn, Column, OneToMany} from "typeorm"
 import { RecipeToCookbook } from "./RecipeToCookbook"
 
 

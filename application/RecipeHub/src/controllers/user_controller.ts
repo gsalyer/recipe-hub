@@ -1,12 +1,7 @@
 import { Request, Response, NextFunction } from "express";
-import { HttpError } from "../utils/http_error";
 
-import bcrypt from "bcrypt";
-import { AppDataSource } from "../config/data_source";
-import { RegisteredUser } from "../entities/user_entity";
 import { UserService } from "../services/user_services";
 
-// TODO: Register new user
 export const registerUser = async (
   req: Request,
   res: Response,
@@ -30,7 +25,7 @@ export const registerUser = async (
       email
     );
 
-    if (isUserValid == true) {
+    if (isUserValid) {
       console.log("Success");
       res.redirect("/");
       return;
@@ -56,7 +51,7 @@ export const loginUser = async (
 
     let doesAccountExist = await UserService.authenticate(username, password);
 
-    if (doesAccountExist == true) {
+    if (doesAccountExist) {
       console.log("Success");
       res.redirect("/");
     } else {

@@ -8,7 +8,7 @@ import session from "express-session";
 import { config } from "dotenv";
 config({ override: true });
 
-import { AppDataSource } from "./src/config/data_source";
+// import { AppDataSource } from "./src/config/data_source";
 import handlebar from "handlebars";
 import ltx from "ltx";
 import fs from "fs";
@@ -23,8 +23,6 @@ const handlebars = require("express-handlebars");
 const MySQLStore = require("express-mysql-session")(session);
 
 
-
-// TODO: Convert basic port setup to .dotenv instead of static
 const port = +process.env.LOCAL_PORT;
 // console.log(port);
 
@@ -97,15 +95,15 @@ app.use("/user", userRouter);
 
 app.use("/", recipeRouter);
 // Route for the registration page
-app.get("/registration", (req, res) => {
+app.get("/registration", (req: Request, res: Response) => {
   res.render("registration", { title: "Registration Page" });
 });
 //Route for the login apage
-app.get('/login', (req, res) => {
-  res.render('login', { title: 'Login' });
+app.get("/login", (req: Request, res: Response) => {
+  res.render("login", { title: "Login" });
 });
 
-app.get("/about", (req, res) => {
+app.get("/about", (req: Request, res: Response) => {
   res.render("about", { title: "About Page" });
 });
 

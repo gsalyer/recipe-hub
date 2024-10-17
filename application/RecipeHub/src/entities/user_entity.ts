@@ -1,9 +1,8 @@
-import exp = require("constants");
+import exp = require("constants"); //TODO: Needed?
 import {
   Entity,
   PrimaryGeneratedColumn,
   Column,
-  ManyToOne,
   JoinColumn,
   OneToMany,
 } from "typeorm";
@@ -42,6 +41,6 @@ export class RegisteredUser {
   email: string;
 
   @OneToMany(() => Recipe, (recipe) => recipe.user)
-  @JoinColumn({name: "fk_recipe"})
+  @JoinColumn({ name: "fk_recipe" })
   recipe: Recipe;
 }
