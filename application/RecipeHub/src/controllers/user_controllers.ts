@@ -5,7 +5,7 @@ import { createUser, findUserByEmail } from "../services/ex_user_model";
 import bcrypt from "bcrypt";
 import { AppDataSource } from "../config/data_source";
 import { RegisteredUser } from "../entities/user_entity";
-import { UserModel } from "../services/user_services";
+import { UserService } from "../services/user_services";
 
 // TODO: Register new user
 export const registerUser = async (
@@ -23,7 +23,7 @@ export const registerUser = async (
       return;
     }
 
-    let isUserValid = await UserModel.register(
+    let isUserValid = await UserService.register(
       firstName,
       lastName,
       username,
@@ -55,7 +55,7 @@ export const loginUser = async (
   try {
     const { username, password } = req.body;
 
-    let doesAccountExist = await UserModel.authenticate(username, password);
+    let doesAccountExist = await UserService.authenticate(username, password);
 
     if (doesAccountExist == true) {
       console.log("Success");

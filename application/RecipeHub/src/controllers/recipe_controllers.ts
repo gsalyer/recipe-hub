@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from "express";
-import { RecipeModel } from "../services/recipe_service";
-import { ReviewModel } from "../services/review_service";
+import { RecipeService } from "../services/recipe_service";
+import { ReviewService } from "../services/review_service";
 import { Recipe } from "../entities/recipe_entity";
 
 export const getAllRecipes = async (
@@ -9,12 +9,19 @@ export const getAllRecipes = async (
   next: NextFunction
 ) => {
   try {
-    //const recipeList = await RecipeModel.getAll();
+    //const recipeList = await RecipeService.getAll();
     let searchStr = "";
     let isRanked = false;
-    if(req.body.searchStr){searchStr = req.body.searchStr}; //string from search bar
-    if(req.body.isRanked){isRanked = true}; //checkbox for ranked search
-    const recipeList = await RecipeModel.getRecipeUserData(searchStr, isRanked);
+    if (req.body.searchStr) {
+      searchStr = req.body.searchStr;
+    } //string from search bar
+    if (req.body.isRanked) {
+      isRanked = true;
+    } //checkbox for ranked search
+    const recipeList = await RecipeService.getRecipeUserData(
+      searchStr,
+      isRanked
+    );
     if (recipeList.length == 0) {
       console.log("No recipes found");
     }
@@ -33,7 +40,7 @@ export const getAllRecipesSorted = async (
 ) => {
   try {
     const isSorted = true;
-    const recipeList = await RecipeModel.getAll(isSorted);
+    const recipeList = await RecipeService.getAll(isSorted);
     if (recipeList.length == 0) {
       console.log("No recipes found");
     }
@@ -52,11 +59,11 @@ export const searchRecipe = async (
 ) => {
   try {
     const searchStr = req.body.searchStr;
-    let results: Recipe[] = await RecipeModel.search(searchStr);
+    let results: Recipe[] = await RecipeService.search(searchStr);
 
     //ranked search option
     if (req.body.rankSearch == "true") {
-      results = await RecipeModel.rank(results);
+      results = await RecipeService.rank(results);
       console.log("Sorting results");
     }
 
@@ -76,8 +83,8 @@ export const rateRecipe = async (
   // const rating = req.body.rating;
   console.log(req.body);
 
-  const result = await ReviewModel.addReview(req.body.rid, req.body.rating);
-  const updated = await RecipeModel.recalculateRating(req.body.rid);
+  const result = await ReviewService.addReview(req.body.rid, req.body.rating);
+  const updated = await RecipeService.recalculateRating(req.body.rid);
   console.log("Added Review: " + result);
   console.log("Recalculated: " + updated);
   res.redirect("/");
@@ -87,8 +94,8 @@ export const rateRecipe = async (
 export const test = async (req: Request, res: Response, next: NextFunction) => {
   // const rid = req.body.rid;
   // const rating = req.body.rating;
-  let result = await ReviewModel.addReview(req.body.rid, req.body.rating);
-  const updated = await RecipeModel.recalculateRating(req.body.rid);
+  let result = await ReviewService.addReview(req.body.rid, req.body.rating);
+  const updated = await RecipeService.recalculateRating(req.body.rid);
   console.log("Added Review: " + result);
   console.log("Recalculated: " + updated);
   let searchStr = "";
@@ -103,6 +110,6 @@ export const test = async (req: Request, res: Response, next: NextFunction) => {
     isRanked = true;
   }
 
-  result = await RecipeModel.getRecipeUserData(searchStr, isRanked);
+  result = await RecipeService.getRecipeUserData(searchStr, isRanked);
   res.send(result);
 };
