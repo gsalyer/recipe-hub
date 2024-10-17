@@ -1,11 +1,11 @@
 import { DataSource } from "typeorm";
 
 import "reflect-metadata";
-import { RegisteredUser } from "../entities/user_entity";
-import { Cookbook } from "../entities/cookbook_entity";
-import { Recipe } from "../entities/recipe_entity";
-import { RecipeToCookbook } from "../entities/RecipeToCookbook";
-import { Review } from "../entities/review_entity";
+import { RegisteredUser } from "@entities/user_entity";
+import { Cookbook } from "@entities/cookbook_entity";
+import { Recipe } from "@entities/recipe_entity";
+import { RecipeToCookbook } from "@entities/RecipeToCookbook";
+import { Review } from "@entities/review_entity";
 
 export const AppDataSource = new DataSource({
   type: "mysql",
@@ -24,4 +24,3 @@ export const AppDataSource = new DataSource({
 AppDataSource.initialize().catch((err) => {
   console.error("Error during Data Source initialization", err);
 });
-

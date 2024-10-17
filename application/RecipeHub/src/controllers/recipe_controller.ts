@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from "express";
-import { RecipeService } from "../services/recipe_service";
-import { ReviewService } from "../services/review_service";
-import { Recipe } from "../entities/recipe_entity";
+import { RecipeService } from "@services/recipe_service";
+import { ReviewService } from "@services/review_service";
+import { Recipe } from "@entities/recipe_entity";
 
 export const getAllRecipes = async (
   req: Request,

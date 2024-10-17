@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 
-import { UserService } from "../services/user_services";
+import { UserService } from "@services/user_services";
 
 export const registerUser = async (
   req: Request,

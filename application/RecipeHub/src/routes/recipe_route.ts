@@ -4,9 +4,9 @@ import {
   searchRecipe,
   test,
   rateRecipe,
-} from "../controllers/recipe_controller";
+} from "@controllers/recipe_controller";
 const router = Router();
-// const {searchRecipe, test, rateRecipe} = require("../controllers/recipe_controllers");
+// const {searchRecipe, test, rateRecipe} = require("@controllers/recipe_controllers");
 
 router.get("/", getAllRecipes);
 

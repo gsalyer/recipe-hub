@@ -1,6 +1,6 @@
-import { AppDataSource } from "../config/data_source";
-import { Review } from "../entities/review_entity";
-import { Recipe } from "../entities/recipe_entity";
+import { AppDataSource } from "@config/data_source";
+import { Review } from "@entities/review_entity";
+import { Recipe } from "@entities/recipe_entity";
 
 interface DynamicObject {
   [index: string]: Function;

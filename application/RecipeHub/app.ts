@@ -2,26 +2,25 @@
 import express, { Express, Request, Response } from "express";
 // import MySQLStore from 'express-mysql-session';
 // requires js import otherwise the MySqlStore() argument wont take pool
-import session from "express-session";
+// import session from "express-session";
 
 // Load environment variables
 import { config } from "dotenv";
 config({ override: true });
 
-// import { AppDataSource } from "./src/config/data_source";
+// import { AppDataSource } from "@config/data_source";
 import handlebar from "handlebars";
 import ltx from "ltx";
 import fs from "fs";
 import path from "path";
 
 // Import routers
-const userRouter = require("./src/routes/user_routes");
-const recipeRouter = require("./src/routes/recipe_routes");
+const userRouter = require("@routes/user_route");
+const recipeRouter = require("@routes/recipe_route");
 
 // Typescript import format does not work for the following
 const handlebars = require("express-handlebars");
-const MySQLStore = require("express-mysql-session")(session);
-
+// const MySQLStore = require("express-mysql-session")(session);
 
 const port = +process.env.LOCAL_PORT;
 // console.log(port);
@@ -82,7 +81,7 @@ app.engine(
 app.set("view engine", "hbs");
 app.set("views", path.join(__dirname, "src/views"));
 
-app.use(express.static("./src/public"));
+app.use(express.static("@/public"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
@@ -106,8 +105,6 @@ app.get("/login", (req: Request, res: Response) => {
 app.get("/about", (req: Request, res: Response) => {
   res.render("about", { title: "About Page" });
 });
-
-
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port} 
