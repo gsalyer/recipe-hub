@@ -69,7 +69,7 @@ UserService.register = async function (
   });
 
   //If the email exist in the database return false
-  if (userEmail.length === 0) {
+  if (userEmail.length != 0) {
     console.log("Email already exist");
     return false;
   }
