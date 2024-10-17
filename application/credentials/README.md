@@ -16,8 +16,8 @@ up to date with the latest information.
 
   - | **Item**               | **Credentials**                                      |
     |------------------------|------------------------------------------------------|
-    | **Website URL**        | http://54.177.160.13:3000/     |
-    | **SSH URL**            | ec2-54-177-160-13.us-west-1.compute.amazonaws.com                                     |
+    | **Website URL**        | http://recipehub.live:3000/     |
+    | **SSH URL**            | @recipehub.live                                   |
     | **SSH Username**       | ec2-user                             |
     | **SSH Password/Key**   | CSC648PemKey.pem                           |
     | **Database URL**       | database-test1.c7sguwa00v51.us-west-1.rds.amazonaws.com                              |
