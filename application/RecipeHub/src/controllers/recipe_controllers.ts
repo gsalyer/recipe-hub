@@ -9,7 +9,8 @@ export const getAllRecipes = async (
   next: NextFunction
 ) => {
   try {
-    const recipeList = await RecipeModel.getAll();
+    //const recipeList = await RecipeModel.getAll();
+    const recipeList = await RecipeModel.getRecipeUserData("", false);
     if (recipeList.length == 0) {
       console.log("No recipes found");
     }
