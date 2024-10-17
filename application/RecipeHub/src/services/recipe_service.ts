@@ -85,7 +85,7 @@ RecipeModel.search = async function (
 //TODO: Join Recipes with RegisteredUser Table
 RecipeModel.getRecipeUserData = async function (
   searchStr: string,
-  isRanked: string
+  isRanked: boolean
 ) {
   //grab the recipes
   //grab the users for each recipe
@@ -100,7 +100,7 @@ RecipeModel.getRecipeUserData = async function (
   //   }
   // })
 
-  let recipeUserData: Recipe[] = await RecipeModel.search(searchStr, true);
+  let recipeUserData: Recipe[] = await RecipeModel.search(searchStr, true); //append user data
 
   for (let recipe of recipeUserData) {
     console.log(recipe.user);

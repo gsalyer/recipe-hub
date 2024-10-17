@@ -10,7 +10,11 @@ export const getAllRecipes = async (
 ) => {
   try {
     //const recipeList = await RecipeModel.getAll();
-    const recipeList = await RecipeModel.getRecipeUserData("", false);
+    let searchStr = "";
+    let isRanked = false;
+    if(req.body.searchStr){searchStr = req.body.searchStr}; //string from search bar
+    if(req.body.isRanked){isRanked = true}; //checkbox for ranked search
+    const recipeList = await RecipeModel.getRecipeUserData(searchStr, isRanked);
     if (recipeList.length == 0) {
       console.log("No recipes found");
     }
