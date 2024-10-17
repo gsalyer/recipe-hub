@@ -82,7 +82,7 @@ RecipeService.search = async function (
   return filteredRecipes;
 };
 
-//TODO: Join Recipes with RegisteredUser Table
+
 RecipeService.getRecipeUserData = async function (
   searchStr: string,
   isRanked: boolean

@@ -23,7 +23,7 @@ ReviewService.addReview = async (rid: number, starRating0: number) => {
   }
 
   //prep the insert folks
-  const reviewRepository = await AppDataSource.getRepository(Review);
+  const reviewRepository = AppDataSource.getRepository(Review);
 
   const newReview: Review = new Review();
 
