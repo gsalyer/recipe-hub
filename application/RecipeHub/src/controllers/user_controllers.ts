@@ -1,6 +1,5 @@
 import { Request, Response, NextFunction } from "express";
 import { HttpError } from "../utils/http_error";
-import { createUser, findUserByEmail } from "../services/ex_user_model";
 
 import bcrypt from "bcrypt";
 import { AppDataSource } from "../config/data_source";
