@@ -2,7 +2,7 @@
 import { AppDataSource } from "../config/data_source";
 import { Recipe } from "../entities/recipe_entity";
 import { Review } from "../entities/review_entity";
-// import { UserModel } from "./user_services";
+// import { UserService } from "./user_services";
 import { Like } from "typeorm";
 
 //Handles Database Logic concerning a Recipe
@@ -10,16 +10,16 @@ interface DynamicObject {
   [index: string]: Function;
 }
 
-export const RecipeModel: DynamicObject = {};
+export const RecipeService: DynamicObject = {};
 
-RecipeModel.rank = async function (recipes: Recipe[]) {
+RecipeService.rank = async function (recipes: Recipe[]) {
   //sort these based off of star rating (DESC order)
   return recipes.sort((a, b) => {
     return b.starRating - a.starRating;
   });
 };
 
-RecipeModel.search = async function (
+RecipeService.search = async function (
   searchStr: string,
   appendUserOption: boolean
 ) {
@@ -83,7 +83,7 @@ RecipeModel.search = async function (
 };
 
 //TODO: Join Recipes with RegisteredUser Table
-RecipeModel.getRecipeUserData = async function (
+RecipeService.getRecipeUserData = async function (
   searchStr: string,
   isRanked: boolean
 ) {
@@ -100,14 +100,14 @@ RecipeModel.getRecipeUserData = async function (
   //   }
   // })
 
-  let recipeUserData: Recipe[] = await RecipeModel.search(searchStr, true); //append user data
+  let recipeUserData: Recipe[] = await RecipeService.search(searchStr, true); //append user data
 
   for (let recipe of recipeUserData) {
     console.log(recipe.user);
   }
 
   if (isRanked) {
-    recipeUserData = await RecipeModel.rank(recipeUserData);
+    recipeUserData = await RecipeService.rank(recipeUserData);
   }
 
   //truncate sensitive details
@@ -120,7 +120,7 @@ RecipeModel.getRecipeUserData = async function (
   return recipeUserData;
 };
 
-RecipeModel.recalculateRating = async function (rid: number) {
+RecipeService.recalculateRating = async function (rid: number) {
   //grab all reviews referencing the recipe of this rid
   const recipeRepository = AppDataSource.getRepository(Recipe);
   const referencedRecipe = await recipeRepository.findOne({

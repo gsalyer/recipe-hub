@@ -6,9 +6,9 @@ interface DynamicObject {
   [index: string]: Function;
 }
 
-export const UserModel: DynamicObject = {};
+export const UserService: DynamicObject = {};
 
-UserModel.authenticate = async function (
+UserService.authenticate = async function (
   inputUsername: string,
   inputPassword: string
 ) {
@@ -38,7 +38,7 @@ UserModel.authenticate = async function (
   }
 };
 
-UserModel.register = async function (
+UserService.register = async function (
   inputFirstName: string,
   inputLastName: string,
   inputUsername: string,
@@ -69,7 +69,7 @@ UserModel.register = async function (
   });
 
   //If the email exist in the database return false
-  if ((userEmail.length === 0)) {
+  if (userEmail.length === 0) {
     console.log("Email already exist");
     return false;
   }
@@ -92,7 +92,7 @@ UserModel.register = async function (
   return true;
 };
 
-UserModel.search = async (searchStr: string) => {
+UserService.search = async (searchStr: string) => {
   let tokens = searchStr.split(" ");
   let users: RegisteredUser[] = [];
   const userRepository = AppDataSource.getRepository(RegisteredUser);
