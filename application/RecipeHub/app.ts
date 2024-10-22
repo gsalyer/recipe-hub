@@ -22,7 +22,7 @@ const recipeRouter = require("@routes/recipe_route");
 const handlebars = require("express-handlebars");
 // const MySQLStore = require("express-mysql-session")(session);
 
-const port = +process.env.LOCAL_PORT;
+const port = process.env.LOCAL_PORT;
 // console.log(port);
 
 // Application obj setup

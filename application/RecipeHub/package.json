@@ -60,7 +60,7 @@
       "node_modules"
     ],
     "watch": [
-      "src"
+      "src","./"
     ],
     "exec": "node -r tsconfig-paths/register -r ts-node/register",
     "ext": "ts, js"
