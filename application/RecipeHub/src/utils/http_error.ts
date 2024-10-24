@@ -1,6 +1,26 @@
 export class HttpError extends Error {
-  redirectURL: string;
-  status: number;
+  readonly redirectURL: string;
+  readonly status: number;
+
+  // Map static variable names to HTTP status codes
+  static readonly STATUS_CODES: Record<string, number> = {
+    BAD_REQUEST: 400,
+    UNAUTHORIZED: 401,
+    FORBIDDEN: 403,
+    NOT_FOUND: 404,
+    CONFLICT: 409,
+    INTERNAL_SERVER_ERROR: 500,
+  };
+
+  // Map of HTTP status codes to their default messages
+  static readonly STATUS_MESG: Record<number, string> = {
+    400: "Bad Request",
+    401: "Unauthorized",
+    403: "Forbidden",
+    404: "Not Found",
+    409: "Conflict",
+    500: "Internal Server Error",
+  };
 
   constructor(message: string, redirectURL: string, status: number) {
     super(message);
@@ -8,15 +28,15 @@ export class HttpError extends Error {
     this.status = status;
   }
 
-  getMessage() {
+  getMessage(): string {
     return this.message;
   }
 
-  getRedirectURL() {
+  getRedirectURL(): string {
     return this.redirectURL;
   }
 
-  getStatus() {
+  getStatus(): number {
     return this.status;
   }
 }
