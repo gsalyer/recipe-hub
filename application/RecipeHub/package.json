@@ -22,7 +22,6 @@
     "eslint-config-love": "^89.0.0",
     "eslint-import-resolver-typescript": "^3.6.3",
     "eslint-plugin-import-x": "^4.3.1",
-    "eslint-plugin-prettier": "^5.2.1",
     "express": "^4.21.1",
     "express-handlebars": "^8.0.1",
     "globals": "^15.11.0",
@@ -66,7 +65,8 @@
     "ext": "ts, js"
   },
   "prettier": {
-    "plugins": []
+    "trailingComma": "all",
+    "parser": "typescript"
   },
   "eslintConfig": {
     "ignorePatterns": [
