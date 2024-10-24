@@ -1,4 +1,3 @@
-import exp = require("constants");
 import {
   Entity,
   PrimaryGeneratedColumn,
@@ -6,10 +5,11 @@ import {
   ManyToOne,
   JoinColumn,
   OneToMany,
+  ManyToMany,
 } from "typeorm";
 import { RegisteredUser } from "./user_entity";
-import { RecipeToCookbook } from "./recipetocookbook_entity";
 import { Review } from "./review_entity";
+import { Cookbook } from "./cookbook_entity";
 
 @Entity({ name: "Recipe" })
 export class Recipe {
@@ -53,11 +53,8 @@ export class Recipe {
   @JoinColumn({ name: "fk_user" })
   user: RegisteredUser;
 
-  @OneToMany(
-    () => RecipeToCookbook,
-    (recipeAssociative) => recipeAssociative.recipe
-  )
-  recipeAssociative: RecipeToCookbook;
+  @ManyToMany(() => Cookbook, (cookbook) => cookbook.recipes)
+  cookbooks: Cookbook[];
 
   @OneToMany(() => Review, (review) => review.recipe)
   review: Review;

@@ -1,6 +1,11 @@
-import exp = require("constants");
-import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from "typeorm";
-import { RecipeToCookbook } from "./recipetocookbook_entity";
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  ManyToMany,
+  JoinTable,
+} from "typeorm";
+import { Recipe } from "./recipe_entity";
 
 @Entity({ name: "CookBook" })
 export class Cookbook {
@@ -17,9 +22,7 @@ export class Cookbook {
   })
   description: string;
 
-  @OneToMany(
-    () => RecipeToCookbook,
-    (cookbookAssociative) => cookbookAssociative.cookbook
-  )
-  cookbookAssociative: RecipeToCookbook;
+  @ManyToMany(() => Recipe, (recipe) => recipe.cookbooks)
+  @JoinTable()
+  recipes: Recipe[];
 }
