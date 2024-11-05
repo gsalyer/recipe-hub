@@ -14,13 +14,22 @@
   "license": "ISC",
   "description": "",
   "devDependencies": {
+    "@eslint/js": "^9.12.0",
     "@types/node": "^22.7.4",
+    "@typescript-eslint/parser": "^8.10.0",
     "copyfiles": "^2.4.1",
+    "eslint": "^9.12.0",
+    "eslint-config-love": "^89.0.0",
+    "eslint-import-resolver-typescript": "^3.6.3",
+    "eslint-plugin-import-x": "^4.3.1",
     "express": "^4.21.1",
     "express-handlebars": "^8.0.1",
+    "globals": "^15.11.0",
     "nodemon": "^3.1.7",
+    "prettier": "^3.3.3",
     "ts-node": "^10.9.2",
-    "tsc-alias": "^1.8.10"
+    "tsc-alias": "^1.8.10",
+    "typescript-eslint": "^8.9.0"
   },
   "dependencies": {
     "@types/bcrypt": "^5.0.2",
@@ -50,9 +59,20 @@
       "node_modules"
     ],
     "watch": [
-      "src"
+      "src","./"
     ],
     "exec": "node -r tsconfig-paths/register -r ts-node/register",
     "ext": "ts, js"
+  },
+  "prettier": {
+    "trailingComma": "all",
+    "parser": "typescript"
+  },
+  "eslintConfig": {
+    "ignorePatterns": [
+      "dist/*",
+      "node_modules/*"
+    ],
+    "parser": "@typescript-eslint/parser"
   }
 }

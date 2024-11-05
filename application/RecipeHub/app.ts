@@ -22,9 +22,7 @@ const recipeRouter = require("@routes/recipe_route");
 const handlebars = require("express-handlebars");
 // const MySQLStore = require("express-mysql-session")(session);
 
-// const port = +process.env.LOCAL_PORT;
-const port = 3000;
-
+const port = process.env.LOCAL_PORT;
 // console.log(port);
 
 // Application obj setup
@@ -83,7 +81,7 @@ app.engine(
 app.set("view engine", "hbs");
 app.set("views", path.join(__dirname, "src/views"));
 
-app.use(express.static("@/public"));
+app.use(express.static(__dirname + "/src/public"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
