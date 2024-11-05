@@ -1,0 +1,66 @@
+<style>
+    #createCookbookForm {
+        background-color: #58B7E7;
+        width: 370px; 
+        margin: auto;
+        margin-top: 20px;
+        height: 500px;
+        border-radius: 20px;
+    }
+
+    #createCookbookForm > *{
+        display: block;
+        margin-left: 5%;
+        margin-right: 5%;
+    }
+
+    #cookbookFormHeader {
+        font-weight: bold;
+    }
+
+    #createCookbookForm > label {
+        background-color: green;
+        margin-bottom : 0;
+        margin-top : 10px;
+        width: fit-content;
+    }
+
+    #createCookbookform > input,
+    #createCookbookform > textarea {
+        background-color: pink;
+        border-radius: 10px;
+        width: 90%;
+        resize: none;
+        border-style: none;
+        box-shadow: 0px 2px 5px rgba(0,0,0,0.3); 
+    }
+
+    #createCookbookform > textarea {
+        height: 100px;
+    }
+
+</style>
+<form id="createCookbookForm">
+    <!--
+    Cookbook Creation Header Form 
+    Cookbook Title
+    Cookbook Description
+    Contributors Field
+    Is Private Button
+    Upload Thumbnail Button
+    Return to Cookbooks Link
+    Create Cookbook Submit Button
+     -->
+    <h2 id="CookbookFormHeader">Cookbook Creation</h2>
+    <label for="title">Title</label>
+    <input type="text" id="title">
+    <label for="description">Description</label>
+    <textarea type="text" id="description"></textarea>
+    <label for="contributors">Contributors</label>
+    <textarea type="text" id="contributors"></textarea>
+    <button type="button">Is Private?</button>
+    <button type="button">Upload Thumbnail</button>
+    <a>Return to Cookbooks</a>
+    <button type="button">Create Cookbook</button>
+
+</form>

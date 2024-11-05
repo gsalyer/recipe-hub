@@ -93,6 +93,12 @@ app.use("/user", userRouter);
 // });
 
 app.use("/", recipeRouter);
+
+app.get("/createCookbook", (req: Request, res: Response) => {
+  console.log("Rendering Create Cookbook Page...");
+  res.render("createCookbook");
+})
+
 // Route for the registration page
 app.get("/registration", (req: Request, res: Response) => {
   res.render("registration", { title: "Registration Page" });
