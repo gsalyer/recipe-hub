@@ -43,7 +43,7 @@ nav {
   justify-content: space-between;
   align-items: center;
   padding: 10px 20px;
-  background-color: #333;
+  background-color: #58B7E7;
   height: 20%;
   width: 100%;
 }
@@ -56,12 +56,12 @@ nav {
 
 
 
-<nav class="navbar navbar-expand-lg navbar-light bg-dark" style="width: 100%;">
+<nav class="navbar navbar-expand-lg navbar-light" style="width: 100%;">
   <div class="container-fluid" style="display: flex; justify-content: space-between;">
     <div class="main nav-left" style="display: flex; align-items: center;">
-      <button class="btn svg" onclick="openNav()">
+      <a class="btn svg" role="button" href="/">
         {{svg height='40' width='40'}}
-      </button>
+      </a>
       <a href="/login" class="btn a-hover-effect" role="button"><small>Login</small></a>
       <a href="/registration" class="btn a-hover-effect" role="button"><small>Registration</small></a>
       {{!-- TODO: Insert Cookbooks & Bookmarks Links --}}
