@@ -1,7 +1,8 @@
-<style>
+<style>    
+    /*Cookbook Form*/
     #createCookbookForm {
         background-color: #58B7E7;
-        width: 370px; 
+        width: 400px; 
         margin: auto;
         margin-top: 20px;
         height: 500px;
@@ -10,16 +11,17 @@
 
     #createCookbookForm > *{
         display: block;
-        margin-left: 5%;
-        margin-right: 5%;
+        margin-left: 10%;
+        margin-right: 10%;
     }
 
     #cookbookFormHeader {
         font-weight: bold;
+        padding-top: 10px;
     }
 
     #createCookbookForm > label {
-        background-color: green;
+        /*background-color: green;*/
         margin-bottom : 0;
         margin-top : 10px;
         width: fit-content;
@@ -29,7 +31,7 @@
     #createCookbookform > textarea {
         background-color: pink;
         border-radius: 10px;
-        width: 90%;
+        width: 80%;
         resize: none;
         border-style: none;
         box-shadow: 0px 2px 5px rgba(0,0,0,0.3); 
@@ -39,8 +41,50 @@
         height: 100px;
     }
 
+    #createCookbookform > button {
+        display : inline-block;
+        margin-top: 10px;
+        border-radius: 10px;
+        background-color: #58E2E7;
+        border-style: none;
+        box-shadow: 0px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    #createCookbookform > button:hover {
+        box-shadow: 0px 2px 5px rgba(0,0,0,0.7);
+    }
+
+    #createCookbookform > a {
+        display: inline-block;
+        margin-left : 2%;
+        margin-right: 2%;
+        margin-top: 20px;
+        text-decoration: underline;
+        font-weight: bold;
+        color: black;
+    }
+
+    #createCookbookform > a:hover {
+        background-color : transparent;
+        color: white;
+    }
+
+    #createCookbookform > #submitButton {
+        background-color: black;
+        color: white;
+        padding-left: 7%;
+        padding-right: 7%;
+        margin-left: 0;
+        margin-right: 0;
+        margin-top: 20px;
+        height: 35px;
+    }
+
+    #createCookbookform > #submitButton:hover {
+        background-color: green;
+    }
 </style>
-<form id="createCookbookForm">
+<form id="createCookbookForm" action="/about" method="GET">
     <!--
     Cookbook Creation Header Form 
     Cookbook Title
@@ -60,7 +104,6 @@
     <textarea type="text" id="contributors"></textarea>
     <button type="button">Is Private?</button>
     <button type="button">Upload Thumbnail</button>
-    <a>Return to Cookbooks</a>
-    <button type="button">Create Cookbook</button>
-
+    <a href="/about">Return to Cookbooks</a>
+    <button id="submitButton" type="submit">Create Cookbook</button>
 </form>
