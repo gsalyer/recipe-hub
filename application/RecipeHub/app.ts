@@ -99,6 +99,8 @@ app.get("/createCookbook", (req: Request, res: Response) => {
   res.render("createCookbook");
 })
 
+
+
 // Route for the registration page
 app.get("/registration", (req: Request, res: Response) => {
   res.render("registration", { title: "Registration Page" });
@@ -111,7 +113,12 @@ app.get("/login", (req: Request, res: Response) => {
 app.get("/about", (req: Request, res: Response) => {
   res.render("about", { title: "About Page" });
 });
+console.log("It works here")
 
+app.get("/cookbook",(req: Request, res: Response)=>{
+  console.log("Rendering Cookbook");
+  res.render("recipesInCookbook", {title: "Cookbook"})
+})
 app.listen(port, () => {
   console.log(`Example app listening on port ${port} 
   -> http://localhost:${port}`);
