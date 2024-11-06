@@ -1,0 +1,125 @@
+<style>
+    #createRecipeForm {
+        background-color: #58B7E7;
+        width: 600px; 
+        margin: auto;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        height: 650px;
+        border-radius: 20px;
+    }
+
+    #createRecipeForm > *{
+        display: block;
+        margin-left: 10%;
+        margin-right: 10%;
+    }
+
+    #recipeFormHeader {
+        font-weight: bold;
+        padding-top: 10px;
+    }
+
+    #createRecipeForm > label {
+        background-color: green;
+        margin-bottom : 0;
+        margin-top : 10px;
+        width: fit-content;
+    }
+
+    #createRecipeForm > input,
+    #createRecipeForm > textarea {
+        background-color: #D9D9D9;
+        border-radius: 10px;
+        width: 80%;
+        resize: none;
+        border-style: none;
+        box-shadow: 0px 2px 5px rgba(0,0,0,0.3); 
+    }
+
+    #createRecipeForm > #title {
+        width: 50%;
+    }
+
+    #createRecipeForm > textarea {
+        height: 100px;
+    }
+
+    #createRecipeForm > button {
+        display : inline-block;
+        margin-top: 10px;
+        border-radius: 10px;
+        background-color: #58E2E7;
+        border-style: none;
+        box-shadow: 0px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    #createRecipeForm > #uploadThumbnail {
+        background-color: #EC221F;
+        color : white;
+        display: block;
+    }
+
+    #createRecipeForm > button:hover {
+        box-shadow: 0px 2px 5px rgba(0,0,0,0.7);
+    }
+
+    #createRecipeForm > a {
+        display: inline-block;
+        margin-left : 10%;
+        margin-right: 27%;
+        margin-top: 20px;
+        text-decoration: underline;
+        font-weight: bold;
+        color: black;
+    }
+
+    #createRecipeForm > a:hover {
+        background-color : transparent;
+        color: white;
+    }
+
+    #createRecipeForm > #submitButton {
+        background-color: black;
+        color: white;
+        padding-left: 7%;
+        padding-right: 7%;
+        margin-left: 0;
+        margin-right: 0;
+        margin-top: 20px;
+        height: 35px;
+    }
+
+    #createRecipeForm > #submitButton:hover {
+        background-color: green;
+    }
+
+
+</style>
+<form id="createRecipeForm" method="GET" action="/about">
+    <!-- 
+    Create a Recipe header
+    Recipe Title Field
+    Ingredients Field
+    Instructions Field
+    Tags Field
+    Upload Thumbnail Button
+    Create Recipe Button
+    
+    Can be Implemented Later:
+    Add Ingredient and Add Step
+    -->
+
+    <h2 id="recipeFormHeader">Create a Recipe</h2>
+    <label for="title">Title</label>
+    <input type="text" id="title">
+    <label for="ingredients">Ingredients</label>
+    <textarea type="text" id="ingredients"></textarea>
+    <label for="instructions">Instructions</label>
+    <textarea type="text" id="instructions"></textarea>
+    <label for="tags">Tags</label>
+    <textarea type="text" id="tags"></textarea>
+    <button id="uploadThumbnail" type="button">Upload Thumbnail</button>
+    <a href="/about">Return to Recipes</a>
+    <button id="submitButton" type="submit">Create Recipe</button>
+</form>
