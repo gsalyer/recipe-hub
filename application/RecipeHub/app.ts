@@ -99,6 +99,11 @@ app.get("/createCookbook", (req: Request, res: Response) => {
   res.render("createCookbook");
 })
 
+app.get("/createRecipe", (req: Request, res: Response) => {
+  console.log("Rendering Create Recipe Page...");
+  res.render("createRecipe");
+})
+
 // Route for the registration page
 app.get("/registration", (req: Request, res: Response) => {
   res.render("registration", { title: "Registration Page" });
