@@ -25,7 +25,7 @@
     }
 
     .main-content {
-        width: 70%;
+        width: 100%;
         padding: 20px;
         background-color: #fff;
         border-radius: 10px;
@@ -86,7 +86,7 @@
                 <!-- Popular Category Dropdown -->
                 <div class="list-group-item">
                     <label for="popularDropdown">Popular</label>
-                    <select class="form-control" id="popularDropdown">
+                    <select class="form-control" id="filter-rating">
                         <option value="4stars">4 stars and above</option>
                         <option value="subcat2">Subcat 2</option>
                         <option value="subcat3">Subcat 3</option>
@@ -118,9 +118,9 @@
         <!-- Main Content Area -->
         <div class="main-content">
             <h2>Search Results</h2>
-            {{#each results}}
-                {{> recipecontainer}}
-            {{/each}}
+            <body>
+                 {{> recipecontainer}}
+            </body>
 
             {{!-- <!-- Pagination -->
             <nav aria-label="Page navigation">
