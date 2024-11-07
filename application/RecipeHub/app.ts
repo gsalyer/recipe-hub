@@ -99,6 +99,11 @@ app.get("/createCookbook", (req: Request, res: Response) => {
   res.render("createCookbook");
 })
 
+app.get("/recipe",(req: Request, res:Response) => {
+  console.log("Rendering recipe page");
+  res.render("recipe", {title: "Enchiladas Verdes"});
+})
+
 
 
 // Route for the registration page
@@ -113,7 +118,7 @@ app.get("/login", (req: Request, res: Response) => {
 app.get("/about", (req: Request, res: Response) => {
   res.render("about", { title: "About Page" });
 });
-console.log("It works here")
+
 
 app.get("/cookbook",(req: Request, res: Response)=>{
   console.log("Rendering Cookbook");

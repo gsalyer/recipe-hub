@@ -69,9 +69,12 @@
         .recipe-nutrition{
             position: relative;
             display: flex;
-            justify-content: center;
-            align-items: center;
+            justify-content: left;
+            align-items: leftr;
+            flex-direction: column;
             overflow: hidden;
+            margin-left: 10px;
+            column-gap: 0;
         }
 
         
@@ -97,6 +100,7 @@
 
         .description{
             font: 30px;
+            font-weight: bold;
        
         }
 
@@ -128,57 +132,58 @@
 
 
         <div class="recipe-wrapper">
-            <div class="recipe-container">
+            <div class="recipe-container" onclick="window.location.href = '/recipe'">
                 <div class="recipe-info">
                     <h2>Enchiladas Verdes</h2>
                     <p>by Mariano Hurtado</p>
                     <br>
-                    <p class="description">Description: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.  </p>
+                    <p class="description">Description: Enchiladas Verdes are a classic Mexican dish with shredded chicked wrapped in warm corn tortillas in enchilada sauce made with tomatillos, serranos chiles and more.</p>
                 </div>
                 <div class="image-info">
                     <div class="recipe-image">
                         <img src="./images/enchiladasverdes.jpg" alt="placeholder" height="200px" width="300px" class="image-recipe">
                     </div>
                    <div class="recipe-nutrition">
-                    <p>Nutrition: Total Fat: 9g, Saturated Fat 1.5g, Total Carbohydrates: 53g, Sugars: 5g, Protein 15g</p>
+                     <p class="description" >Nutrition: Total Fat: 9g, Saturated Fat 1.5g, Total Carbohydrates: 53g, Sugars: 5g, Protein 15g</p>
+
                    </div>
                 </div>
                 </div>
 
 
-                <div class="recipe-container">
+                <div class="recipe-container" onclick="window.location.href = '/recipe'">
                     <div class="recipe-info">
                         <h2>Enchiladas Verdes</h2>
                         <p>by Mariano Hurtado</p>
                         <br>
                         <br>
-                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p class="description" >Description: Enchiladas Verdes are a classic Mexican dish with shredded chicked wrapped in warm corn tortillas in enchilada sauce made with tomatillos, serranos chiles and more.</p>
                     </div>
                     <div class="image-info">
                         <div class="recipe-image">
                             <img src="./images/enchiladasverdes.jpg" alt="placeholder" class="image-recipe">
                         </div>
                        <div class="recipe-nutrition">
-                        <p>Nutrition:Total Fat: 9g, Saturated Fat 1.5g, Total Carbohydrates: 53g, Sugars: 5g, Protein 15g</p>
+                        <p class="description" >Nutrition: Total Fat: 9g, Saturated Fat 1.5g, Total Carbohydrates: 53g, Sugars: 5g, Protein 15g</p>
                        </div>
                     </div>
                     </div>
 
 
-                    <div class="recipe-container">
+                    <div class="recipe-container" onclick="window.location.href = '/recipe'">
                         <div class="recipe-info">
                             <h2>Enchiladas Verdes</h2>
                             <p>by Mariano Hurtado</p>
                             <br>
-                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                            <p class="description" >Description: Enchiladas Verdes are a classic Mexican dish with shredded chicked wrapped in warm corn tortillas in enchilada sauce made with tomatillos, serranos chiles and more.</p>
                         </div>
                         <div class="image-info">
                             <div class="recipe-image">
                                 <img src="./images/enchiladasverdes.jpg" alt="placeholder"  class="image-recipe">
                             </div>
                            <div class="recipe-nutrition">
-                            <p class="background-text">Nutrition:Total Fat: 9g, Saturated Fat 1.5g, Total Carbohydrates: 53g, Sugars: 5g, Protein 15g</p>
-                            <button class="nutrition-button">Show Nutrition Details</button>
+                            <p class="description" >Nutrition:Total Fat: 9g, Saturated Fat 1.5g, Total Carbohydrates: 53g, Sugars: 5g, Protein 15g</p>
+                            
                            </div>
 
                         </div>
