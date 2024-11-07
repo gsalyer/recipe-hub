@@ -1,0 +1,137 @@
+
+<style>
+    /* General Styles */
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f5f5f5;
+    }
+
+    /* Container Layout */
+    .container {
+        display: flex;
+        flex-direction: row;
+        margin: 20px auto;
+        max-width: 1200px;
+    }
+
+    .sidebar {
+        width: 30%;
+        padding: 20px;
+        background-color: #58B7E7;
+        border-radius: 10px;
+        margin-right: 20px;
+    }
+
+    .main-content {
+        width: 100%;
+        padding: 20px;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    /* Sidebar Form Control */
+    .list-group-item {
+        margin-bottom: 10px;
+    }
+
+    .form-control {
+        margin-top: 10px;
+        border-radius: 10px;
+        padding: 10px;
+        background-color: #D9D9D9;
+        border: none;
+        box-shadow: 0px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    /* Search Results */
+    .result-box {
+        border: 1px solid #ddd;
+        padding: 15px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+        background-color: #fff;
+        box-shadow: 0px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .pagination {
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .pagination .page-link {
+        padding: 10px 15px;
+        margin: 0 5px;
+        background-color: #58E2E7;
+        border-radius: 10px;
+        text-decoration: none;
+        color: black;
+    }
+
+    .pagination .page-link:hover {
+        background-color: #58B7E7;
+    }
+</style>
+
+<main>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="list-group">
+                <h4 class="list-group-item">Category</h4>
+
+                <!-- Popular Category Dropdown -->
+                <div class="list-group-item">
+                    <label for="popularDropdown">Popular</label>
+                    <select class="form-control" id="filter-rating">
+                        <option value="4stars">4 stars and above</option>
+                        <option value="subcat2">Subcat 2</option>
+                        <option value="subcat3">Subcat 3</option>
+                    </select>
+                </div>
+
+                <!-- Diet Category Dropdown -->
+                <div class="list-group-item">
+                    <label for="dietDropdown">Diet</label>
+                    <select class="form-control" id="dietDropdown">
+                        <option value="subcat1">Subcat 1</option>
+                        <option value="subcat2">Subcat 2</option>
+                        <option value="subcat3">Subcat 3</option>
+                    </select>
+                </div>
+
+                <!-- Cuisine Category Dropdown -->
+                <div class="list-group-item">
+                    <label for="cuisineDropdown">Cuisine</label>
+                    <select class="form-control" id="cuisineDropdown">
+                        <option value="subcat1">Subcat 1</option>
+                        <option value="subcat2">Subcat 2</option>
+                        <option value="subcat3">Subcat 3</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <h2>Your Bookmarks</h2>
+            <body>
+                 {{> recipecontainer}}
+            </body>
+
+            {{!-- <!-- Pagination -->
+            <nav aria-label="Page navigation">
+                <ul class="pagination">
+                    <li><a class="page-link" href="#">1</a></li>
+                    <li><a class="page-link" href="#">2</a></li>
+                    <li><a class="page-link" href="#">3</a></li>
+                    <li><a class="page-link" href="#">...</a></li> --}}
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+
