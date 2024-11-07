@@ -104,6 +104,12 @@ app.get("/createRecipe", (req: Request, res: Response) => {
   res.render("createRecipe");
 })
 
+app.get("/recipe",(req: Request, res:Response) => {
+  console.log("Rendering recipe page");
+  res.render("recipe", {title: "Enchiladas Verdes"});
+})
+
+
 // Route for the registration page
 app.get("/registration", (req: Request, res: Response) => {
   res.render("registration", { title: "Registration Page" });
@@ -117,6 +123,11 @@ app.get("/about", (req: Request, res: Response) => {
   res.render("about", { title: "About Page" });
 });
 
+
+app.get("/cookbook",(req: Request, res: Response)=>{
+  console.log("Rendering Cookbook");
+  res.render("recipesInCookbook", {title: "Cookbook"})
+})
 app.listen(port, () => {
   console.log(`Example app listening on port ${port} 
   -> http://localhost:${port}`);
