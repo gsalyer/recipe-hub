@@ -85,6 +85,11 @@ app.use(express.static(__dirname + "/src/public"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
+//Home route
+app.get("/", (req: Request, res: Response) => {
+  res.render("home", { title: "Home Page" });
+});
+
 app.use("/user", userRouter);
 
 // app.get("/", (req: Request, res: Response) => {
