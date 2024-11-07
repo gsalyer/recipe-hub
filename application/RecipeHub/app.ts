@@ -133,6 +133,12 @@ app.get("/login", (req: Request, res: Response) => {
   res.render("login", { title: "Login" });
 });
 
+//Route for the terms and condition page
+app.get("/terms", (req: Request, res: Response) => {
+  console.log("Rendering Terms and Condition...");
+  res.render("terms", { title: "Terms" });
+});
+
 app.get("/about", (req: Request, res: Response) => {
   res.render("about", { title: "About Page" });
 });
