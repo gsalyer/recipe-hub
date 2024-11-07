@@ -1,6 +1,6 @@
  <style>
         body{
-            background-color: #58B7E7 ;
+            background-color: white;
             height: auto;
        
         }
@@ -19,44 +19,50 @@
         }
 
 
-        .nutrition-facts{
-            display: flex;
-            justify-content: space-evenly;
-            align-items: center;
-            margin-right: 90px;
-           
-        }
-        .ingredients{
-            background-color: white;
-            border-radius: 10px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-evenly;
-
-        }
-
 
         .preparation-recipe{
             margin-top: 100px;
+            width: 1000px;
            
            
+        }
+
+        .preparation-title{
+            padding: 10px;
+            justify-content: center;
+            padding-top: 10px;
+            padding-bottom: 50px;
         }
 
 
         .instructions{
-            background-color: white;
+            width: 100%;
             height: auto;
+            background-color: #d0e6f2;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 20px;
             display: flex;
-            flex-direction: column;
+            justify-content: center;
             align-items: center;
-            margin-bottom: 20px;
-            border-radius: 10px;
-        
+            flex-direction: column;
+            column-gap: 30px;
+            border-radius: 20px;
+            width: auto;
             
+        }
+
+        .recipe-image{
+            border-radius: 30px;
+            height: 550px;
+            width: 600px;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
         }
         .step-instructions{
             font-size: 20px;
+            text-align: justify;
+            font-weight: bolder;
+            margin-bottom: 20px;
+            color: black;
         }
         .instruction-steps{
             height: auto;
@@ -68,6 +74,7 @@
             display: flex;
             flex-direction: column;
             margin-bottom: 100px;
+            width: 600px;
             height: auto;
 
         }
@@ -81,7 +88,7 @@
         }
 
         .review-box{
-            background-color: #4c95bd;
+            background-color: #58B7E7;
             padding: 15px;
             width: 400px;
             display: flex;
@@ -92,7 +99,7 @@
             border-radius: 20px;
             height: auto;
             margin-bottom: 100px;
-            ;
+
         
 
         }
@@ -124,7 +131,7 @@
         .button-comment{
             width: 200px;
             border-radius: 30px;
-            background-color: #61c6f9;
+            background-color: #4c95bd;
             font-weight: bolder;
             margin-top: 5;
             border: none;
@@ -174,8 +181,6 @@
             color: gold;
         }
 
-        
-
 
         .avatar-icon{
             font-size: 30px;
@@ -188,7 +193,13 @@
         .go-back{
             position: absolute;
             left: 8%;
-           top: 185px;
+            top: 150px;
+            transition: box-shadow 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .go-back:hover{
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.9);
         }
 
         .go-back-button{
@@ -199,17 +210,45 @@
             height: 50px;
             width: 100px;
             font-size: 12px
+
         }
 
         .rating{
             font-size: 30px;
         }
 
+        .recipe-title{
+            font-weight: bolder;
+        }
         
+        .table-ingredients {
+            margin-top: 70px;
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+        }
 
-       
+        th{
+            background-color:  #58B7E7;
+            font-weight: bold;
+            padding: 10px;
+            text-align: center;
+        }
 
-    
+        td{
+            padding: 10px;
+            text-align: right; 
+            border-bottom: 1px solid #e0e0e0;
+        }
+        td:first-child, th:first-child {
+            text-align: left; 
+        }
+        tr:nth-child(even) {
+            background-color: #f7f7f7;
+        }
+
 
 
 
@@ -222,73 +261,71 @@
             <button class="go-back-button" onclick="window.location.href = '/cookbook'">Go Back</button>
         </div>
         <div class="top-recipe">
-            <h1>Enchiladas Verdes</h1>
+            <h1 class="recipe-title">Enchiladas Verdes</h1>
             <p>by Mariano Hurtado 11/3/2024</p>
             <br>
             <p>Difficulty Rating: Beginner</p>
         </div>
 
-
-        <div class="ingredients-recipe">
-            <h2>Ingredients</h2>
-            <div class="ingredients">
-                <div class="nutrition-facts">
-                    <span class="fa-light fa-circle"></span>
-                    <h3>Chicken</h3>
-                    <h3>1 cup</h3>
-                    <h3>Calories 335</h3>
-                    <h3>Protein 38g</h3>
-                    <h3>Carbs 0g</h3>
-                </div> <br>
-                <div class="nutrition-facts">
-                    <span class="fa-light fa-circle"></span>
-                    <h3>Corn Tortillas</h3>
-                    <h3>4</h3>
-                    <h3>Calories 200</h3>
-                    <h3>Protein 8g</h3>
-                    <h3>Carbs 40g</h3>
-                </div><br>
-                <div class="nutrition-facts">
-                    <span class="fa-light fa-circle"></span>
-                    <h3>Serrano Peppers</h3>
-                    <h3>3</h3>
-                    <h3>Calories 9</h3>
-                    <h3>Protein 0.3g</h3>
-                    <h3>Carbs 1.5g</h3>
-                </div><br>
-                <div class="nutrition-facts">
-                    <span class="fa-light fa-circle"></span>
-                    <h3>Tomatillos</h3>
-                    <h3>2 cups</h3>
-                    <h3>Calories 84</h3>
-                    <h3>Protein 2g</h3>
-                    <h3>Carbs 18g</h3>
-                </div>
-            </div>
+        <div class="div-ingredients">
+            <table class="table-ingredients">
+                <tr>
+                <th>Ingredient</th>
+                <th>Quantity</th>
+                <th>Calories</th>
+                <th>Protein</th>
+                <th>Carbs</th>
+            </tr>
+            <tr>
+                <td>Chicken</td>
+                <td>1 cup</td>
+                <td>335</td>
+                <td>38g</td>
+                <td>0g</td>
+            </tr>
+            <tr>
+                <td>Corn Tortillas</td>
+                <td>4</td>
+                <td>200</td>
+                <td>8g</td>
+                <td>40g</td>
+            </tr>
+             <tr>
+                <td>Serrano Peppers</td>
+                <td>3</td>
+                <td>9</td>
+                <td>0.3g</td>
+                <td>1.5g</td>
+            </tr>
+            <tr>
+                <td>Tomatillos</td>
+                <td>2 cups</td>
+                <td>84</td>
+                <td>2</td>
+                <td>18g</td>
+            </tr>
+            </table>
         </div>
 
 
         <div class="preparation-recipe">
-            <h2>Preparation</h2>
+            <div class="preparation-title">
+                <h2>Preparation</h2>
+            </div>
             <div class="instructions">
                 <div class="instruction-image">
                     <div class="instruction-steps">
                         <p class="step-instructions">Step 1: Cut the serrano peppers into small pieces</p><br>
                     </div>
-                    <img src="/images/Pickled-Serrano-Peppers-8.jpg" alt="some image" height="550px" width="580px">
+                    <img src="/images/Pickled-Serrano-Peppers-8.jpg" alt="some image" class="recipe-image">
                 </div><br>
                 <div class="instruction-image">
                     <div class="step-instructions">
                     <p>Step 2: Cook tomatillos</p>
-                    <img src="/images/tomatillo cooking.jpg" alt="some image" height="550px" width="600px">
+                    <img src="/images/tomatillo cooking.jpg" alt="some image" class="recipe-image">
                 </div>
 
                 </div>
-
-            
-                
-
-        
        
             </div>
         </div>
