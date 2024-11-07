@@ -109,6 +109,16 @@ app.get("/createRecipe", (req: Request, res: Response) => {
   res.render("createRecipe");
 })
 
+app.get("/cookbook", (req: Request, res: Response) => {
+  console.log("Rendering Cookbook..");
+  res.render("recipesInCookbook");
+})
+
+app.get("/recipe", (req:Request, res: Response)=> {
+  console.log("Rendering Recipe");
+  res.render("recipe", {title: "Enchiladas Verdes"})
+})
+
 // Route for the registration page
 app.get("/registration", (req: Request, res: Response) => {
   res.render("registration", { title: "Registration Page" });
