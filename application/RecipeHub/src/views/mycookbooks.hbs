@@ -98,14 +98,14 @@
                             {{!-- Rating Box Partial --}}
                             <div class="w-100"></div>
                             <div class="col rating-card">
-                                <form action="">
+                                <form action="/error">
                                     <div class="form-group justify-content-center" >
                                         <div class="form-row">
                                             <label for="ratingtext">Rate: </label>
                                             <span>  star placeholder</span>
                                         </div>
                                         <textarea name="ratingtext" id="" class="form-control"></textarea>
-                                        <button type="submit" class="btn rate-btn text-nowrap">Rate</button>
+                                        <button class="btn rate-btn text-nowrap" onclick="window.location.href = '/error'">Rate</button>
                                     </div>
                                 </form>
                             </div>
@@ -136,14 +136,14 @@
                             {{!-- Rating Box Partial --}}
                             <div class="w-100"></div>
                             <div class="col rating-card">
-                                <form action="">
+                                <form action="/error">
                                     <div class="form-group justify-content-center" >
                                         <div class="form-row">
                                             <label for="ratingtext">Rate: </label>
                                             <span>  star placeholder</span>
                                         </div>
                                         <textarea name="ratingtext" id="" class="form-control"></textarea>
-                                        <button type="submit" class="btn rate-btn text-nowrap">Rate</button>
+                                        <button class="btn rate-btn text-nowrap" onclick="window.location.href = '/error'">Rate</button>
                                     </div>
                                 </form>
                             </div>
@@ -155,11 +155,10 @@
 
         {{!-- Button to add a new div --}}
 
-        <a href="" class="a-card" style="background-color: transparent; ">
+        <a href="/createCookbook" class="a-card" style="background-color: transparent; ">
             <div class="row newcb-btn" style="">
                 + Add a new cookbook - SVG PLACEHOLDER
             </div>
         </a>
-        
     </div>
 </main>
