@@ -1,115 +1,119 @@
-import { Request, Response, NextFunction } from "express";
-import { RecipeService } from "@services/recipe_service";
-import { ReviewService } from "@services/review_service";
-import { Recipe } from "@entities/recipe_entity";
+import type { Recipe } from "@entities/recipe_entity";
+import type { RecipeCreateData } from "@interfaces/recipe_interface";
+import type { ReviewCreateData } from "@interfaces/review_interface";
+import * as RecipeService from "@services/recipe_service";
+import * as ReviewService from "@services/review_service";
+import { HttpError } from "@utils/http_error";
+import type { NextFunction, Request, Response } from "express";
+import { constants as HTTP_CONST } from "http2";
+
+// Sort by highest star rating
+const sortDesc = (a: Recipe, b: Recipe): number => {
+  return b.starRating - a.starRating;
+};
 
 export const getAllRecipes = async (
   req: Request,
   res: Response,
-  next: NextFunction
-) => {
+  next: NextFunction,
+): Promise<void> => {
   try {
-    //const recipeList = await RecipeService.getAll();
-    let searchStr = "";
-    let isRanked = false;
-    if (req.body.searchStr) {
-      searchStr = req.body.searchStr;
-    } //string from search bar
-    if (req.body.isRanked) {
-      isRanked = true;
-    } //checkbox for ranked search
-    const recipeList = await RecipeService.getRecipeUserData(
-      searchStr,
-      isRanked
-    );
-    if (recipeList.length == 0) {
+    const {
+      query: { sort },
+    } = req;
+    const recipes = await RecipeService.getAll();
+    if (recipes.length === 0) {
       console.log("No recipes found");
     }
-    res.locals.recipes = recipeList;
+    res.locals.recipes = sort === "desc" ? recipes.sort(sortDesc) : recipes;
     //console.log(res.locals.recipes);
-    res.render("index", { title: "Rendered" });
+    res.render("index");
   } catch (err) {
     next(err);
   }
 };
 
-export const getAllRecipesSorted = async (
+export const getRecipeByID = async (
   req: Request,
   res: Response,
-  next: NextFunction
-) => {
+  next: NextFunction,
+): Promise<void> => {
   try {
-    const isSorted = true;
-    const recipeList = await RecipeService.getAll(isSorted);
-    if (recipeList.length == 0) {
+    const {
+      params: { id },
+    } = req;
+    const recipe: Recipe | null = await RecipeService.getByID(+id);
+    if (recipe === null) {
+      throw new HttpError(HTTP_CONST.HTTP_STATUS_NOT_FOUND);
+    }
+    res.locals.recipe = recipe;
+    res.render("recipe");
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const searchRecipes = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> => {
+  try {
+    let {
+      query: { q, sort },
+    } = req;
+    if (typeof q !== "string") {
+      throw new HttpError(HTTP_CONST.HTTP_STATUS_BAD_REQUEST);
+    }
+    // TODO: Properly pre-process search string
+    q = q.trim();
+    const recipes: Recipe[] = await RecipeService.search(q);
+    res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
+    if (recipes.length === 0) {
+      // TODO: Better redirect, respond with suggestions
       console.log("No recipes found");
+      req.session.save(() => {
+        res.redirect("/");
+      });
+    } else {
+      res.locals.recipes = sort === "desc" ? recipes.sort(sortDesc) : recipes;
+      res.render("index");
     }
-    res.locals.recipes = recipeList;
-    //console.log(res.locals.recipes);
-    res.render("index", { title: "Rendered" });
   } catch (err) {
     next(err);
   }
 };
 
-export const searchRecipe = async (
+// TOOD: Better reviews
+export const reviewRecipe = async (
   req: Request,
   res: Response,
-  next: NextFunction
-) => {
+  next: NextFunction,
+): Promise<void> => {
+  const data: ReviewCreateData = req.body as ReviewCreateData;
   try {
-    const searchStr = req.body.searchStr;
-    let results: Recipe[] = await RecipeService.search(searchStr);
-
-    //ranked search option
-    if (req.body.rankSearch == "true") {
-      results = await RecipeService.rank(results);
-      console.log("Sorting results");
+    const review = await ReviewService.addReview(data);
+    if (review === null) {
+      throw new HttpError(HTTP_CONST.HTTP_STATUS_BAD_REQUEST);
     }
-
-    console.log(results);
-    res.send(results);
+    res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
+    res.redirect("/");
   } catch (err) {
     next(err);
   }
 };
 
-export const rateRecipe = async (
+export const createRecipe = async (
   req: Request,
   res: Response,
-  next: NextFunction
-) => {
-  // const rid = req.body.rid;
-  // const rating = req.body.rating;
-  console.log(req.body);
-
-  const result = await ReviewService.addReview(req.body.rid, req.body.rating);
-  const updated = await RecipeService.recalculateRating(req.body.rid);
-  console.log("Added Review: " + result);
-  console.log("Recalculated: " + updated);
-  res.redirect("/");
-};
-
-//TEST CONTROLLER
-export const test = async (req: Request, res: Response, next: NextFunction) => {
-  // const rid = req.body.rid;
-  // const rating = req.body.rating;
-  let result = await ReviewService.addReview(req.body.rid, req.body.rating);
-  const updated = await RecipeService.recalculateRating(req.body.rid);
-  console.log("Added Review: " + result);
-  console.log("Recalculated: " + updated);
-  let searchStr = "";
-  let isRanked = false;
-
-  if (req.body.searchStr) {
-    searchStr = req.body.searchStr;
+  next: NextFunction,
+): Promise<void> => {
+  const data: RecipeCreateData = req.body as RecipeCreateData;
+  try {
+    const recipe = await RecipeService.create(data);
+    res.sendStatus(HTTP_CONST.HTTP_STATUS_CREATED);
+    res.redirect("/recipe/" + recipe.id);
+  } catch (err) {
+    next(err);
   }
-
-  if (req.body.isRanked) {
-    //checkbox has been checked
-    isRanked = true;
-  }
-
-  result = await RecipeService.getRecipeUserData(searchStr, isRanked);
-  res.send(result);
 };

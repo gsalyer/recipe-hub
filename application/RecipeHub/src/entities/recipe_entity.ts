@@ -1,20 +1,21 @@
+import { RecipeData } from "@interfaces/recipe_interface";
 import {
-  Entity,
-  PrimaryGeneratedColumn,
+  BaseEntity,
   Column,
-  ManyToOne,
-  JoinColumn,
-  OneToMany,
+  Entity,
   ManyToMany,
+  ManyToOne,
+  OneToMany,
+  PrimaryGeneratedColumn,
 } from "typeorm";
-import { RegisteredUser } from "./user_entity";
-import { Review } from "./review_entity";
 import { Cookbook } from "./cookbook_entity";
+import { Review } from "./review_entity";
+import { User } from "./user_entity";
 
 @Entity({ name: "Recipe" })
-export class Recipe {
+export class Recipe extends BaseEntity implements RecipeData {
   @PrimaryGeneratedColumn({ name: "recipe_ID" })
-  recipeID: number;
+  id: number;
 
   @Column({
     length: 45,
@@ -49,13 +50,12 @@ export class Recipe {
   @Column()
   date: Date;
 
-  @ManyToOne(() => RegisteredUser, (user) => user.recipe)
-  @JoinColumn({ name: "fk_user" })
-  user: RegisteredUser;
+  @ManyToOne(() => User, { eager: true })
+  user: User;
 
   @ManyToMany(() => Cookbook, (cookbook) => cookbook.recipes)
   cookbooks: Cookbook[];
 
   @OneToMany(() => Review, (review) => review.recipe)
-  review: Review;
+  reviews: Review[];
 }

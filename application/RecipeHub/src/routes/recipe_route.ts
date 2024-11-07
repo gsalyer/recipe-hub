@@ -1,19 +1,13 @@
+import * as RecipeController from "@controllers/recipe_controller";
+import { validateBody } from "@middleware/validation";
 import { Router } from "express";
-import {
-  getAllRecipes,
-  searchRecipe,
-  test,
-  rateRecipe,
-} from "@controllers/recipe_controller";
-const router = Router();
-// const {searchRecipe, test, rateRecipe} = require("@controllers/recipe_controllers");
 
-router.get("/", getAllRecipes);
+export const router = Router();
 
-router.post("/searchResults", getAllRecipes); // TODO: Change to GET eventually
+// Recipe routes
+router.get("/", RecipeController.getAllRecipes); // TODO: Differentiate from home page
+router.get("/:id(\\d+)", RecipeController.getRecipeByID);
+router.get("/search", RecipeController.searchRecipes);
 
-router.post("/rateRecipe", rateRecipe);
-
-router.get("/test", test);
-
-module.exports = router;
+router.post("/create", validateBody, RecipeController.createRecipe);
+router.post("/review", validateBody, RecipeController.reviewRecipe); // TODO: Proper reviews
