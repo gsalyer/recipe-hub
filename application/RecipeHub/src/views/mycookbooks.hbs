@@ -1,0 +1,88 @@
+<style>
+    .card {
+        background-color: aqua;
+        margin-left: 1rem;
+        margin-right: 3rem;
+        margin-top: 0.1rem;
+        margin-bottom: 0.5rem;
+        width: 35rem;
+        box-shadow: 5px 5px 3px black;
+        transition: box-shadow 0.25s;
+    }
+
+    .card:active {
+        box-shadow: none;
+    }
+    
+    .a-card {
+        color: black;
+        cursor: pointer;
+    }
+
+    .a-card:link, .a-card:hover{
+        text-decoration: none !important;
+        color: black
+    }
+
+</style>
+
+<main>
+    <div style="display: grid;">
+        <a href="#" class="a-card">
+            <div class="row">
+            {{!-- {{#each cookbooks}}
+                {{>cookbookcard}}
+            {{/each}} --}}
+
+            {{!-- Examples & Testing Below --}}
+            <div class="card mb-3">
+                <div class="row no-gutters">
+                    <div class="col-md-8">
+                        <div class="card-body">
+                            <h5 class="card-title">Le title</h5>
+                            <small class="card-text">Author</small>
+                            <p class="card-text">Ipsom Dolorem Nutrition Pootrition</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <img src="/images/arye.jpg" alt="" class="card-img">
+                        {{!-- Rating Box Partial --}}
+                        <div class="w-100"></div>
+                        <div class="col" style="background-color: blue; width: 100%; margin-top: 0.2rem">
+                            AM dying
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <a href="#" class="a-card">
+            <div class="row">
+            {{!-- {{#each cookbooks}}
+                {{>cookbookcard}}
+            {{/each}} --}}
+
+            {{!-- Examples & Testing Below --}}
+            <div class="card mb-3">
+                <div class="row no-gutters">
+                    <div class="col-md-8">
+                        <div class="card-body">
+                            <h5 class="card-title">Le title</h5>
+                            <small class="card-text">Author</small>
+                            <p class="card-text">Ipsom Dolorem Nutrition Pootrition</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <img src="/images/arye.jpg" alt="" class="card-img">
+                        {{!-- Rating Box Partial --}}
+                        <div class="w-100"></div>
+                        <div class="col" style="background-color: blue; width: 100%; margin-top: 0.2rem">
+                            AM dying
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+    </div>
+</main>
