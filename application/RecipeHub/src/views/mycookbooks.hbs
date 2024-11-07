@@ -1,22 +1,54 @@
 <style>
+    .card-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.2rem;
+        padding: 0.2rem;
+    }
+
     .card {
         background-color: aqua;
-        margin-left: 1rem;
-        margin-right: 3rem;
-        margin-top: 0.1rem;
+        margin-top: 0.3rem;
         margin-bottom: 0.5rem;
-        width: 35rem;
+        width: 30rem;
         box-shadow: 5px 5px 3px black;
         transition: box-shadow 0.25s;
+    }
+
+    .btn{
+        margin-right: 1.5rem !important;
+        margin-left: 0.5rem !important;
+        color: black !important;
+        font-size: 25px !important;
+        font-weight: bold;
+        background-color: #58E2E7 !important;
+        height: 2.5rem;
+        width: 8rem;
+        box-shadow: 3px 3px 1px;
+    }
+
+    .btn:active {
+        box-shadow: 0px 0px;
+    }
+
+    .rate-btn {
+        height: 1.2rem;
+        width: 6rem;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 0.6rem !important;
+        z-index: 2;
     }
 
     .card:active {
         box-shadow: none;
     }
     
-    .a-card {
+    .card-container .a-card {
         color: black;
         cursor: pointer;
+        z-index: 1;
+        padding-left:4rem;
     }
 
     .a-card:link, .a-card:hover{
@@ -24,65 +56,110 @@
         color: black
     }
 
+    .rating-card {
+        background-color: blue;
+        width: 100%;
+        height:38%;
+        margin-top: 1rem;
+    }
+
+    .newcb-btn {
+        background-color: transparent; 
+        outline: 2px dotted black; 
+        width: 30rem; 
+        height: 359px;
+        border-radius: 0.25rem;
+        justify-content: center;
+        vertical-align: middle;
+    }
+
 </style>
 
 <main>
-    <div style="display: grid;">
-        <a href="#" class="a-card">
+    <div class="card-container">
+        <a href="/recipe" class="a-card">
             <div class="row">
             {{!-- {{#each cookbooks}}
                 {{>cookbookcard}}
             {{/each}} --}}
 
             {{!-- Examples & Testing Below --}}
-            <div class="card mb-3">
-                <div class="row no-gutters">
-                    <div class="col-md-8">
-                        <div class="card-body">
-                            <h5 class="card-title">Le title</h5>
-                            <small class="card-text">Author</small>
-                            <p class="card-text">Ipsom Dolorem Nutrition Pootrition</p>
+                <div class="card mb-3">
+                    <div class="row no-gutters">
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <h5 class="card-title">Le title</h5>
+                                <small class="card-text">Le Author</small>
+                                <p class="card-text">Ipsom Dolorem Nutrition Redtrittion Bluetrition</p>
+                            </div>
                         </div>
-                    </div>
-                    <div class="col-md-4">
-                        <img src="/images/arye.jpg" alt="" class="card-img">
-                        {{!-- Rating Box Partial --}}
-                        <div class="w-100"></div>
-                        <div class="col" style="background-color: blue; width: 100%; margin-top: 0.2rem">
-                            AM dying
+                        <div class="col-md-4">
+                            <img src="/images/Pickled-Serrano-Peppers-8.jpg" alt="thumbnail" height="186" width="176" class="card-img">
+                            {{!-- Rating Box Partial --}}
+                            <div class="w-100"></div>
+                            <div class="col rating-card">
+                                <form action="">
+                                    <div class="form-group justify-content-center" >
+                                        <div class="form-row">
+                                            <label for="ratingtext">Rate: </label>
+                                            <span>  star placeholder</span>
+                                        </div>
+                                        <textarea name="ratingtext" id="" class="form-control"></textarea>
+                                        <button type="submit" class="btn rate-btn text-nowrap">Rate</button>
+                                    </div>
+                                </form>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </a>
 
-        <a href="#" class="a-card">
+        <a href="/recipe" class="a-card">
             <div class="row">
             {{!-- {{#each cookbooks}}
                 {{>cookbookcard}}
             {{/each}} --}}
 
             {{!-- Examples & Testing Below --}}
-            <div class="card mb-3">
-                <div class="row no-gutters">
-                    <div class="col-md-8">
-                        <div class="card-body">
-                            <h5 class="card-title">Le title</h5>
-                            <small class="card-text">Author</small>
-                            <p class="card-text">Ipsom Dolorem Nutrition Pootrition</p>
+                <div class="card mb-3">
+                    <div class="row no-gutters">
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <h5 class="card-title">Le title</h5>
+                                <small class="card-text">Le Author</small>
+                                <p class="card-text">Ipsom Dolorem Nutrition Redtrittion Bluetrition</p>
+                            </div>
                         </div>
-                    </div>
-                    <div class="col-md-4">
-                        <img src="/images/arye.jpg" alt="" class="card-img">
-                        {{!-- Rating Box Partial --}}
-                        <div class="w-100"></div>
-                        <div class="col" style="background-color: blue; width: 100%; margin-top: 0.2rem">
-                            AM dying
+                        <div class="col-md-4">
+                            <img src="/images/Pickled-Serrano-Peppers-8.jpg" alt="thumbnail" height="186" width="176" class="card-img">
+                            {{!-- Rating Box Partial --}}
+                            <div class="w-100"></div>
+                            <div class="col rating-card">
+                                <form action="">
+                                    <div class="form-group justify-content-center" >
+                                        <div class="form-row">
+                                            <label for="ratingtext">Rate: </label>
+                                            <span>  star placeholder</span>
+                                        </div>
+                                        <textarea name="ratingtext" id="" class="form-control"></textarea>
+                                        <button type="submit" class="btn rate-btn text-nowrap">Rate</button>
+                                    </div>
+                                </form>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </a>
 
+        {{!-- Button to add a new div --}}
+
+        <a href="" class="a-card" style="background-color: transparent; ">
+            <div class="row newcb-btn" style="">
+                + Add a new cookbook - SVG PLACEHOLDER
+            </div>
+        </a>
+        
     </div>
 </main>
