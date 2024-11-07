@@ -1,109 +1,92 @@
-//Main driver or entry point for our node/express server.
-import express, { Express, Request, Response } from "express";
-// import MySQLStore from 'express-mysql-session';
-// requires js import otherwise the MySqlStore() argument wont take pool
-// import session from "express-session";
-
-// Load environment variables
+import { AppDataSource } from "@config/data_source";
+import { Session } from "@entities/session_entity";
+import { router as indexRouter } from "@routes/index_route";
+import { router as recipeRouter } from "@routes/recipe_route";
+import { router as userRouter } from "@routes/user_route";
+import { createDynamicSVG } from "@utils/handlebars_helper";
+import { HttpError } from "@utils/http_error";
+import { TypeormStore } from "connect-typeorm";
 import { config } from "dotenv";
-config({ override: true });
-
-// import { AppDataSource } from "@config/data_source";
-import handlebar from "handlebars";
-import ltx from "ltx";
-import fs from "fs";
+import express, {
+  static as expressStatic,
+  json,
+  urlencoded,
+  type Express,
+  type NextFunction,
+  type Request,
+  type Response,
+} from "express";
+import { create } from "express-handlebars";
+import session from "express-session";
+import { constants as HTTP_CONST } from "http2";
 import path from "path";
 
-// Import routers
-const userRouter = require("@routes/user_route");
-const recipeRouter = require("@routes/recipe_route");
+config({ override: true });
 
-// Typescript import format does not work for the following
-const handlebars = require("express-handlebars");
-// const MySQLStore = require("express-mysql-session")(session);
+if (
+  process.env.HOST === undefined ||
+  process.env.USER === undefined ||
+  process.env.PASSWORD === undefined ||
+  process.env.PORT === undefined ||
+  process.env.LOCAL_PORT === undefined ||
+  process.env.SESSION_SECRET === undefined
+) {
+  console.error("Environment variables not set");
+  process.exit(1);
+}
 
-const port = process.env.LOCAL_PORT;
-// console.log(port);
+const port: number = +process.env.LOCAL_PORT;
+export const app: Express = express();
 
-// Application obj setup
-const app: Express = express();
-// const sessionStorage = new MySQLStore({}, AppDataSource );
+// Handbars setup
+const ehbs = create({
+  layoutsDir: path.join(__dirname, "src/views/layouts"),
+  partialsDir: path.join(__dirname, "src/views/partials"),
+  extname: "hbs",
+  defaultLayout: "layout",
+  handlebars: Handlebars.create(),
+  helpers: { createDynamicSVG },
+});
 
-// Handbars application setup
-app.engine(
-  "hbs",
-  handlebars.engine({
-    layoutsDir: path.join(__dirname, "src/views/layouts"),
-    partialsDir: path.join(__dirname, "src/views/partials"),
-    extname: ".hbs",
-    defaultLayout: "layout",
-    helpers: {
-      // Helper to create dynamic SVGs in templates
-      svg: (icon: string, options: { hash: string }) => {
-        let path = __dirname + "/public/svg/" + icon + ".svg";
-
-        try {
-          let xmlContent = fs.readFileSync(path, "utf-8");
-
-          const svg = ltx.parse(xmlContent);
-          delete svg.attrs.xmlns;
-          delete svg.attrs["xmlns:xlink"];
-          Object.assign(svg.attrs, options.hash);
-          return new handlebar.SafeString(svg.root().toString());
-        } catch (error) {
-          // Catches broken svg files & parse errors
-          // console.error(error);
-          const altPath = __dirname + "/public/images/image-not-found-icon.png";
-          return new handlebar.SafeString(`<img src="${altPath}">`);
-        }
-      },
-    },
-  })
-);
-
-// const appSession  = session({
-//   secret: 'tempsecret',
-//   store: sessionStorage,
-//   resave: false,
-//   saveUninitialized: false,
-//   // cookie stores session information
-//   //   - on login we call req.session.save() => push information into the session
-//   //     which is stored in the browser memory
-//   //   - once saved then middleware can access session info to determine whether
-//   //     a user is logged
-//   cookie: {
-//     secure: false, //Eventually set to true for HTTPS connections
-//     maxAge: 1000 * 60 * 60 * 2, //2 hour sessions in milliseconds
-//   }
-// });
-//app.use(appSession);
-
+app.engine(ehbs.extname, (...args) => {
+  void ehbs.engine(...args);
+});
 app.set("view engine", "hbs");
 app.set("views", path.join(__dirname, "src/views"));
 
-app.use(express.static(__dirname + "/src/public"));
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
-
-app.use("/user", userRouter);
-
-// app.get("/", (req: Request, res: Response) => {
-//   //render about page
-//   res.render("about", { title: "About Me" });
-// });
-
-app.use("/", recipeRouter);
-// Route for the registration page
-app.get("/registration", (req: Request, res: Response) => {
-  res.render("registration", { title: "Registration Page" });
+// Session setup
+const sessionStore = new TypeormStore({
+  cleanupLimit: 2,
 });
-//Route for the login apage
-app.get("/login", (req: Request, res: Response) => {
-  res.render("login", { title: "Login" });
-});
+const sessionRepository = AppDataSource.getRepository(Session);
+app.use(
+  session({
+    secret: "temp", // process.env.SESSION_SECRET,
+    store: sessionStore.connect(sessionRepository),
+    resave: false,
+    saveUninitialized: false,
+  }),
+);
 
-app.get("/about", (req: Request, res: Response) => {
-  res.render("about", { title: "About Page" });
+app.use(expressStatic(path.join(__dirname, "/src/public")));
+app.use(json());
+app.use(urlencoded({ extended: false }));
+
+app.use("/", indexRouter);
+app.use("/users", userRouter);
+app.use("/recipes", recipeRouter);
+
+/**
+ * Catch all route, if we get to here then the
+ * resource requested could not be found.
+ */
+app.use((req: Request, res: Response, next: NextFunction) => {
+  next(
+    new HttpError(
+      HTTP_CONST.HTTP_STATUS_NOT_FOUND,
+      `The route ${req.method} : ${req.url} does not exist.`,
+    ),
+  );
 });
 
 app.listen(port, () => {
@@ -112,25 +95,12 @@ app.listen(port, () => {
 });
 
 // HTML Error rout
-app.use(
-  (
-    err: {
-      [x: string]: number;
-      message: any;
-    },
-    req: any,
-    res: {
-      [x: string]: any;
-      locals: { message: any; error: any };
-    },
-    next: any
-  ) => {
-    res.locals.message = err.message;
-    res.locals.error = err;
-    console.log(err);
-    res.status(err.status || 500);
-    res.render("error");
-  }
-);
-
-module.exports = app;
+app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
+  res.locals.error = err;
+  res.status(
+    err instanceof HttpError
+      ? err.status
+      : HTTP_CONST.HTTP_STATUS_INTERNAL_SERVER_ERROR,
+  );
+  res.render("error");
+});
