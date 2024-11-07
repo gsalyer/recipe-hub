@@ -99,6 +99,11 @@ app.use("/user", userRouter);
 
 app.use("/", recipeRouter);
 
+app.get("/markoSearchResults", (req: Request, res: Response) => {
+  console.log("Rendering Marko's Page")
+  res.render("searchresults");
+})
+
 app.get("/createCookbook", (req: Request, res: Response) => {
   console.log("Rendering Create Cookbook Page...");
   res.render("createCookbook");
