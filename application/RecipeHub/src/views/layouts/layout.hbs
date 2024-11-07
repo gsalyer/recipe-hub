@@ -1,32 +1,57 @@
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     {{!-- Boostrap CSS & Script Links --}}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js" integrity="sha384-b/U6ypiBEHpOf/4+1nzFpr53nxSS+GLCkfwBdFNTxtclqqenISfwAzpKaMNFNmj4" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js" integrity="sha384-+sLIOodYLS7CIrQpBjl+C7nPvqq+FbNUBDunl/OZv93DB7Ln/533i8e/mZXLi/P+" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.7/handlebars.min.js"></script>
-   
-    {{!-- TS Script Links Added Here --}}
 
-    {{!-- Title passed during res.render call --}}
     <title>{{{title}}}</title>
     <style>
-      .container {
-        max-width: 100%;
-        padding: 0px;
+      /* Make navbar fixed at the top */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1;
+        background-color: #58B7E7;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Apply padding-top to main content to avoid overlap with fixed navbar */
+      .main-content {
+        padding-top: 70px; /* Adjust according to navbar height */
+        width: 100%;
+      }
+
+      /* Center registration form only on pages that need it */
+      .centered-content {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: calc(100vh - 70px); /* Adjust for the navbar height */
+        width: 100%;
       }
     </style>
   </head>
   <body>
-    <div class="container" style="width: 100%;">
-      {{!-- {{> header}} --}}
-      {{> navbar}}
-      {{{body}}}
-      {{!-- {{> footer}} --}}
-    </div>    
+    <!-- Navbar -->
+    {{> navbar}}
+    <!-- Main Content Wrapper -->
+    <div class="main-content">
+      {{{body}}} <!-- Page-specific content (registration form) this is so the regform is properly centered -->
+    </div>
+    <!-- Footer -->
+    {{> footer}}
   </body>
 </html>

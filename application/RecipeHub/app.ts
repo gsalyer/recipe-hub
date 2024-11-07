@@ -22,7 +22,7 @@ const recipeRouter = require("@routes/recipe_route");
 const handlebars = require("express-handlebars");
 // const MySQLStore = require("express-mysql-session")(session);
 
-const port = +process.env.LOCAL_PORT;
+const port = process.env.LOCAL_PORT;
 // console.log(port);
 
 // Application obj setup
@@ -81,9 +81,14 @@ app.engine(
 app.set("view engine", "hbs");
 app.set("views", path.join(__dirname, "src/views"));
 
-app.use(express.static("@/public"));
+app.use(express.static(__dirname + "/src/public"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
+
+//Home route
+app.get("/", (req: Request, res: Response) => {
+  res.render("home", { title: "Home Page" });
+});
 
 app.use("/user", userRouter);
 
@@ -93,6 +98,37 @@ app.use("/user", userRouter);
 // });
 
 app.use("/", recipeRouter);
+
+app.get("/searchResults", (req: Request, res: Response) => {
+  console.log("Rendering Search Page")
+  res.render("searchResults");
+})
+
+app.get("/bookmarks",(req: Request, res: Response)=>{
+  console.log("Rendering bookmark Page")
+  res.render("bookmarks");
+})
+
+app.get("/createCookbook", (req: Request, res: Response) => {
+  console.log("Rendering Create Cookbook Page...");
+  res.render("createCookbook");
+})
+
+app.get("/createRecipe", (req: Request, res: Response) => {
+  console.log("Rendering Create Recipe Page...");
+  res.render("createRecipe");
+})
+
+app.get("/cookbook", (req: Request, res: Response) => {
+  console.log("Rendering Cookbook..");
+  res.render("recipesInCookbook");
+})
+
+app.get("/recipe", (req:Request, res: Response)=> {
+  console.log("Rendering Recipe");
+  res.render("recipe", {title: "Enchiladas Verdes"})
+})
+
 // Route for the registration page
 app.get("/registration", (req: Request, res: Response) => {
   res.render("registration", { title: "Registration Page" });
@@ -102,8 +138,18 @@ app.get("/login", (req: Request, res: Response) => {
   res.render("login", { title: "Login" });
 });
 
+//Route for the terms and condition page
+app.get("/terms", (req: Request, res: Response) => {
+  console.log("Rendering Terms and Condition...");
+  res.render("terms", { title: "Terms" });
+});
+
 app.get("/about", (req: Request, res: Response) => {
   res.render("about", { title: "About Page" });
+});
+
+app.get("/mycookbooks", (req: Request, res: Response) => {
+  res.render("mycookbooks", { title: "My Cookbooks" });
 });
 
 app.listen(port, () => {

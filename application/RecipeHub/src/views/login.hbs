@@ -1,81 +1,138 @@
 <main>
-    <style>
-        /* Body style */
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: #f0f0f0;
-        }
-        .login-wrapper {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 40vh; /* Adjust this height for better vertical centering */
-        }
+  <style>
+    /* Background styling for the login page */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-image: url('/images/background1.jpg'); /* Ensure the path is correct */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
 
-        /* Centered login form */
-        .login-container {
-            background-color: white;
-            padding: 40px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            width: 300px;
-            text-align: center;
-        }
+    /* Responsive background styling */
+    @media (max-width: 768px) {
+      body {
+        background-size: contain; /* Adjusts the background on smaller screens */
+        background-position: center top;
+      }
+    }
 
-        /* Input Fields */
-        input[type="text"],
-        input[type="password"] {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 15px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            box-sizing: border-box;
-        }
+    /* Centering the login wrapper */
+    .login-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
 
-        input[type="submit"] {
-            width: 100%;
-            padding: 12px;
-            background-color: #333;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-        }
+    /* Login container styling */
+    .login-container {
+      background-color: #85d7ff; /* Blue background */
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      width: 350px;
+      text-align: center;
+    }
 
-        input[type="submit"]:hover {
-            background-color: #444;
-        }
+    /* Header style */
+    .login-container h2 {
+      font-size: 24px;
+      font-weight: bold;
+      color: #000;
+      margin-bottom: 20px;
+    }
 
-        .register-link {
-            display: block;
-            margin-top: 15px;
-            font-size: 14px;
-            color: #007bff;
-            text-decoration: none;
-        }
+    /* Label styling */
+    label {
+      font-size: 14px;
+      color: #333;
+      display: block;
+      text-align: left;
+      margin-top: 10px;
+      margin-bottom: 5px;
+    }
 
-        .register-link:hover {
-            text-decoration: underline;
-        }
-    </style>
+    /* Input fields */
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
 
-    <div class="login-wrapper">
-        <div class="login-container">
-            <h2>Login</h2>
-            <form action="/user/login" method="POST" enctype="application/x-www-form-urlencoded">
-                <label for="username">Username or Email</label>
-                <input type="text" id="username" name="username" required>
+    /* Login button */
+    input[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background-color: #000;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
 
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" required>
+    input[type="submit"]:hover {
+      background-color: #333;
+    }
 
-                <input type="submit" value="Login">
-            </form>
+    /* Additional links */
+    .forgot-password {
+      font-size: 12px;
+      float: right;
+      color: #007bff;
+      text-decoration: none;
+    }
 
-            <a href="/registration" class="register-link"> Register here</a>
-        </div>
+    .forgot-password:hover {
+      text-decoration: underline;
+    }
+
+    .register-link-container {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .register-link-container a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    .register-link-container a:hover {
+      text-decoration: underline;
+    }
+  </style>
+
+  <div class="login-wrapper">
+    <div class="login-container">
+      <h2>Welcome!</h2>
+      <form action="/user/login" method="POST" enctype="application/x-www-form-urlencoded">
+        <label for="username">Username or Email</label>
+        <input type="text" id="username" name="username" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+
+        <a href="/error" class="forgot-password">Forgot password?</a>
+
+        <input type="submit" value="Sign in">
+      </form>
+
+      <div class="register-link-container">
+        <span>New to RecipeHub?</span>
+        <a href="/registration">Create Account</a>
+      </div>
     </div>
+  </div>
 </main>
