@@ -1,17 +1,10 @@
-import exp = require("constants"); //TODO: Needed?
-import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  JoinColumn,
-  OneToMany,
-} from "typeorm";
-import { Recipe } from "./recipe_entity";
+import { UserData } from "@/tests/user.test";
+import { BaseEntity, Column, Entity, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity({ name: "Registered_User" })
-export class RegisteredUser {
+export class User extends BaseEntity implements UserData {
   @PrimaryGeneratedColumn({ name: "user_ID" })
-  userID: number;
+  id: number;
 
   @Column({
     name: "first_name",
@@ -31,16 +24,12 @@ export class RegisteredUser {
   username: string;
 
   @Column({
-    length: 75,
-  })
-  password: string;
-
-  @Column({
     length: 45,
   })
   email: string;
 
-  @OneToMany(() => Recipe, (recipe) => recipe.user)
-  @JoinColumn({ name: "fk_recipe" })
-  recipe: Recipe;
+  @Column({
+    length: 75,
+  })
+  password: string;
 }
