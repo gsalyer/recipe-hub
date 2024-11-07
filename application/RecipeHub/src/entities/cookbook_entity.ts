@@ -1,16 +1,18 @@
+import { CookbookData } from "@interfaces/cookbook_interface";
 import {
-  Entity,
-  PrimaryGeneratedColumn,
+  BaseEntity,
   Column,
-  ManyToMany,
+  Entity,
   JoinTable,
+  ManyToMany,
+  PrimaryGeneratedColumn,
 } from "typeorm";
 import { Recipe } from "./recipe_entity";
 
 @Entity({ name: "CookBook" })
-export class Cookbook {
+export class Cookbook extends BaseEntity implements CookbookData {
   @PrimaryGeneratedColumn({ name: "cookbook_ID" })
-  cookbookID: number;
+  id: number;
 
   @Column({
     length: 45,

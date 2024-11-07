@@ -1,33 +1,33 @@
+import { ReviewData } from "@interfaces/review_interface";
 import {
-  Entity,
-  PrimaryGeneratedColumn,
+  BaseEntity,
   Column,
+  Entity,
   ManyToOne,
-  JoinColumn,
+  PrimaryGeneratedColumn,
 } from "typeorm";
 import { Recipe } from "./recipe_entity";
 
 @Entity({ name: "Review" })
-export class Review {
+export class Review extends BaseEntity implements ReviewData {
   @PrimaryGeneratedColumn({ name: "review_ID" })
-  reviewID: number;
+  id: number;
 
   @Column({
     length: 1000,
   })
-  comment: string;
+  text: string;
 
   @Column({
     name: "comment_date",
   })
-  commentDate: Date;
+  date: Date;
 
   @Column({
     name: "star_rating",
   })
   starRating: number;
 
-  @ManyToOne(() => Recipe, (recipe) => recipe.review)
-  @JoinColumn({ name: "fk_recipe" })
+  @ManyToOne(() => Recipe, (recipe) => recipe.reviews)
   recipe: Recipe;
 }
