@@ -33,8 +33,10 @@
       "@config/*": ["src/config/*"],
       "@controllers/*": ["src/controllers/*"],
       "@entities/*": ["src/entities/*"],
+      "@interfaces/*": ["src/interfaces/*"],
       "@middleware/*": ["src/middleware/*"],
       "@routes/*": ["src/routes/*"],
+      "@schemas/*": ["src/schemas/*"],
       "@services/*": ["src/services/*"],
       "@utils/*": ["src/utils/*"],
       "@/*": ["src/*"]
