@@ -143,6 +143,10 @@ app.get("/about", (req: Request, res: Response) => {
   res.render("about", { title: "About Page" });
 });
 
+app.get("/mycookbooks", (req: Request, res: Response) => {
+  res.render("mycookbooks", { title: "My Cookbooks" });
+});
+
 app.listen(port, () => {
   console.log(`Example app listening on port ${port} 
   -> http://localhost:${port}`);
