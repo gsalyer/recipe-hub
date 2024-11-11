@@ -1,4 +1,4 @@
-import { ISession } from "connect-typeorm";
+import type { ISession } from "connect-typeorm";
 import {
   Column,
   DeleteDateColumn,
@@ -19,6 +19,6 @@ export class Session implements ISession {
   @Column("text")
   public json = "";
 
-  @DeleteDateColumn()
+  @DeleteDateColumn({ type: "date" })
   public destroyedAt?: Date;
 }

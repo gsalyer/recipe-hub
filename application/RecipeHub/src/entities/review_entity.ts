@@ -1,4 +1,4 @@
-import { ReviewData } from "@interfaces/review_interface";
+import type { ReviewData } from "@interfaces/review_interface";
 import {
   BaseEntity,
   Column,
@@ -10,20 +10,25 @@ import { Recipe } from "./recipe_entity";
 
 @Entity({ name: "Review" })
 export class Review extends BaseEntity implements ReviewData {
-  @PrimaryGeneratedColumn({ name: "review_ID" })
+  @PrimaryGeneratedColumn({ 
+    type: "int",
+    name: "review_ID" })
   id: number;
 
   @Column({
+    type: "text",
     length: 1000,
   })
   text: string;
 
   @Column({
+    type: "date",
     name: "comment_date",
   })
   date: Date;
 
   @Column({
+    type: "double",
     name: "star_rating",
   })
   starRating: number;

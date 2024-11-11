@@ -1,4 +1,4 @@
-import { CookbookData } from "@interfaces/cookbook_interface";
+import type { CookbookData } from "@interfaces/cookbook_interface";
 import {
   BaseEntity,
   Column,
@@ -15,11 +15,13 @@ export class Cookbook extends BaseEntity implements CookbookData {
   id: number;
 
   @Column({
+    type: "text",
     length: 45,
   })
   name: string;
 
   @Column({
+    type: "string",
     length: 300,
   })
   description: string;

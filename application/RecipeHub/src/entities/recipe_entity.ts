@@ -1,4 +1,4 @@
-import { RecipeData } from "@interfaces/recipe_interface";
+import type { RecipeData } from "@interfaces/recipe_interface";
 import {
   BaseEntity,
   Column,
@@ -14,40 +14,53 @@ import { User } from "./user_entity";
 
 @Entity({ name: "Recipe" })
 export class Recipe extends BaseEntity implements RecipeData {
-  @PrimaryGeneratedColumn({ name: "recipe_ID" })
+  @PrimaryGeneratedColumn({ 
+    type: "int",
+    name: "recipe_ID" })
   id: number;
 
   @Column({
+    type: "text",
     length: 45,
   })
   name: string;
 
   @Column({
+    type: "text",
     length: 1000,
   })
   instructions: string;
 
   @Column({
+    type: "text",
     name: "ingredient_list",
     length: 1000,
   })
   ingredientList: string;
 
   @Column({
+    type: "text",
     name: "difficulty_rating",
     length: 15,
   })
   difficultyRating: string;
 
   @Column({
+    type: "text",
     length: 1000,
   })
   image: string;
 
-  @Column({ type: "double", name: "star_rating" })
+  @Column({
+    type: "double",
+    name: "star_rating",
+  })
   starRating: number;
 
-  @Column()
+  @Column({
+    type: "date",
+    
+  })
   date: Date;
 
   @ManyToOne(() => User, { eager: true })
