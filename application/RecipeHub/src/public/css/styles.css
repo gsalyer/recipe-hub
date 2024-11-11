@@ -71,13 +71,13 @@ a {
 
 .a-logo {
     display: inline-grid;
-    grid-template-columns: 26px 1fr;
+    grid-template-columns: 30px 1fr;
     grid-gap: 10px;
 }
 
 .a-logo .svg {
     display: inline-block;
-    width: 26px;
+    width: 30px;
     height: auto;
 }
 

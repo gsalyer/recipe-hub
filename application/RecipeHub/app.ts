@@ -1,18 +1,18 @@
 //Main driver or entry point for our node/express server.
-import express, { Express, Request, Response } from "express";
+import express, { type Express, type Request, type Response } from "express";
 // import MySQLStore from 'express-mysql-session';
 // requires js import otherwise the MySqlStore() argument wont take pool
 // import session from "express-session";
 
 // Load environment variables
 import { config } from "dotenv";
-config({ override: true });
 
 // import { AppDataSource } from "@config/data_source";
 import handlebar from "handlebars";
-import ltx from "ltx";
+import * as ltx from 'ltx' ;
 import fs from "fs";
 import path from "path";
+config({ override: true });
 
 // Import routers
 const userRouter = require("@routes/user_route");
@@ -41,10 +41,11 @@ app.engine(
     helpers: {
       // Helper to create dynamic SVGs in templates
       svg: (icon: string, options: { hash: string }) => {
-        let path = __dirname + "/public/svg/" + icon + ".svg";
-
+        const svgfile = `${icon}.svg`
+        const svgpath = path.join(__dirname, `src/public/svg/${svgfile}`);
         try {
-          let xmlContent = fs.readFileSync(path, "utf-8");
+          const xmlContent = fs.readFileSync(svgpath, "utf-8");
+          console.log(xmlContent);
 
           const svg = ltx.parse(xmlContent);
           delete svg.attrs.xmlns;
@@ -53,8 +54,8 @@ app.engine(
           return new handlebar.SafeString(svg.root().toString());
         } catch (error) {
           // Catches broken svg files & parse errors
-          // console.error(error);
-          const altPath = __dirname + "/public/images/image-not-found-icon.png";
+          console.error(error);
+          const altPath = path.join(__dirname,"/public/images/image-not-found-icon.png");
           return new handlebar.SafeString(`<img src="${altPath}">`);
         }
       },
