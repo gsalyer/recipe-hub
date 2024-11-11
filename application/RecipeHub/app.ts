@@ -6,7 +6,6 @@ import { router as userRouter } from "@routes/user_route";
 import { createDynamicSVG } from "@utils/handlebars_helper";
 import { HttpError } from "@utils/http_error";
 import { TypeormStore } from "connect-typeorm";
-import { config } from "dotenv";
 import express, {
   static as expressStatic,
   json,
@@ -16,12 +15,11 @@ import express, {
   type Request,
   type Response,
 } from "express";
-import { create } from "express-handlebars";
+import { engine } from "express-handlebars";
 import session from "express-session";
 import { constants as HTTP_CONST } from "http2";
 import path from "path";
-
-config({ override: true });
+import "reflect-metadata";
 
 if (
   process.env.HOST === undefined ||
@@ -39,18 +37,17 @@ const port: number = +process.env.LOCAL_PORT;
 export const app: Express = express();
 
 // Handbars setup
-const ehbs = create({
-  layoutsDir: path.join(__dirname, "src/views/layouts"),
-  partialsDir: path.join(__dirname, "src/views/partials"),
-  extname: "hbs",
-  defaultLayout: "layout",
-  handlebars: Handlebars.create(),
-  helpers: { createDynamicSVG },
-});
-
-app.engine(ehbs.extname, (...args) => {
-  void ehbs.engine(...args);
-});
+app.engine(
+  "hbs",
+  // eslint-disable-next-line @typescript-eslint/no-misused-promises
+  engine({
+    layoutsDir: path.join(__dirname, "src/views/layouts"),
+    partialsDir: path.join(__dirname, "src/views/partials"),
+    extname: "hbs",
+    defaultLayout: "layout",
+    helpers: { createDynamicSVG },
+  }),
+);
 app.set("view engine", "hbs");
 app.set("views", path.join(__dirname, "src/views"));
 
