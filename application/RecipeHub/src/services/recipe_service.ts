@@ -22,7 +22,7 @@ export const getAll = async (): Promise<Recipe[]> => {
 
 export const getByID = async (id: number): Promise<Recipe | null> => {
   const recipe: Recipe | null = await repository.findOneBy({
-    recipeID: id,
+    id,
   });
   if (recipe !== null) {
     // TODO: We don't need to calculate this every time
