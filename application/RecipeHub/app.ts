@@ -9,7 +9,7 @@ import { config } from "dotenv";
 
 // import { AppDataSource } from "@config/data_source";
 import handlebar from "handlebars";
-import * as ltx from 'ltx' ;
+import * as ltx from "ltx";
 import fs from "fs";
 import path from "path";
 config({ override: true });
@@ -32,7 +32,7 @@ const app: Express = express();
 // Handbars application setup
 app.engine(
   "hbs",
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
   handlebars.engine({
     layoutsDir: path.join(__dirname, "src/views/layouts"),
     partialsDir: path.join(__dirname, "src/views/partials"),
@@ -41,12 +41,10 @@ app.engine(
     helpers: {
       // Helper to create dynamic SVGs in templates
       svg: (icon: string, options: { hash: string }) => {
-        const svgfile = `${icon}.svg`
+        const svgfile = `${icon}.svg`;
         const svgpath = path.join(__dirname, `src/public/svg/${svgfile}`);
         try {
           const xmlContent = fs.readFileSync(svgpath, "utf-8");
-          console.log(xmlContent);
-
           const svg = ltx.parse(xmlContent);
           delete svg.attrs.xmlns;
           delete svg.attrs["xmlns:xlink"];
@@ -55,12 +53,15 @@ app.engine(
         } catch (error) {
           // Catches broken svg files & parse errors
           console.error(error);
-          const altPath = path.join(__dirname,"/public/images/image-not-found-icon.png");
+          const altPath = path.join(
+            __dirname,
+            "/public/images/image-not-found-icon.png",
+          );
           return new handlebar.SafeString(`<img src="${altPath}">`);
         }
       },
     },
-  })
+  }),
 );
 
 // const appSession  = session({
@@ -83,7 +84,7 @@ app.engine(
 app.set("view engine", "hbs");
 app.set("views", path.join(__dirname, "src/views"));
 
-app.use(express.static(__dirname + "/src/public"));
+app.use(express.static(path.join(__dirname, "/src/public")));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
@@ -102,63 +103,63 @@ app.use("/user", userRouter);
 // app.use("/", recipeRouter);
 
 app.get("/searchResults", (req: Request, res: Response) => {
-  console.log("Rendering Search Page")
-  res.render("searchResults");
-})
+  console.log("Rendering Search Page");
+  res.render("searchResults", { title: "Search Results", css: ["styles.css"] });
+});
 
-app.get("/bookmarks",(req: Request, res: Response)=>{
-  console.log("Rendering bookmark Page")
-  res.render("bookmarks");
-})
+app.get("/bookmarks", (req: Request, res: Response) => {
+  console.log("Rendering bookmark Page");
+  res.render("bookmarks", { title: "My Bookmarks", css: ["styles.css"] });
+});
 
 app.get("/createCookbook", (req: Request, res: Response) => {
   console.log("Rendering Create Cookbook Page...");
-  res.render("createCookbook");
-})
+  res.render("createCookbook", { title: "Home", css: ["styles.css"] });
+});
 
 app.get("/createRecipe", (req: Request, res: Response) => {
   console.log("Rendering Create Recipe Page...");
-  res.render("createRecipe");
-})
+  res.render("createRecipe", { title: "Create a Recipe", css: ["styles.css"] });
+});
 
 app.get("/cookbook", (req: Request, res: Response) => {
   console.log("Rendering Cookbook..");
-  res.render("recipesInCookbook");
-})
+  res.render("recipesInCookbook", { title: "Recipes", css: ["styles.css"] });
+});
 
-app.get("/recipe", (req:Request, res: Response)=> {
+app.get("/recipe", (req: Request, res: Response) => {
   console.log("Rendering Recipe");
-  res.render("recipe", {title: "Enchiladas Verdes"})
-})
+  res.render("recipe", { title: "Recipe", css: ["styles.css"] });
+});
 
 // Route for the registration page
 app.get("/registration", (req: Request, res: Response) => {
-  res.render("registration", { title: "Registration Page" });
+  res.render("registration", { title: "Register", css: ["styles.css"] });
 });
 //Route for the login apage
 app.get("/login", (req: Request, res: Response) => {
-  res.render("login", { title: "Login" });
+  res.render("login", { title: "Login", css: ["styles.css"] });
 });
 
 //Route for the terms and condition page
 app.get("/terms", (req: Request, res: Response) => {
   console.log("Rendering Terms and Condition...");
-  res.render("terms", { title: "Terms" });
+  res.render("terms", { title: "Home Page", css: ["styles.css"] });
 });
 
 app.get("/about", (req: Request, res: Response) => {
-  res.render("about", { title: "About Page" });
+  res.render("about", { title: "About", css: ["styles.css"] });
 });
 
 app.get("/mycookbooks", (req: Request, res: Response) => {
-  res.render("mycookbooks", { title: "My Cookbooks" });
+  res.render("mycookbooks", { title: "My Cookbooks", css: ["styles.css"] });
 });
 
 app.get("/error", (req: Request, res: Response) => {
-  res.render("error", { title: "My Cookbooks" });
+  res.render("error", { title: "Error", css: ["styles.css"] });
 });
 
-app.listen(3000, () => {
+app.listen(port, () => {
   console.log(`Example app listening on port ${port} 
   -> http://localhost:${port}`);
 });
@@ -175,14 +176,14 @@ app.use(
       [x: string]: any;
       locals: { message: any; error: any };
     },
-    next: any
+    next: any,
   ) => {
     res.locals.message = err.message;
     res.locals.error = err;
     console.log(err);
     res.status(err.status || 500);
     res.render("error");
-  }
+  },
 );
 
 module.exports = app;

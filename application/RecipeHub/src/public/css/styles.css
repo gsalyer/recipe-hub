@@ -154,6 +154,33 @@ a {
     color: white;
 }
 
+/* My Cookbooks styles */
+.page-title {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.page-title .title-text {
+    font-size: 64px;
+    color: #31231E;
+}
+
+.card-container {
+    margin-top: 40px;
+    padding-left: 20px;
+    padding-right: 20px;
+    margin-bottom: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 350px);
+    grid-gap: 10px;
+    justify-content: space-between;
+}
+
+.card-container .card {
+    background-color: #A09CB0;
+}
+
+
 /* Main Styles */
 * {
     box-sizing: border-box;
