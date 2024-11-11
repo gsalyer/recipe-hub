@@ -32,6 +32,7 @@ const app: Express = express();
 // Handbars application setup
 app.engine(
   "hbs",
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
   handlebars.engine({
     layoutsDir: path.join(__dirname, "src/views/layouts"),
     partialsDir: path.join(__dirname, "src/views/partials"),
@@ -87,7 +88,7 @@ app.use(express.urlencoded({ extended: false }));
 
 //Home route
 app.get("/", (req: Request, res: Response) => {
-  res.render("home", { title: "Home Page" });
+  res.render("home", { title: "Home Page", css: ["styles.css"] });
 });
 
 app.use("/user", userRouter);
@@ -97,7 +98,7 @@ app.use("/user", userRouter);
 //   res.render("about", { title: "About Me" });
 // });
 
-app.use("/", recipeRouter);
+// app.use("/", recipeRouter);
 
 app.get("/searchResults", (req: Request, res: Response) => {
   console.log("Rendering Search Page")
@@ -152,7 +153,11 @@ app.get("/mycookbooks", (req: Request, res: Response) => {
   res.render("mycookbooks", { title: "My Cookbooks" });
 });
 
-app.listen(port, () => {
+app.get("/error", (req: Request, res: Response) => {
+  res.render("error", { title: "My Cookbooks" });
+});
+
+app.listen(3000, () => {
   console.log(`Example app listening on port ${port} 
   -> http://localhost:${port}`);
 });

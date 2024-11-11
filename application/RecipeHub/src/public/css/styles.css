@@ -1,0 +1,178 @@
+/* Colors */
+.color-white {
+    fill: #fffde4;
+}
+
+.color-black {
+    fill: #31231E;
+}
+
+.color-accent {
+    fill: #226F54
+}
+
+
+/* Navbar */
+.nav{
+    padding:0;
+}
+
+.nav-home {
+    background-color: #fffde4;
+    padding: 34px 0;
+    border-top: 4px solid #31231E;
+    height: 98px;
+}
+
+.nav .nav-internal {
+    max-width: calc(100% - 00px);
+    display: grid;
+    grid-template-columns: auto 1fr auto 1fr auto auto auto;
+    grid-gap: 20px;
+}
+
+.nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav ul li {
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+}
+
+.nav ul li a {
+    font-size: 20px;
+    color: #31231E;
+    display: inline-block;
+    padding: 5px 10px;
+    text-decoration: none;
+}
+
+.nav > ul > li a:hover {
+    color: #226F54;
+    text-decoration: none;
+    text-decoration: underline;
+}
+
+.centered {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+a {
+    color: #31231E ;
+    text-decoration: none;
+}
+
+.a-logo {
+    display: inline-grid;
+    grid-template-columns: 26px 1fr;
+    grid-gap: 10px;
+}
+
+.a-logo .svg {
+    display: inline-block;
+    width: 26px;
+    height: auto;
+}
+
+.a-logo .logo-text {
+    font-size: 22px;
+    display: inline-block;
+    line-height: 24px;
+    vertical-align: middle;
+}
+
+/* Search Bar Styles */
+/* Search Container */
+.search-container {
+    /* display: flex;
+    flex-direction: column;
+    justify-content: center; */
+    display: inline-block;
+    width: 100%;
+    max-width: 600px;
+}
+
+/* Search Bar */
+.search-bar {
+    display: flex;
+    width: 100%;
+    align-items: center;
+}
+
+/* Input Field Styling */
+.search-bar input[type="text"] {
+    flex-grow: 1;
+    padding: 10px;
+    border: solid 2px #31231E;
+    border-radius: 25px 0 0 25px;
+    font-size: 14px;
+    height: 45px;
+    box-sizing: border-box;
+}
+
+/* Button Styling */
+.search-bar button {
+    padding: 0 20px;
+    background-color: #226F54;
+    color: white;
+    border: none;
+    border-radius: 0 25px 25px 0;
+    cursor: pointer;
+    font-size: 14px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-bar button:hover {
+    background-color: #218838;
+}
+
+/* Checkbox Container */
+.filter-checkbox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5px;
+}
+
+.filter-checkbox input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+.filter-checkbox label {
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+}
+
+/* Main Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    text-decoration-line: none;
+}
+
+body {
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    color:#A09CB0;
+    line-height: 140%;
+    font-weight: 400;
+    background-color:#fffde4;
+    transition: background 0.2s;
+    font-family: Arial, Verdana;
+    margin: 0; 
+}
+
+
+

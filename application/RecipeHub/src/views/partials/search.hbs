@@ -1,83 +1,9 @@
 <div class="search-container">
-    <style>
-        /* Search Container */
-        .search-container {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            max-width: 600px;
-            margin-top: 10px;
-        }
-
-        /* Search Bar */
-        .search-bar {
-            display: flex;
-            width: 100%;
-            align-items: center;
-        }
-
-        /* Input Field Styling */
-        .search-bar input[type="text"] {
-            flex-grow: 1;
-            padding: 10px;
-            border: none;
-            border-radius: 25px 0 0 25px;
-            font-size: 14px;
-            height: 45px;
-            box-sizing: border-box;
-        }
-
-        /* Button Styling */
-        .search-bar button {
-            padding: 0 20px;
-            background-color: #28a745;
-            color: white;
-            border: none;
-            border-radius: 0 25px 25px 0;
-            cursor: pointer;
-            font-size: 14px;
-            height: 45px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .search-bar button:hover {
-            background-color: #218838;
-        }
-
-        /* Checkbox Container */
-        .filter-checkbox {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-top: 5px;
-        }
-
-        .filter-checkbox input[type="checkbox"] {
-            margin-right: 8px;
-        }
-
-        .filter-checkbox label {
-            font-size: 14px;
-            font-weight: 600;
-            color: white;
-        }
-    </style>
-
     <!-- Search Form -->
     <form id="search-form" action="/searchResults" method="GET">
         <div class="search-bar">
             <input type="text" name="searchStr" id="search-input" placeholder="Search for recipes..." required>
             <button type="submit">Search</button>
         </div>
-
-        {{!-- <!-- Checkbox -->
-        <div class="filter-checkbox">
-            <input type="checkbox" id="filter-rating" name="isRanked" value="true">
-            <label for="filter-rating">4 stars and above</label>
-        </div> --}}
     </form>
 </div>
