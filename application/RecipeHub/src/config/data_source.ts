@@ -3,13 +3,15 @@ import { Recipe } from "@entities/recipe_entity";
 import { Review } from "@entities/review_entity";
 import { Session } from "@entities/session_entity";
 import { User } from "@entities/user_entity";
-import "reflect-metadata";
+import { config } from "dotenv";
 import { DataSource } from "typeorm";
+
+config({ override: true });
 
 export const AppDataSource = new DataSource({
   type: "mysql",
   host: process.env.HOST,
-  port: +(process.env.PORT ?? -1),
+  port: Number(process.env.PORT),
   username: process.env.USER,
   password: process.env.PASSWORD,
   database: "recipeHubdb",
