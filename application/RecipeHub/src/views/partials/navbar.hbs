@@ -1,75 +1,31 @@
-<style>
-/* General Navbar Button Styling */
-.btn{
-  margin-right: 1.5rem !important;
-  margin-left: 0.5rem !important;
-  color: black !important;
-  font-size: 25px !important;
-  font-weight: bold;
-  background-color: #58E2E7 !important;
-  height: 2.5rem;
-  width: 8rem;
-  box-shadow: 5px 5px 3px;
-}
-
-/*Drop shadow goes away after pressing*/
-.btn:active {
-  box-shadow: 0px 0px;
-}
-
-.a-hover-effect:hover {
-  background-color: white !important;
-}
-
-
-/* Special button type for transparent svg background on logo clickable */
-.btn.svg{
-  opacity: 100%;
-  background-color: transparent !important;
-  box-shadow: none !important;
-}
-
-/* Style page content - use this if you want to push the page content to the right when you open the side navigation */
-#main {
-  transition: margin-left .5s; /* If you want a transition effect */
-  width: 100%;
-  display: inline-block;
-}
-
-/* Navbar Styling */
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 20px;
-  background-color: #58B7E7;
-  height: 15%;
-  width: 100%;
-}
-
-.nav-left .nav-right {
-  display: flex;
-  gap: 15px;
-}
-</style>
-
-
-
-<nav class="navbar navbar-expand-lg navbar-light" style="width: 100%;">
-  <div class="container-fluid" style="display: flex; justify-content: space-between;">
-    <div class="main nav-left" style="display: flex; align-items: center;">
-      <a class="btn svg" role="button" href="/">
-        {{svg height='40' width='40'}}
+<body>
+  
+<nav class="nav nav-home">
+  <div class="centered nav-internal">
+    {{!-- Logodiv --}}
+    <div>
+      <a href="/" class="a-logo">
+        {{svg "pan" class="svg"}}
+        <span class="logo-text">RecipeHub</span>
       </a>
-      <a href="/login" class="btn a-hover-effect" role="button"><small>Login</small></a>
-      <a href="/registration" class="btn a-hover-effect" role="button"><small>Registration</small></a>
-      <a href="/mycookbooks" class="btn a-hover-effect" role="button"><small>Cookbooks</small></a>
-      <a href="/bookmarks" class="btn a-hover-effect" role="button"><small>Bookmarks</small></a>
     </div>
-
-    <!-- Centered Search Bar -->
-    <div class="main nav-center" style="flex-grow: 1; display: flex; justify-content: center;">
-      {{> search}} <!-- Search partial here -->
+    {{!-- Spacing div --}}
+    <div></div>
+    {{!-- Button div --}}
+    <div class="nav nav-btns">
+      <ul>
+        <li><a href="/login">Login</a></li>
+        <li><a href="/registration">Registration</a></li>
+        <li><a href="/mycookbooks">Cookbooks</a></li>
+        <li><a href="/bookmarks">Bookmarks</a></li>
+      </ul>
+    </div>
+    {{!-- spacing div --}}
+    <div></div>
+    {{!-- search div --}}
+    <div class="nav">
+      {{>search}}
     </div>
   </div>
 </nav>
+</body>
