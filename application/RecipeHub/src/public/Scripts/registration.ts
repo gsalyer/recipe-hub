@@ -3,9 +3,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const emailInput = document.getElementById('email') as HTMLInputElement;
     const passwordInput = document.getElementById('password') as HTMLInputElement;
     const confirmPasswordInput = document.getElementById('confirmPassword') as HTMLInputElement;
-    const emailError = document.getElementById('emailError');
-    const passwordError = document.getElementById('passwordError');
-    const confirmPasswordError = document.getElementById('confirmPasswordError');
+    const emailError = document.getElementById('emailError') as HTMLInputElement;
+    const passwordError = document.getElementById('passwordError') as HTMLInputElement;
+    const confirmPasswordError = document.getElementById('confirmPasswordError') as HTMLInputElement;
 
     if (form) {
         form.addEventListener('submit', function (event) {
