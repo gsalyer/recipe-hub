@@ -3,37 +3,39 @@ import { BaseEntity, Column, Entity, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity({ name: "Registered_User" })
 export class User extends BaseEntity implements UserData {
-  @PrimaryGeneratedColumn({ name: "user_ID" })
+  @PrimaryGeneratedColumn({ 
+    type: "int",
+    name: "user_ID" })
   id: number;
 
   @Column({
-    type: "text",
+    type: "varchar",
     name: "first_name",
     length: 45,
   })
   firstName: string;
 
   @Column({
-    type: "text",
+    type: "varchar",
     name: "last_name",
     length: 45,
   })
   lastName: string;
 
   @Column({
-    type: "text",
+    type: "varchar",
     length: 45,
   })
   username: string;
 
   @Column({
-    type: "text",
+    type: "varchar",
     length: 45,
   })
   email: string;
 
   @Column({
-    type: "text",
+    type: "varchar",
     length: 75,
   })
   password: string;

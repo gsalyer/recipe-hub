@@ -14,39 +14,40 @@ import { User } from "./user_entity";
 
 @Entity({ name: "Recipe" })
 export class Recipe extends BaseEntity implements RecipeData {
-  @PrimaryGeneratedColumn({ 
+  @PrimaryGeneratedColumn({
     type: "int",
-    name: "recipe_ID" })
+    name: "recipe_ID",
+  })
   id: number;
 
   @Column({
-    type: "text",
+    type: "varchar",
     length: 45,
   })
   name: string;
 
   @Column({
-    type: "text",
+    type: "varchar",
     length: 1000,
   })
   instructions: string;
 
   @Column({
-    type: "text",
+    type: "varchar",
     name: "ingredient_list",
     length: 1000,
   })
   ingredientList: string;
 
   @Column({
-    type: "text",
+    type: "varchar",
     name: "difficulty_rating",
     length: 15,
   })
   difficultyRating: string;
 
   @Column({
-    type: "text",
+    type: "varchar",
     length: 1000,
   })
   image: string;
@@ -59,7 +60,6 @@ export class Recipe extends BaseEntity implements RecipeData {
 
   @Column({
     type: "date",
-    
   })
   date: Date;
 

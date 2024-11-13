@@ -10,13 +10,14 @@ import { Recipe } from "./recipe_entity";
 
 @Entity({ name: "Review" })
 export class Review extends BaseEntity implements ReviewData {
-  @PrimaryGeneratedColumn({ 
+  @PrimaryGeneratedColumn({
     type: "int",
-    name: "review_ID" })
+    name: "review_ID",
+  })
   id: number;
 
   @Column({
-    type: "text",
+    type: "varchar",
     length: 1000,
   })
   text: string;

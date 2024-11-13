@@ -15,7 +15,7 @@ export class Cookbook extends BaseEntity implements CookbookData {
   id: number;
 
   @Column({
-    type: "text",
+    type: "varchar",
     length: 45,
   })
   name: string;
