@@ -1,5 +1,9 @@
 import exp = require("constants"); //TODO: Needed?
-import { Entity, PrimaryGeneratedColumn, ManyToOne, JoinColumn } from "typeorm";
+import { 
+  Entity, 
+  PrimaryGeneratedColumn, 
+  ManyToOne, 
+  JoinColumn } from "typeorm";
 import { Recipe } from "./recipe_entity";
 import { Cookbook } from "./cookbook_entity";
 

@@ -7,6 +7,10 @@ import {
   OneToMany,
 } from "typeorm";
 import { Recipe } from "./recipe_entity";
+import { Review } from "./review_entity";
+import { Notifications } from "./notifications_entity";
+import { BookmarkRecipes } from "./bookmark_entity";
+import { UserToCookbook } from "./usertocookbook_entity";
 
 @Entity({ name: "Registered_User" })
 export class RegisteredUser {
@@ -14,28 +18,26 @@ export class RegisteredUser {
   userID: number;
 
   @Column({
-    name: "first_name",
+    type: "varchar",
+    name: "name",
     length: 45,
   })
-  firstName: string;
+  nickname: string;
 
   @Column({
-    name: "last_name",
-    length: 45,
-  })
-  lastName: string;
-
-  @Column({
+    type: "varchar",
     length: 45,
   })
   username: string;
 
   @Column({
+    type: "varchar",
     length: 75,
   })
   password: string;
 
   @Column({
+    type: "varchar",
     length: 45,
   })
   email: string;
@@ -43,4 +45,16 @@ export class RegisteredUser {
   @OneToMany(() => Recipe, (recipe) => recipe.user)
   @JoinColumn({ name: "fk_recipe" })
   recipe: Recipe;
+
+  @OneToMany(() => Review, (review) => review.user)
+  review: Review;
+
+  @OneToMany(() => Notifications, (notification) => notification.user)
+  notification: Notifications;
+
+  @OneToMany(() => BookmarkRecipes, (bookmark) => bookmark.user)
+  bookmark: BookmarkRecipes;
+
+  @OneToMany(() => UserToCookbook, (userToCookbook) => userToCookbook.user)
+  userToCookbook: UserToCookbook;
 }

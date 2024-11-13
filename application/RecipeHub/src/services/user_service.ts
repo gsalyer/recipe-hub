@@ -77,8 +77,7 @@ UserService.register = async function (
 
   //Username and email are unique and now the user is store in the database
   const newUser = new RegisteredUser();
-  newUser.firstName = inputFirstName;
-  newUser.lastName = inputLastName;
+  newUser.nickname = inputFirstName;
   newUser.username = inputUsername;
   newUser.password = hashPassword;
   newUser.email = inputEmail;
@@ -100,7 +99,7 @@ UserService.search = async (searchStr: string) => {
   //Search on each token
   for (let token of tokens) {
     let result: RegisteredUser[] = await userRepository.find({
-      where: [{ firstName: token }, { lastName: token }],
+      where: [{ nickname: token }],
     });
     users = users.concat(result);
   }

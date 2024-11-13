@@ -7,6 +7,7 @@ import {
   JoinColumn,
 } from "typeorm";
 import { Recipe } from "./recipe_entity";
+import { RegisteredUser } from "./user_entity";
 
 @Entity({ name: "Review" })
 export class Review {
@@ -14,16 +15,18 @@ export class Review {
   reviewID: number;
 
   @Column({
-    length: 1000,
+    type: "text",
   })
   comment: string;
 
   @Column({
+    type: "date",
     name: "comment_date",
   })
   commentDate: Date;
 
   @Column({
+    type: 'tinyint',
     name: "star_rating",
   })
   starRating: number;
@@ -31,4 +34,10 @@ export class Review {
   @ManyToOne(() => Recipe, (recipe) => recipe.review)
   @JoinColumn({ name: "fk_recipe" })
   recipe: Recipe;
+
+  @ManyToOne(() => RegisteredUser, (user) => user.review)
+  @JoinColumn({name: "fk_user"})
+  user: RegisteredUser;
+
+
 }
