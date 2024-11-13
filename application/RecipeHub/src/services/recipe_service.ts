@@ -37,7 +37,6 @@ RecipeService.search = async function (
       let result: Recipe[] = await recipeRepository.find({
         where: [
           { name: Like(`%${token}%`) },
-          { ingredientList: Like(`%${token}%`) },
           { instructions: Like(`%${token}%`) },
         ],
       });
@@ -51,7 +50,6 @@ RecipeService.search = async function (
         },
         where: [
           { name: Like(`%${token}%`) },
-          { ingredientList: Like(`%${token}%`) },
           { instructions: Like(`%${token}%`) },
         ],
       });

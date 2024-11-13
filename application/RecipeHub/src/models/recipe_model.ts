@@ -36,7 +36,6 @@ RecipeModel.search = async function(searchStr : string){
     for (let token of tokens){
         let result : Recipe[] = await recipeRepository.find({
             where : [{name: Like(`%${token}%`)},
-            {ingredientList: Like(`%${token}%`)},
             {instructions: Like(`%${token}%`)}]
         });
         recipes = recipes.concat(result);

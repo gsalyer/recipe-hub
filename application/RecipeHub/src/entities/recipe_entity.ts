@@ -10,6 +10,17 @@ import {
 import { RegisteredUser } from "./user_entity";
 import { RecipeToCookbook } from "./recipetocookbook_entity";
 import { Review } from "./review_entity";
+import { BookmarkRecipes } from "./bookmark_entity";
+import { RecipeTags } from "./recipetags_entity";
+import { Instructions } from "./instructions_entity";
+import { Ingredients } from "./ingredients_entity";
+
+//enum for difficulty level
+enum difficultyRatings{
+  Beginner = 'beginner',
+  Intermediate = 'intermediate',
+  Expert = 'expert'
+}
 
 @Entity({ name: "Recipe" })
 export class Recipe {
@@ -17,37 +28,35 @@ export class Recipe {
   recipeID: number;
 
   @Column({
+    type: "varchar",
     length: 45,
   })
   name: string;
 
-  @Column({
-    length: 1000,
-  })
-  instructions: string;
 
   @Column({
-    name: "ingredient_list",
-    length: 1000,
-  })
-  ingredientList: string;
-
-  @Column({
+    type: "enum",
+    enum: difficultyRatings,
     name: "difficulty_rating",
-    length: 15,
   })
   difficultyRating: string;
 
   @Column({
-    length: 1000,
+    type: "double", 
+    name: "star_rating"
   })
-  image: string;
-
-  @Column({ type: "double", name: "star_rating" })
   starRating: number;
 
-  @Column()
+  @Column({
+    type: "date",
+  })
   date: Date;
+
+  @Column({
+    type: "varchar",
+    length: 225,
+  })
+  thumbnail: string;
 
   @ManyToOne(() => RegisteredUser, (user) => user.recipe)
   @JoinColumn({ name: "fk_user" })
@@ -61,4 +70,16 @@ export class Recipe {
 
   @OneToMany(() => Review, (review) => review.recipe)
   review: Review;
+
+  @OneToMany(() => BookmarkRecipes, (bookmark) => bookmark.recipe)
+  bookmark: BookmarkRecipes;
+
+  @OneToMany(() => RecipeTags, (recipeTags) => recipeTags.recipe)
+  recipeTags: RecipeTags;
+
+  @OneToMany(() => Instructions, (instructions) => instructions.recipe)
+  instructions: Instructions;
+
+  @OneToMany(() => Ingredients, (ingredients) => ingredients.recipe)
+  ingredients: Ingredients;
 }
