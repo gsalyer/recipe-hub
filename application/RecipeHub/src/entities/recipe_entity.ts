@@ -1,14 +1,14 @@
-import exp = require("constants");
+import type { RecipeData } from "@interfaces/recipe_interface";
 import {
-  Entity,
-  PrimaryGeneratedColumn,
+  BaseEntity,
   Column,
+  Entity,
+  ManyToMany,
   ManyToOne,
-  JoinColumn,
   OneToMany,
+  PrimaryGeneratedColumn,
 } from "typeorm";
-import { RegisteredUser } from "./user_entity";
-import { RecipeToCookbook } from "./recipetocookbook_entity";
+import { Cookbook } from "./cookbook_entity";
 import { Review } from "./review_entity";
 import { BookmarkRecipes } from "./bookmark_entity";
 import { RecipeTags } from "./recipetags_entity";
@@ -23,11 +23,15 @@ enum difficultyRatings{
 }
 
 @Entity({ name: "Recipe" })
-export class Recipe {
-  @PrimaryGeneratedColumn({ name: "recipe_ID" })
-  recipeID: number;
+export class Recipe extends BaseEntity implements RecipeData {
+  @PrimaryGeneratedColumn({
+    type: "int",
+    name: "recipe_ID",
+  })
+  id: number;
 
   @Column({
+    type: "varchar",
     type: "varchar",
     length: 45,
   })
@@ -50,6 +54,9 @@ export class Recipe {
   @Column({
     type: "date",
   })
+  @Column({
+    type: "date",
+  })
   date: Date;
 
   @Column({
@@ -62,11 +69,8 @@ export class Recipe {
   @JoinColumn({ name: "fk_user" })
   user: RegisteredUser;
 
-  @OneToMany(
-    () => RecipeToCookbook,
-    (recipeAssociative) => recipeAssociative.recipe
-  )
-  recipeAssociative: RecipeToCookbook;
+  @ManyToMany(() => Cookbook, (cookbook) => cookbook.recipes)
+  cookbooks: Cookbook[];
 
   @OneToMany(() => Review, (review) => review.recipe)
   review: Review;

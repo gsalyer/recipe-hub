@@ -13,11 +13,12 @@ import { UserToCookbook } from "./usertocookbook_entity";
 import { Challenges } from "./challenges_entity";
 
 @Entity({ name: "CookBook" })
-export class Cookbook {
+export class Cookbook extends BaseEntity implements CookbookData {
   @PrimaryGeneratedColumn({ name: "cookbook_ID" })
-  cookbookID: number;
+  id: number;
 
   @Column({
+    type: "varchar",
     type: "varchar",
     length: 45,
   })

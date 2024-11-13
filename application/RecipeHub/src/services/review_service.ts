@@ -1,42 +1,31 @@
 import { AppDataSource } from "@config/data_source";
-import { Review } from "@entities/review_entity";
 import { Recipe } from "@entities/recipe_entity";
+import { Review } from "@entities/review_entity";
+import type { ReviewCreateData } from "@interfaces/review_interface";
 
-interface DynamicObject {
-  [index: string]: Function;
-}
+const recipeRepository = AppDataSource.getRepository(Recipe);
+const reviewRepository = AppDataSource.getRepository(Review);
 
-export const ReviewService: DynamicObject = {};
-
-ReviewService.addReview = async (rid: number, starRating0: number) => {
-  //insert into the review table a new review
-  //with a sample comment, comment date, given star rating, and fk_rid
-
-  //make sure rid is valid
-  const recipe = await AppDataSource.getRepository(Recipe).findOne({
-    where: { recipeID: rid },
+export const addReview = async (
+  data: ReviewCreateData,
+): Promise<Review | null> => {
+  const { recipeId, starRating } = data;
+  const recipe = await recipeRepository.findOneBy({
+    id: recipeId,
   });
 
-  if (!recipe) {
-    console.log(`[addReview()] RECIPE WITH ID: ${rid} CANNOT BE FOUND`);
-    return false;
+  if (recipe === null) {
+    return null;
   }
 
-  //prep the insert folks
-  const reviewRepository = AppDataSource.getRepository(Review);
+  const review: Review = new Review();
 
-  const newReview: Review = new Review();
+  review.text = "hi mom";
+  review.date = new Date();
+  review.starRating = starRating;
+  review.recipe = recipe;
 
-  newReview.comment = "hi mom";
-  newReview.commentDate = new Date();
-  newReview.starRating = starRating0;
-  newReview.recipe = recipe;
+  await reviewRepository.save(review);
 
-  console.log(newReview);
-
-  await reviewRepository.save(newReview);
-
-  console.log(`[addReview()] Review has been saved`);
-
-  return true;
+  return review;
 };

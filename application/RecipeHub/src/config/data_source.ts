@@ -1,10 +1,5 @@
-import { DataSource } from "typeorm";
-
-import "reflect-metadata";
-import { RegisteredUser } from "@entities/user_entity";
 import { Cookbook } from "@entities/cookbook_entity";
 import { Recipe } from "@entities/recipe_entity";
-import { RecipeToCookbook } from "@entities/recipetocookbook_entity";
 import { Review } from "@entities/review_entity";
 import { Ingredients } from "@entities/ingredients_entity";
 import { Instructions } from "@entities/instructions_entity";
@@ -19,7 +14,7 @@ import { UserToCookbook } from "@entities/usertocookbook_entity";
 export const AppDataSource = new DataSource({
   type: "mysql",
   host: process.env.HOST,
-  port: 3306,
+  port: Number(process.env.PORT),
   username: process.env.USER,
   password: process.env.PASSWORD,
   database: "recipeHubdb",

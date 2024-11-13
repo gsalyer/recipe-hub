@@ -1,22 +1,18 @@
+import { STATUS_CODES } from "http";
+
 export class HttpError extends Error {
-  redirectURL: string;
-  status: number;
+  readonly redirectURL: string = "/error";
+  readonly status: number;
 
-  constructor(message: string, redirectURL: string, status: number) {
+  constructor(status: number, message?: string, redirectURL?: string) {
     super(message);
-    this.redirectURL = redirectURL;
+    if (message === undefined) {
+      const message: string = STATUS_CODES[status] ?? "";
+      this.message = message;
+    }
+    if (redirectURL !== undefined) {
+      this.redirectURL = redirectURL;
+    }
     this.status = status;
-  }
-
-  getMessage() {
-    return this.message;
-  }
-
-  getRedirectURL() {
-    return this.redirectURL;
-  }
-
-  getStatus() {
-    return this.status;
   }
 }

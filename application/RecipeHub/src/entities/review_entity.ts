@@ -1,29 +1,32 @@
-import exp = require("constants"); //TODO: Needed?
+import type { ReviewData } from "@interfaces/review_interface";
 import {
-  Entity,
-  PrimaryGeneratedColumn,
+  BaseEntity,
   Column,
+  Entity,
   ManyToOne,
-  JoinColumn,
+  PrimaryGeneratedColumn,
 } from "typeorm";
 import { Recipe } from "./recipe_entity";
 import { RegisteredUser } from "./user_entity";
 
 @Entity({ name: "Review" })
-export class Review {
-  @PrimaryGeneratedColumn({ name: "review_ID" })
-  reviewID: number;
+export class Review extends BaseEntity implements ReviewData {
+  @PrimaryGeneratedColumn({
+    type: "int",
+    name: "review_ID",
+  })
+  id: number;
 
   @Column({
     type: "text",
   })
-  comment: string;
+  text: string;
 
   @Column({
     type: "date",
     name: "comment_date",
   })
-  commentDate: Date;
+  date: Date;
 
   @Column({
     type: 'tinyint',
@@ -31,8 +34,7 @@ export class Review {
   })
   starRating: number;
 
-  @ManyToOne(() => Recipe, (recipe) => recipe.review)
-  @JoinColumn({ name: "fk_recipe" })
+  @ManyToOne(() => Recipe, (recipe) => recipe.reviews)
   recipe: Recipe;
 
   @ManyToOne(() => RegisteredUser, (user) => user.review)

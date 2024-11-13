@@ -13,9 +13,11 @@ import { BookmarkRecipes } from "./bookmark_entity";
 import { UserToCookbook } from "./usertocookbook_entity";
 
 @Entity({ name: "Registered_User" })
-export class RegisteredUser {
-  @PrimaryGeneratedColumn({ name: "user_ID" })
-  userID: number;
+export class User extends BaseEntity implements UserData {
+  @PrimaryGeneratedColumn({ 
+    type: "int",
+    name: "user_ID" })
+  id: number;
 
   @Column({
     type: "varchar",

@@ -1,13 +1,10 @@
+import * as UserController from "@controllers/user_controller";
+import { validateBody } from "@middleware/validation";
 import { Router } from "express";
-import { registerUser, loginUser } from "@controllers/user_controller";
-// const { registerUser, loginUser } = require("@controllers/user_controllers");
-// TODO: Import middleware
 
-const router = Router();
+export const router = Router();
 
-router.post("/register", registerUser);
-router.post("/login", loginUser);
+router.get("/:id(\\d+)", UserController.getUserByID);
 
-router.get("/profile");
-
-module.exports = router;
+router.post("/register", validateBody, UserController.registerUser);
+router.post("/login", validateBody, UserController.loginUser);
