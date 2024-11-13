@@ -1,0 +1,25 @@
+name : Node Continuous Integration
+
+on : 
+  pull_request:
+    branches: [master, development]
+
+jobs :
+  test_pull_request: 
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+        # Each run creates a separate shell, hence why we need to pipe multiple commands in one run
+      - run: pwd
+      - run: ls
+      - run: |
+            cd application/RecipeHub
+            npm install
+            npm run build
+      
+          
+  
