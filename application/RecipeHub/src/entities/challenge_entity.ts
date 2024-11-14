@@ -1,4 +1,4 @@
-import { ChallengeData } from "@interfaces/chellenge_interface";
+import { ChallengeData } from "@interfaces/challenge_interface";
 import {
   BaseEntity,
   Column,

@@ -1,4 +1,4 @@
-import type { ChallengeData } from "./chellenge_interface";
+import type { ChallengeData } from "./challenge_interface";
 import type { NotificationData } from "./notification_interface";
 import type { RecipeToCookbookData } from "./recipetocookbook_interface";
 import type { UserToCookbookData } from "./usertocookbook_interface";
