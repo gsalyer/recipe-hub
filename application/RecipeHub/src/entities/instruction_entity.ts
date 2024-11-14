@@ -1,19 +1,20 @@
-import exp = require("constants");
+import { InstructionData } from "@interfaces/instruction_interface";
 import {
-  Entity,
-  PrimaryGeneratedColumn,
+  BaseEntity,
   Column,
+  Entity,
   ManyToOne,
-  JoinColumn,
-  OneToMany,
+  PrimaryGeneratedColumn,
 } from "typeorm";
 import { Recipe } from "./recipe_entity";
 
-
 @Entity({ name: "Instructions" })
-export class Instructions {
-  @PrimaryGeneratedColumn({ name: "instruction_ID" })
-  instructionID: number;
+export class Instruction extends BaseEntity implements InstructionData {
+  @PrimaryGeneratedColumn({
+    type: "int",
+    name: "instruction_ID",
+  })
+  id: number;
 
   @Column({
     type: "text",
@@ -22,12 +23,10 @@ export class Instructions {
 
   @Column({
     type: "varchar",
-    length: "225"
+    length: "225",
   })
   image: string;
 
   @ManyToOne(() => Recipe, (recipe) => recipe.instructions)
-  @JoinColumn({name: "fk_recipe"})
   recipe: Recipe;
-
 }

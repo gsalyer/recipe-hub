@@ -3,23 +3,23 @@ import {
   BaseEntity,
   Column,
   Entity,
-  ManyToMany,
   ManyToOne,
   OneToMany,
   PrimaryGeneratedColumn,
 } from "typeorm";
-import { Cookbook } from "./cookbook_entity";
+import { Bookmark } from "./bookmark_entity";
+import { Ingredient } from "./ingredient_entity";
+import { Instruction } from "./instruction_entity";
+import { RecipeToCookbook } from "./recipetocookbook_entity";
+import { RecipeToTag } from "./recipetotag_entity";
 import { Review } from "./review_entity";
-import { BookmarkRecipes } from "./bookmark_entity";
-import { RecipeTags } from "./recipetags_entity";
-import { Instructions } from "./instructions_entity";
-import { Ingredients } from "./ingredients_entity";
+import { User } from "./user_entity";
 
 //enum for difficulty level
-enum difficultyRatings{
-  Beginner = 'beginner',
-  Intermediate = 'intermediate',
-  Expert = 'expert'
+enum difficultyRatings {
+  Beginner = "beginner",
+  Intermediate = "intermediate",
+  Expert = "expert",
 }
 
 @Entity({ name: "Recipe" })
@@ -32,11 +32,9 @@ export class Recipe extends BaseEntity implements RecipeData {
 
   @Column({
     type: "varchar",
-    type: "varchar",
     length: 45,
   })
   name: string;
-
 
   @Column({
     type: "enum",
@@ -46,14 +44,11 @@ export class Recipe extends BaseEntity implements RecipeData {
   difficultyRating: string;
 
   @Column({
-    type: "double", 
-    name: "star_rating"
+    type: "double",
+    name: "star_rating",
   })
   starRating: number;
 
-  @Column({
-    type: "date",
-  })
   @Column({
     type: "date",
   })
@@ -65,25 +60,27 @@ export class Recipe extends BaseEntity implements RecipeData {
   })
   thumbnail: string;
 
-  @ManyToOne(() => RegisteredUser, (user) => user.recipe)
-  @JoinColumn({ name: "fk_user" })
-  user: RegisteredUser;
-
-  @ManyToMany(() => Cookbook, (cookbook) => cookbook.recipes)
-  cookbooks: Cookbook[];
+  @ManyToOne(() => User, (user) => user.recipes)
+  user: User;
 
   @OneToMany(() => Review, (review) => review.recipe)
-  review: Review;
+  reviews: Review[];
 
-  @OneToMany(() => BookmarkRecipes, (bookmark) => bookmark.recipe)
-  bookmark: BookmarkRecipes;
+  @OneToMany(() => Bookmark, (bookmark) => bookmark.recipe)
+  bookmarks: Bookmark[];
 
-  @OneToMany(() => RecipeTags, (recipeTags) => recipeTags.recipe)
-  recipeTags: RecipeTags;
+  @OneToMany(
+    () => RecipeToCookbook,
+    (recipeToCookbook) => recipeToCookbook.recipe,
+  )
+  recipeToCookbooks: RecipeToCookbook[];
 
-  @OneToMany(() => Instructions, (instructions) => instructions.recipe)
-  instructions: Instructions;
+  @OneToMany(() => RecipeToTag, (recipeToTag) => recipeToTag.recipe)
+  recipeToTags: RecipeToTag[];
 
-  @OneToMany(() => Ingredients, (ingredients) => ingredients.recipe)
-  ingredients: Ingredients;
+  @OneToMany(() => Instruction, (instructions) => instructions.recipe)
+  instructions: Instruction[];
+
+  @OneToMany(() => Ingredient, (ingredients) => ingredients.recipe)
+  ingredients: Ingredient[];
 }

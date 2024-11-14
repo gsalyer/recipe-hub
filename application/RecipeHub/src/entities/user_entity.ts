@@ -1,22 +1,24 @@
-import exp = require("constants"); //TODO: Needed?
+//TODO: Needed?
+import { UserData } from "@interfaces/user_interface";
 import {
-  Entity,
-  PrimaryGeneratedColumn,
+  BaseEntity,
   Column,
-  JoinColumn,
+  Entity,
   OneToMany,
+  PrimaryGeneratedColumn,
 } from "typeorm";
+import { Bookmark } from "./bookmark_entity";
+import { Notification } from "./notification_entity";
 import { Recipe } from "./recipe_entity";
 import { Review } from "./review_entity";
-import { Notifications } from "./notifications_entity";
-import { BookmarkRecipes } from "./bookmark_entity";
 import { UserToCookbook } from "./usertocookbook_entity";
 
 @Entity({ name: "Registered_User" })
 export class User extends BaseEntity implements UserData {
-  @PrimaryGeneratedColumn({ 
+  @PrimaryGeneratedColumn({
     type: "int",
-    name: "user_ID" })
+    name: "user_ID",
+  })
   id: number;
 
   @Column({
@@ -34,29 +36,28 @@ export class User extends BaseEntity implements UserData {
 
   @Column({
     type: "varchar",
-    length: 75,
-  })
-  password: string;
-
-  @Column({
-    type: "varchar",
     length: 45,
   })
   email: string;
 
+  @Column({
+    type: "varchar",
+    length: 75,
+  })
+  password: string;
+
   @OneToMany(() => Recipe, (recipe) => recipe.user)
-  @JoinColumn({ name: "fk_recipe" })
-  recipe: Recipe;
+  recipes: Recipe[];
 
   @OneToMany(() => Review, (review) => review.user)
-  review: Review;
+  reviews: Review[];
 
-  @OneToMany(() => Notifications, (notification) => notification.user)
-  notification: Notifications;
+  @OneToMany(() => Notification, (notification) => notification.user)
+  notifications: Notification[];
 
-  @OneToMany(() => BookmarkRecipes, (bookmark) => bookmark.user)
-  bookmark: BookmarkRecipes;
+  @OneToMany(() => Bookmark, (bookmark) => bookmark.user)
+  bookmarks: Bookmark[];
 
   @OneToMany(() => UserToCookbook, (userToCookbook) => userToCookbook.user)
-  userToCookbook: UserToCookbook;
+  userToCookbooks: UserToCookbook[];
 }

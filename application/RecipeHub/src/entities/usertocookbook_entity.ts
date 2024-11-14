@@ -1,19 +1,28 @@
-import exp = require("constants");
+import { UserToCookbookData } from "@interfaces/usertocookbook_interface";
 import {
-  Entity,
-  PrimaryGeneratedColumn,
+  BaseEntity,
   Column,
+  Entity,
   ManyToOne,
-  JoinColumn,
+  PrimaryGeneratedColumn,
 } from "typeorm";
-import { RegisteredUser } from "./user_entity";
 import { Cookbook } from "./cookbook_entity";
-
+import { User } from "./user_entity";
 
 @Entity({ name: "UserToCookbook" })
-export class UserToCookbook {
+export class UserToCookbook extends BaseEntity implements UserToCookbookData {
   @PrimaryGeneratedColumn({ name: "userCookbook_ID" })
-  userCookbookID: number;
+  id: number;
+
+  @Column({
+    type: "int",
+  })
+  userId: number;
+
+  @Column({
+    type: "int",
+  })
+  cookbookId: number;
 
   @Column({
     type: "tinyint",
@@ -21,14 +30,9 @@ export class UserToCookbook {
   })
   permission: number;
 
-  @ManyToOne(() => RegisteredUser, (user) => user.userToCookbook)
-  @JoinColumn({name: "fk_user"})
-  user: RegisteredUser;
+  @ManyToOne(() => User, (user) => user.userToCookbooks)
+  user: User;
 
-  @ManyToOne(() => Cookbook, (cookbook) => cookbook.userToCookbook)
-  @JoinColumn({name: "fk_cookbook"})
+  @ManyToOne(() => Cookbook, (cookbook) => cookbook.userToCookbooks)
   cookbook: Cookbook;
-
-
-
 }

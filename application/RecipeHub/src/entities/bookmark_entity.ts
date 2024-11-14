@@ -1,19 +1,21 @@
-import exp = require("constants");
+import { BookmarkData } from "@interfaces/bookmark_interface";
 import {
-  Entity,
-  PrimaryGeneratedColumn,
+  BaseEntity,
   Column,
+  Entity,
   ManyToOne,
-  JoinColumn,
+  PrimaryGeneratedColumn,
 } from "typeorm";
-import { RegisteredUser } from "./user_entity";
 import { Recipe } from "./recipe_entity";
-
+import { User } from "./user_entity";
 
 @Entity({ name: "Bookmark_Recipes" })
-export class BookmarkRecipes{
-  @PrimaryGeneratedColumn({ name: "bookMark_ID" })
-  bookmarkID: number;
+export class Bookmark extends BaseEntity implements BookmarkData {
+  @PrimaryGeneratedColumn({
+    type: "int",
+    name: "bookMark_ID",
+  })
+  id: number;
 
   @Column({
     type: "date",
@@ -21,12 +23,9 @@ export class BookmarkRecipes{
   })
   date: Date;
 
-  @ManyToOne(() => RegisteredUser, (user) => user.bookmark)
-  @JoinColumn({name: "fk_user"})
-  user: RegisteredUser;
+  @ManyToOne(() => User, (user) => user.bookmarks)
+  user: User;
 
-  @ManyToOne(() => Recipe, (recipe) => recipe.bookmark)
-  @JoinColumn({name: "fk_recipe"})
+  @ManyToOne(() => Recipe)
   recipe: Recipe;
-
 }

@@ -1,36 +1,39 @@
-import exp = require("constants");
-import { 
-  Entity, 
-  PrimaryGeneratedColumn, 
-  Column, 
-  OneToMany, 
-  OneToOne
+import { CookbookData } from "@interfaces/cookbook_interface";
+import {
+  BaseEntity,
+  Column,
+  Entity,
+  JoinColumn,
+  OneToMany,
+  OneToOne,
+  PrimaryGeneratedColumn,
 } from "typeorm";
+import { Challenge } from "./challenge_entity";
+import { Notification } from "./notification_entity";
 import { RecipeToCookbook } from "./recipetocookbook_entity";
-import { text } from "stream/consumers";
-import { Notifications } from "./notifications_entity";
 import { UserToCookbook } from "./usertocookbook_entity";
-import { Challenges } from "./challenges_entity";
 
 @Entity({ name: "CookBook" })
 export class Cookbook extends BaseEntity implements CookbookData {
-  @PrimaryGeneratedColumn({ name: "cookbook_ID" })
+  @PrimaryGeneratedColumn({
+    type: "int",
+    name: "cookbook_ID",
+  })
   id: number;
 
   @Column({
-    type: "varchar",
     type: "varchar",
     length: 45,
   })
   name: string;
 
   @Column({
-    type: 'text',
+    type: "text",
   })
   description: string;
 
   @Column({
-    type: "tinyint",
+    type: "bool",
   })
   private: boolean;
 
@@ -42,16 +45,17 @@ export class Cookbook extends BaseEntity implements CookbookData {
 
   @OneToMany(
     () => RecipeToCookbook,
-    (cookbookAssociative) => cookbookAssociative.cookbook
+    (recipeToCookbook) => recipeToCookbook.cookbook,
   )
-  cookbookAssociative: RecipeToCookbook;
+  recipeToCookbooks: RecipeToCookbook[];
 
-  @OneToMany(() => Notifications, (notification) => notification.cookbook)
-  notification: Notifications;
+  @OneToMany(() => Notification, (notification) => notification.cookbook)
+  notifications: Notification[];
 
   @OneToMany(() => UserToCookbook, (userToCookbook) => userToCookbook.cookbook)
-  userToCookbook: UserToCookbook;
+  userToCookbooks: UserToCookbook[];
 
-  @OneToOne(() => Challenges, (challenge) => challenge.cookbook)
-  challenge: Challenges;
+  @OneToOne(() => Challenge, (challenge) => challenge.cookbook)
+  @JoinColumn()
+  challenge: Challenge;
 }
