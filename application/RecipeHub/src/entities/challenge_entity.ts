@@ -1,19 +1,20 @@
-import exp = require("constants");
+import { ChallengeData } from "@interfaces/challenge_interface";
 import {
-  Entity,
-  PrimaryGeneratedColumn,
+  BaseEntity,
   Column,
-  JoinColumn,
-  OneToMany,
+  Entity,
   OneToOne,
+  PrimaryGeneratedColumn,
 } from "typeorm";
 import { Cookbook } from "./cookbook_entity";
 
-
 @Entity({ name: "Challenges" })
-export class Challenges {
-  @PrimaryGeneratedColumn({ name: "challenge_ID" })
-  challengeID: number;
+export class Challenge extends BaseEntity implements ChallengeData {
+  @PrimaryGeneratedColumn({
+    type: "int",
+    name: "challenge_ID",
+  })
+  id: number;
 
   @Column({
     type: "varchar",
@@ -34,12 +35,10 @@ export class Challenges {
 
   @Column({
     type: "date",
-    name: "end_date"
+    name: "end_date",
   })
-  end: Date
+  end: Date;
 
   @OneToOne(() => Cookbook, (cookbook) => cookbook.challenge)
-  @JoinColumn({name: "fk_cookbook"})
   cookbook: Cookbook;
-
 }

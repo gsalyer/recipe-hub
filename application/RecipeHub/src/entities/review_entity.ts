@@ -7,7 +7,7 @@ import {
   PrimaryGeneratedColumn,
 } from "typeorm";
 import { Recipe } from "./recipe_entity";
-import { RegisteredUser } from "./user_entity";
+import { User } from "./user_entity";
 
 @Entity({ name: "Review" })
 export class Review extends BaseEntity implements ReviewData {
@@ -29,7 +29,7 @@ export class Review extends BaseEntity implements ReviewData {
   date: Date;
 
   @Column({
-    type: 'tinyint',
+    type: "tinyint",
     name: "star_rating",
   })
   starRating: number;
@@ -37,9 +37,6 @@ export class Review extends BaseEntity implements ReviewData {
   @ManyToOne(() => Recipe, (recipe) => recipe.reviews)
   recipe: Recipe;
 
-  @ManyToOne(() => RegisteredUser, (user) => user.review)
-  @JoinColumn({name: "fk_user"})
-  user: RegisteredUser;
-
-
+  @ManyToOne(() => User, (user) => user.reviews)
+  user: User;
 }

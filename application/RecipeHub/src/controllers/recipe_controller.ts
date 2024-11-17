@@ -92,7 +92,7 @@ export const reviewRecipe = async (
 ): Promise<void> => {
   const data: ReviewCreateData = req.body as ReviewCreateData;
   try {
-    const review = await ReviewService.addReview(data);
+    const review = await ReviewService.create(data);
     if (review === null) {
       throw new HttpError(HTTP_CONST.HTTP_STATUS_BAD_REQUEST);
     }

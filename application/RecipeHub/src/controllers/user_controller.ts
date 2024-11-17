@@ -6,10 +6,23 @@ import { compareSync, hash } from "bcrypt";
 import type { NextFunction, Request, Response } from "express";
 import { constants as HTTP_CONST } from "http2";
 
-export const getUserByID = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+const findUser = async (data: UserLoginData): Promise<User | null> => {
+  if (data.username !== undefined) {
+    return await UserService.getByUsername(data.username);
+  } else if (data.email !== undefined) {
+    return await UserService.getByEmail(data.email);
+  }
+  return null;
+};
+
+export const getUserByID = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> => {
   try {
     const id = parseInt(req.params.id);
-    const user = await UserService.getUserByID(id);
+    const user = await UserService.getByID(id);
     if (user === null) {
       throw new HttpError(HTTP_CONST.HTTP_STATUS_NOT_FOUND, "User not found");
     }
@@ -17,7 +30,7 @@ export const getUserByID = async (req: Request, res: Response, next: NextFunctio
   } catch (err) {
     next(err);
   }
-}
+};
 
 export const registerUser = async (
   req: Request,
@@ -28,8 +41,8 @@ export const registerUser = async (
     const data: UserCreateData = req.body as UserCreateData;
     const { username, email } = data;
 
-    const user1 = await UserService.getUserByUsername(username);
-    const user2 = await UserService.getUserByEmail(email);
+    const user1 = await UserService.getByUsername(username);
+    const user2 = await UserService.getByEmail(email);
 
     if (user1 !== null || user2 !== null) {
       throw new HttpError(
@@ -42,7 +55,7 @@ export const registerUser = async (
     const salt = 10;
     const hashPassword = await hash(data.password, salt);
     data.password = hashPassword;
-    const user = await UserService.register(data);
+    const user = await UserService.create(data);
     if (user === null) {
       throw new HttpError(
         HTTP_CONST.HTTP_STATUS_BAD_REQUEST,
@@ -64,22 +77,14 @@ export const loginUser = async (
 ): Promise<void> => {
   try {
     const data: UserLoginData = req.body as UserLoginData;
-    const { id, username, email, password } = data;
-    let user: User | null = null;
-    if (id !== undefined) {
-      user = await UserService.getUserByID(id);
-    } else if (username !== undefined) {
-      user = await UserService.getUserByUsername(username);
-    } else if (email !== undefined) {
-      user = await UserService.getUserByEmail(email);
-    }
+    const user = await findUser(data);
     if (user === null) {
       throw new HttpError(
         HTTP_CONST.HTTP_STATUS_BAD_REQUEST,
         "Invalid login credentials",
       );
     }
-    if (compareSync(password, user.password)) {
+    if (compareSync(data.password, user.password)) {
       req.session.regenerate((err) => {
         if (err !== null) next(err);
       });

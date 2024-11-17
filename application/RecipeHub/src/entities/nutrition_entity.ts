@@ -1,18 +1,20 @@
-import exp = require("constants");
+import { NutritionData } from "@interfaces/nutrition_interface";
 import {
-  Entity,
-  PrimaryGeneratedColumn,
+  BaseEntity,
   Column,
+  Entity,
   ManyToOne,
-  JoinColumn,
+  PrimaryGeneratedColumn,
 } from "typeorm";
-import { Ingredients } from "./ingredients_entity";
-
+import { Ingredient } from "./ingredient_entity";
 
 @Entity({ name: "Nutrition_Facts" })
-export class NutritionFacts {
-  @PrimaryGeneratedColumn({ name: "nutrition_ID" })
-  nutritionID: number;
+export class Nutrition extends BaseEntity implements NutritionData {
+  @PrimaryGeneratedColumn({
+    type: "int",
+    name: "nutrition_ID",
+  })
+  id: number;
 
   @Column({
     type: "varchar",
@@ -32,9 +34,7 @@ export class NutritionFacts {
   })
   units: string;
 
-  @ManyToOne(() => Ingredients, (ingredients) => ingredients.nutrition)
-  @JoinColumn({name: "fk_ingredients"})
-  ingredients: Ingredients;
-
-
+  @ManyToOne(() => Ingredient, (ingredient) => ingredient.nutritions)
+  ingredient: Ingredient;
 }
+// FIXME
