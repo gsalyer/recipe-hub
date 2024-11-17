@@ -77,6 +77,6 @@ export interface UserAllData extends UserData {
 type UserPartialData = Partial<UserData>;
 
 export type UserLoginData = Pick<UserData, "password"> &
-  Pick<UserPartialData, "id" | "username" | "email">;
+  Pick<UserPartialData, "username" | "email">;
 
 export type UserCreateData = Omit<UserData, "id">;

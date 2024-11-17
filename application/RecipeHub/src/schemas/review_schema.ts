@@ -16,7 +16,11 @@ export const reviewAllSchema = reviewSchema.extend({
   user: userSchema,
 });
 
-export const reviewCreateSchema = reviewSchema.pick({
-  text: true,
-  starRating: true,
-});
+export const reviewCreateSchema = reviewSchema
+  .pick({ text: true, starRating: true })
+  .and(
+    z.object({
+      recipeId: recipeSchema.shape.id,
+      userId: userSchema.shape.id,
+    }),
+  );

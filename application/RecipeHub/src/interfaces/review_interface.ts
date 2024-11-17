@@ -14,4 +14,7 @@ export interface ReviewAllData extends ReviewData {
 }
 // type ReviewPartialData = Partial<ReviewAllData>;
 
-export type ReviewCreateData = Pick<ReviewData, "text" | "starRating">;
+export type ReviewCreateData = Pick<ReviewData, "text" | "starRating"> & {
+  recipeId: RecipeData["id"];
+  userId: UserData["id"];
+};
