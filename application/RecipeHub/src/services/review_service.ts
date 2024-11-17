@@ -11,10 +11,10 @@ const userRepository = AppDataSource.getRepository(User);
 export const create = async (
   data: ReviewCreateData,
 ): Promise<Review | null> => {
-  const { recipe, user } = data;
+  const { recipeId, userId } = data;
 
-  const recipeFromId = await recipeRepository.findOneBy({ id: recipe.id });
-  const userFromId = await userRepository.findOneBy({ id: user.id });
+  const recipeFromId = await recipeRepository.findOneBy({ id: recipeId });
+  const userFromId = await userRepository.findOneBy({ id: userId });
   if (recipeFromId === null || userFromId === null) {
     return null;
   }
