@@ -1,29 +1,28 @@
 import { AppDataSource } from "@config/data_source";
 import { Recipe } from "@entities/recipe_entity";
 import { Review } from "@entities/review_entity";
+import { User } from "@entities/user_entity";
 import type { ReviewCreateData } from "@interfaces/review_interface";
 
 const recipeRepository = AppDataSource.getRepository(Recipe);
 const reviewRepository = AppDataSource.getRepository(Review);
+const userRepository = AppDataSource.getRepository(User);
 
-export const addReview = async (
+export const create = async (
   data: ReviewCreateData,
 ): Promise<Review | null> => {
-  const { recipeId, starRating } = data;
-  const recipe = await recipeRepository.findOneBy({
-    id: recipeId,
-  });
+  const { recipe, user } = data;
 
-  if (recipe === null) {
+  const recipeFromId = await recipeRepository.findOneBy({ id: recipe.id });
+  const userFromId = await userRepository.findOneBy({ id: user.id });
+  if (recipeFromId === null || userFromId === null) {
     return null;
   }
 
-  const review: Review = new Review();
-
-  review.text = "hi mom";
+  const review: Review = reviewRepository.create(data);
   review.date = new Date();
-  review.starRating = starRating;
-  review.recipe = recipe;
+  review.recipe = recipeFromId;
+  review.user = userFromId;
 
   await reviewRepository.save(review);
 

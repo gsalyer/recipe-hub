@@ -25,3 +25,14 @@ export interface RecipeAllData extends RecipeData {
   user: UserData;
 }
 // type RecipePartialData = Partial<RecipeAllData>;
+
+export type RecipeCreateData = Pick<
+  RecipeAllData,
+  | "name"
+  | "difficultyRating"
+  | "thumbnail"
+  | "ingredients"
+  | "instructions"
+  | "recipeToTags"
+  | "recipeToCookbooks"
+>;
