@@ -27,3 +27,13 @@ export const recipeAllSchema = recipeSchema.extend({
   bookmarks: z.array(bookmarkSchema),
   user: userSchema,
 });
+
+export const recipeCreateSchema = recipeAllSchema.pick({
+  name: true,
+  difficultyRating: true,
+  thumbnail: true,
+  ingredients: true,
+  instructions: true,
+  recipeToTags: true,
+  recipeToCookbooks: true,
+});

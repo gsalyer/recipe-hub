@@ -39,6 +39,6 @@ const userPartialSchema = userSchema.partial();
 
 export const userLoginSchema = userSchema
   .pick({ password: true })
-  .and(userPartialSchema.pick({ id: true, username: true, email: true }));
+  .and(userPartialSchema.pick({ username: true, email: true }));
 
 export const userCreateSchema = userSchema.omit({ id: true });
