@@ -7,9 +7,7 @@ import type { NextFunction, Request, Response } from "express";
 import { constants as HTTP_CONST } from "http2";
 
 const findUser = async (data: UserLoginData): Promise<User | null> => {
-  if (data.id !== undefined) {
-    return await UserService.getByID(data.id);
-  } else if (data.username !== undefined) {
+  if (data.username !== undefined) {
     return await UserService.getByUsername(data.username);
   } else if (data.email !== undefined) {
     return await UserService.getByEmail(data.email);
