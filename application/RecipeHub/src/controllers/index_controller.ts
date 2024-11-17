@@ -5,7 +5,7 @@ export const index = (
   res: Response,
   next: NextFunction,
 ): void => {
-  res.render("index", { title: "Recipe Hub" });
+  res.render("home", { title: "Recipe Hub" ,css: ["globalstyles.css", "navbarStyle.css", "styles.css"]});
 };
 
 export const about = (
@@ -26,7 +26,7 @@ export const login = (
   next: NextFunction,
 ): void => {
   try {
-    res.render("login", { title: "Recipe Hub" });
+    res.render("login", { title: "Recipe Hub" , css: ["globalstyles.css", "navbarStyle.css", "styles.css"]});
   } catch (err) {
     next(err);
   }
@@ -38,7 +38,55 @@ export const registration = (
   next: NextFunction,
 ): void => {
   try {
-    res.render("registration", { title: "Recipe Hub" });
+    res.render("registration", { title: "Recipe Hub" ,css: ["globalstyles.css", "navbarStyle.css", "styles.css"]});
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const myCookbooks = (req: Request, res: Response, next: NextFunction): void => {
+  try {
+    res.render("mycookbooks", { title: "Recipe Hub" ,css: ["globalstyles.css", "navbarStyle.css", "styles.css"]});
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const bookmarks = (req: Request, res: Response, next: NextFunction): void => {
+  try {
+    res.render("bookmarks", { title: "Recipe Hub" ,css: ["globalstyles.css", "navbarStyle.css", "styles.css"]});
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const cookbook = (req: Request, res: Response, next: NextFunction): void => {
+  try {
+    res.render("recipesInCookbook", { title: "Recipe Hub" ,css: ["globalstyles.css", "navbarStyle.css", "styles.css"]});
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const createCookbook = (req: Request, res: Response, next: NextFunction): void => {
+  try {
+    res.render("createCookbook", { title: "Recipe Hub" ,css: ["globalstyles.css", "navbarStyle.css", "styles.css"]});
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const recipe = (req: Request, res: Response, next: NextFunction): void => {
+  try {
+    res.render("recipe", { title: "Recipe Hub" ,css: ["globalstyles.css", "navbarStyle.css", "styles.css"]});
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const createRecipe = (req: Request, res: Response, next: NextFunction): void => {
+  try {
+    res.render("createRecipe", { title: "Recipe Hub" ,css: ["globalstyles.css", "navbarStyle.css", "styles.css"]});
   } catch (err) {
     next(err);
   }
