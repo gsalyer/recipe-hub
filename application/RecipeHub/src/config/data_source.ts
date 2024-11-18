@@ -9,10 +9,14 @@ import { Recipe } from "@entities/recipe_entity";
 import { RecipeToCookbook } from "@entities/recipetocookbook_entity";
 import { RecipeToTag } from "@entities/recipetotag_entity";
 import { Review } from "@entities/review_entity";
+import { Session } from "@entities/session_entity";
 import { Tag } from "@entities/tag_entity";
 import { User } from "@entities/user_entity";
 import { UserToCookbook } from "@entities/usertocookbook_entity";
+import { configDotenv } from "dotenv";
 import { DataSource } from "typeorm";
+
+configDotenv()
 
 export const AppDataSource = new DataSource({
   type: "mysql",
@@ -38,6 +42,7 @@ export const AppDataSource = new DataSource({
     RecipeToTag,
     Bookmark,
     UserToCookbook,
+    Session
   ],
   migrations: [],
   subscribers: [],

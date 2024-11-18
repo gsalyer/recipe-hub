@@ -6,6 +6,7 @@ import { router as userRouter } from "@routes/user_route";
 import { createDynamicSVG } from "@utils/handlebars_helper";
 import { HttpError } from "@utils/http_error";
 import { TypeormStore } from "connect-typeorm";
+import { configDotenv } from "dotenv";
 import express, {
   static as expressStatic,
   json,
@@ -20,6 +21,8 @@ import session from "express-session";
 import { constants as HTTP_CONST } from "http2";
 import path from "path";
 import "reflect-metadata";
+
+configDotenv()
 
 if (
   process.env.HOST === undefined ||
@@ -70,7 +73,7 @@ app.use(json());
 app.use(urlencoded({ extended: false }));
 
 app.use("/", indexRouter);
-app.use("/users", userRouter);
+app.use("/user", userRouter);
 app.use("/recipes", recipeRouter);
 
 /**
