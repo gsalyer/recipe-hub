@@ -38,6 +38,7 @@ export const registerUser = async (
   next: NextFunction,
 ): Promise<void> => {
   try {
+    console.log("attempting to register user");
     const data: UserCreateData = req.body as UserCreateData;
     const { username, email } = data;
 
@@ -55,7 +56,9 @@ export const registerUser = async (
     const salt = 10;
     const hashPassword = await hash(data.password, salt);
     data.password = hashPassword;
+    console.log ("Enter UserService.create");
     const user = await UserService.create(data);
+    console.log ("exit userService.create");
     if (user === null) {
       throw new HttpError(
         HTTP_CONST.HTTP_STATUS_BAD_REQUEST,
@@ -76,6 +79,7 @@ export const loginUser = async (
   next: NextFunction,
 ): Promise<void> => {
   try {
+    console.log("Looking for user");
     const data: UserLoginData = req.body as UserLoginData;
     const user = await findUser(data);
     if (user === null) {
@@ -84,7 +88,13 @@ export const loginUser = async (
         "Invalid login credentials",
       );
     }
+    console.log("User Found");
+    console.log(data.password + " " + user.password);
     if (compareSync(data.password, user.password)) {
+      console.log("Enter if statement");
+      //FIXME: SESSIONS NOT YET WORKING, PROGRAM WILL THROW AN ERROR UPON LOGIN
+      
+      /*
       req.session.regenerate((err) => {
         if (err !== null) next(err);
       });
@@ -94,9 +104,17 @@ export const loginUser = async (
       req.session.save((err) => {
         if (err !== null) next(err);
       });
+      */
+      
+      console.log("Redirecting to home");
       res.redirect("/");
     }
+    else{
+      console.log("Couldn't login");
+      res.redirect("/login");
+    }
   } catch (err) {
+    console.log("Error found");
     next(err);
   }
 };
