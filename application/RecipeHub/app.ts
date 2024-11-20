@@ -96,6 +96,7 @@ app.listen(port, () => {
 
 // HTML Error rout
 app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
+  console.log(err);
   res.locals.error = err;
   res.status(
     err instanceof HttpError

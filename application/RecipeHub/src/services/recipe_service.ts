@@ -3,6 +3,8 @@ import { Recipe } from "@entities/recipe_entity";
 import type { Review } from "@entities/review_entity";
 import type { RecipeCreateData } from "@interfaces/recipe_interface";
 import { Like } from "typeorm";
+import { getByID as getUserByID} from "./user_service";
+import { User } from "@entities/user_entity";
 
 const repository = AppDataSource.getRepository(Recipe);
 
@@ -42,10 +44,24 @@ export const search = async (searchStr: string): Promise<Recipe[]> => {
 };
 
 export const create = async (data: RecipeCreateData): Promise<Recipe> => {
-  const recipe: Recipe = repository.create(data);
-  recipe.date = new Date();
-  recipe.starRating = 0;
-  await repository.save(recipe);
+  let recipe: Recipe = repository.create(data);
+  recipe.date = new Date(); //always hardcoded as Date.now()
+  recipe.starRating = 0; //always 0
+  //RecipeCreateData doesn't have user information, but session does.
+  //For now we hardcode the ID, but we still need to grab the User Entity.
+  await getUserByID(1).then((value) => {
+    if(value instanceof User){
+      recipe.user = value;
+    }
+    else{
+      //error couldn't find user
+      console.log("Couldn't find the user");
+    }
+  }) //the userID should be fetched from the session
+  
+  console.log(recipe);
+  recipe = await repository.save(recipe);
 
+  console.log(`Recipe has been saved with id: ${recipe.id}`);
   return recipe;
 };

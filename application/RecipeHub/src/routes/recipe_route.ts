@@ -9,5 +9,5 @@ router.get("/", RecipeController.getAllRecipes); // TODO: Differentiate from hom
 router.get("/:id(\\d+)", RecipeController.getRecipeByID);
 router.get("/search", RecipeController.searchRecipes);
 
-router.post("/create", validateBody, RecipeController.createRecipe);
+router.post("/create", /*validateBody,*/ RecipeController.createRecipe);
 router.post("/review", validateBody, RecipeController.reviewRecipe); // TODO: Proper reviews

@@ -103,6 +103,18 @@ export const reviewRecipe = async (
   }
 };
 
+/*
+Incoming Data: userID, recipeName, difficultyRating
+, thumbnail, ingredients[{ingredient, quantity, unit}, ...],
+ instructions[{instruction, image (optional)} , ...], tags[{string}, ...]
+*/
+/*
+1st step: create the bare minimum recipe entity, need to process the thumbnail with a library.
+2nd step: create the ingredients, grab the recipeID from before
+ iterate and parse the array for {ingredient name, quantity, unit name}
+
+
+*/
 export const createRecipe = async (
   req: Request,
   res: Response,
@@ -112,7 +124,8 @@ export const createRecipe = async (
   try {
     const recipe = await RecipeService.create(data);
     res.sendStatus(HTTP_CONST.HTTP_STATUS_CREATED);
-    res.redirect("/recipe/" + recipe.id);
+    //TODO: below route doesn't exist yet
+    //res.redirect("/recipe/" + recipe.id);
   } catch (err) {
     next(err);
   }
