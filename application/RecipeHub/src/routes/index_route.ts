@@ -8,3 +8,4 @@ router.get("/about", IndexController.about);
 router.get("/login", IndexController.login);
 router.get("/registration", IndexController.registration);
 router.get("/recipes", IndexController.recipes);
+router.get("/createRecipe", IndexController.createRecipe);

@@ -122,6 +122,18 @@ export const createRecipe = async (
 ): Promise<void> => {
   const data: RecipeCreateData = req.body as RecipeCreateData;
   try {
+    console.log(req.body);
+    console.log(req.files);
+    console.log(req.files["thumbnail"][0].path);
+    if(req.files != null){
+      //how tf do i fix this error in the conditional, typescript is complaining here
+      if(req.files["thumbnail"][0] !== undefined){
+        data.thumbnail = req.files["thumbnail"][0].path //set the thumbnail path
+      }
+    }
+
+
+
     const recipe = await RecipeService.create(data);
     res.sendStatus(HTTP_CONST.HTTP_STATUS_CREATED);
     //TODO: below route doesn't exist yet
