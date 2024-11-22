@@ -49,6 +49,7 @@ export const create = async (data: RecipeCreateData): Promise<Recipe> => {
   recipe.starRating = 0; //always 0
   //RecipeCreateData doesn't have user information, but session does.
   //For now we hardcode the ID, but we still need to grab the User Entity.
+  //FIXME: grab userID from session.
   await getUserByID(1).then((value) => {
     if(value instanceof User){
       recipe.user = value;
@@ -58,7 +59,7 @@ export const create = async (data: RecipeCreateData): Promise<Recipe> => {
       console.log("Couldn't find the user");
     }
   }) //the userID should be fetched from the session
-  
+  // console.log()
   console.log(recipe);
   recipe = await repository.save(recipe);
 

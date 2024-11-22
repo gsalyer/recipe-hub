@@ -1,11 +1,15 @@
 import type { Recipe } from "@entities/recipe_entity";
+import { IngredientData } from "@interfaces/ingredient_interface";
 import type { RecipeCreateData } from "@interfaces/recipe_interface";
 import type { ReviewCreateData } from "@interfaces/review_interface";
 import * as RecipeService from "@services/recipe_service";
 import * as ReviewService from "@services/review_service";
+import * as IngredientService from "@services/ingredient_service";
+import * as InstructionService from "@services/instruction_service";
 import { HttpError } from "@utils/http_error";
 import type { NextFunction, Request, Response } from "express";
 import { constants as HTTP_CONST } from "http2";
+import { InstructionData } from "@interfaces/instruction_interface";
 
 // Sort by highest star rating
 const sortDesc = (a: Recipe, b: Recipe): number => {
@@ -112,8 +116,7 @@ Incoming Data: userID, recipeName, difficultyRating
 1st step: create the bare minimum recipe entity, need to process the thumbnail with a library.
 2nd step: create the ingredients, grab the recipeID from before
  iterate and parse the array for {ingredient name, quantity, unit name}
-
-
+3rd step: create the instructions
 */
 export const createRecipe = async (
   req: Request,
@@ -124,17 +127,60 @@ export const createRecipe = async (
   try {
     console.log(req.body);
     console.log(req.files);
-    console.log(req.files["thumbnail"][0].path);
+  
+    //validation checks
     if(req.files != null){
       //how tf do i fix this error in the conditional, typescript is complaining here
-      if(req.files["thumbnail"][0] !== undefined){
+      if(req.files["thumbnail"] !== undefined){
         data.thumbnail = req.files["thumbnail"][0].path //set the thumbnail path
       }
     }
 
+    //check if the number of imagesAttached match the number of image files in req.files["instructionsImage"]
+    let numImgs = 0;
+    for (const element of req.body.instructions){
+      if(element["imageAttached"] != 0)
+        numImgs++;
+    }
+    if(req.files["instructionsImage"] !== undefined){
+      console.log("number of correct image files received: " + req.files["instructionsImage"].length);
+      console.log("number of files attached to instructions: " + numImgs);
+      if(req.files["instructionsImage"].length != numImgs){
+        console.log("one of the images was not accepted");
+        //throw an error, idk which status
+        throw new HttpError(HTTP_CONST.HTTP_STATUS_BAD_REQUEST);
+      }
+    }
 
-
+    //create the recipe, thumbnail already set
     const recipe = await RecipeService.create(data);
+
+    //create the ingredients. extract the name, quantity, unit => IngredientData
+    //pass in the recipe ID, call the ingredient create service.
+    for (const element of req.body.ingredients){
+      const ingredientData = element as IngredientData;
+      //console.log(ingredientData);
+      await IngredientService.createIngredient(ingredientData, recipe);
+    }
+
+    //create the instructions. iterate through the instructions, grabbing the text.
+    //check the bit field, if an image is attached, then pop the next image from the instructionsImage field
+    //FIXME: Ordering will be an attribute added to the Instruction Entity.
+    let imageIndex = 0;
+    for(const element of req.body.instructions){
+      const instructionData = element as InstructionData;
+      instructionData.instructions = element.text; //it will depend alot on how the frontend names their data
+      if(element.imageAttached != 0){
+        const imagePath : string = req.files["instructionsImage"][imageIndex].path;
+        instructionData.image = imagePath;
+        console.log(imagePath);
+        imageIndex++;
+      }
+      // call the instruction create service
+      await InstructionService.createInstruction(instructionData, recipe);
+    }
+
+
     res.sendStatus(HTTP_CONST.HTTP_STATUS_CREATED);
     //TODO: below route doesn't exist yet
     //res.redirect("/recipe/" + recipe.id);
