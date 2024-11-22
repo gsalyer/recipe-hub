@@ -1,6 +1,6 @@
 import type { Recipe } from "@entities/recipe_entity";
 import { IngredientData } from "@interfaces/ingredient_interface";
-import type { RecipeCreateData } from "@interfaces/recipe_interface";
+import type { RecipeCreateData, RecipeData } from "@interfaces/recipe_interface";
 import type { ReviewCreateData } from "@interfaces/review_interface";
 import * as RecipeService from "@services/recipe_service";
 import * as ReviewService from "@services/review_service";
@@ -205,3 +205,14 @@ export const createRecipe = async (
     next(err);
   }
 };
+
+export const deleteRecipe = async (req: Request, res: Response, next : NextFunction) : Promise<void> => {
+  const data = req.body as RecipeData;
+  try {
+    const result = await RecipeService.deleteRecipe(data.id);
+    console.log(result);
+    res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
+  } catch (err) {
+    next(err)
+  }
+}

@@ -67,3 +67,8 @@ export const create = async (data: RecipeCreateData, userid : number): Promise<R
   console.log(`Recipe has been saved with id: ${recipe.id}`);
   return recipe;
 };
+
+export const deleteRecipe = async (id: number): Promise<boolean> => {
+  await repository.delete(id);
+  
+}
