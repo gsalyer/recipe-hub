@@ -43,14 +43,15 @@ export const search = async (searchStr: string): Promise<Recipe[]> => {
   return recipes;
 };
 
-export const create = async (data: RecipeCreateData): Promise<Recipe> => {
+export const create = async (data: RecipeCreateData, userid : number): Promise<Recipe> => {
   let recipe: Recipe = repository.create(data);
   recipe.date = new Date(); //always hardcoded as Date.now()
   recipe.starRating = 0; //always 0
   //RecipeCreateData doesn't have user information, but session does.
   //For now we hardcode the ID, but we still need to grab the User Entity.
   //FIXME: grab userID from session.
-  await getUserByID(1).then((value) => {
+
+  await getUserByID(userid).then((value) => {
     if(value instanceof User){
       recipe.user = value;
     }

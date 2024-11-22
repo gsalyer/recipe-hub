@@ -3,6 +3,7 @@ import {
   BaseEntity,
   Column,
   Entity,
+  JoinColumn,
   ManyToOne,
   PrimaryGeneratedColumn,
 } from "typeorm";
@@ -17,21 +18,11 @@ export class RecipeToTag extends BaseEntity implements RecipeToTagData {
   })
   id: number;
 
-  @Column({
-    type: "int",
-    name: "fk_recipe",
-  })
-  recipeId: number;
-
-  @Column({
-    type: "int",
-    name: "fk_tag",
-  })
-  tagId: number;
-
   @ManyToOne(() => Recipe, (recipe) => recipe.recipeToTags)
+  @JoinColumn({name: 'fk_recipe'})
   recipe: Recipe;
 
   @ManyToOne(() => Tag, (tag) => tag.recipeToTags)
+  @JoinColumn({name: 'fk_tag'})
   tag: Tag;
 }

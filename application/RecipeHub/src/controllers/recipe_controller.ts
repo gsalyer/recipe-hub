@@ -6,10 +6,12 @@ import * as RecipeService from "@services/recipe_service";
 import * as ReviewService from "@services/review_service";
 import * as IngredientService from "@services/ingredient_service";
 import * as InstructionService from "@services/instruction_service";
+import * as TagService from "@services/tag_service";
 import { HttpError } from "@utils/http_error";
 import type { NextFunction, Request, Response } from "express";
 import { constants as HTTP_CONST } from "http2";
 import { InstructionData } from "@interfaces/instruction_interface";
+import { TagData } from "@interfaces/tag_interface";
 
 // Sort by highest star rating
 const sortDesc = (a: Recipe, b: Recipe): number => {
@@ -130,7 +132,7 @@ export const createRecipe = async (
   
     //validation checks
     if(req.files != null){
-      //how tf do i fix this error in the conditional, typescript is complaining here
+      //how tf do i fix this error in the conditional, linter is complaining here
       if(req.files["thumbnail"] !== undefined){
         data.thumbnail = req.files["thumbnail"][0].path //set the thumbnail path
       }
@@ -153,7 +155,8 @@ export const createRecipe = async (
     }
 
     //create the recipe, thumbnail already set
-    const recipe = await RecipeService.create(data);
+    //FIXME: UserID passed in shall be retrieved from the session.
+    const recipe = await RecipeService.create(data, 1);
 
     //create the ingredients. extract the name, quantity, unit => IngredientData
     //pass in the recipe ID, call the ingredient create service.
@@ -180,6 +183,20 @@ export const createRecipe = async (
       await InstructionService.createInstruction(instructionData, recipe);
     }
 
+    //update tags and recipeTags.
+    for (const tag of req.body.tag){
+      let tagEntity = await TagService.searchTag(tag);
+      if(tagEntity == null){ //create the tag
+        const tagData = req.body as TagData;
+        tagData.tag = tag;
+        tagEntity = await TagService.createTag(tagData);
+      }
+      else{
+        tagEntity = await TagService.incrementTagCounter(tagEntity);
+      }
+      console.log(tagEntity);
+      await TagService.linkTagToRecipe(recipe, tagEntity);
+    }
 
     res.sendStatus(HTTP_CONST.HTTP_STATUS_CREATED);
     //TODO: below route doesn't exist yet
