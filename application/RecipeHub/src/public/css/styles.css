@@ -180,6 +180,181 @@ a {
     background-color: #A09CB0;
 }
 
+.card .thumbnail {
+    border-radius: 20px;
+}
+
+.card .text-container {
+    padding-top: 5px;
+    padding-left: 15px;
+    padding-right: 15px;
+    padding-bottom: 5px;
+    display: flex;
+    flex-direction: column;
+    color: #31231E;
+}
+
+.card .text-container .card-title {
+    display: flex;
+    flex-direction: column;
+}
+
+.card .text-container .card-title .cb-title {
+    font-size: 20px !important;
+}
+
+.card .text-container .card-title .cb-author {
+    font-size: 10px !important;
+}
+
+.card .text-container .seperator {
+    height: 2px;
+    width: 220px;
+    background-color: #31231E;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.card .text-container .card-text {
+    max-height: 75px;
+}
+
+.card .split-btn-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.card .split-btn-container .split-btn {
+    position: relative;
+    display: inline-flex;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.card .split-btn-container .split-btn .view-action {
+    background-color: #218838;
+    cursor: pointer;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+    height: 30px;
+    width: 130px;
+    border: none;
+    border-right: 2px solid #31231E !important;
+}
+
+.card > .split-btn-container > .split-btn > .view-action:hover {
+    border: 1px solid #31231E;
+}
+
+.card .split-btn-container .split-btn .option-action {
+    background-color: #218838;
+    cursor: pointer;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    border: none
+}
+
+.dropdown-menu {
+    display: none;
+    position: fixed;
+    width: 10%;
+    height: 10%;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 2;
+    cursor: pointer;
+}
+
+/* Defines the option button overlay */
+.card .split-btn-container .split-btn .option-action:hover+.dropdown-menu {
+    display: block;
+}
+
+/* Form Centering */
+.centered-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.centered-form .form-container {
+    background-color: #D9D9D9; /* Blue background */
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    width: 400px; /* Adjust width to fit design */
+    text-align: center;
+  }
+
+  .centered-form .form-container .inputs {
+    text-align: left;
+  }
+
+  .centered-form .radio-container {
+    padding-top: 10px;
+    text-align: left;
+  }
+
+  .form-title {
+    color: #000;
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  input[type="text"],
+  input[type="password"],
+  input[type="email"] {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+  }
+
+  input[type="checkbox"] {
+    margin-right: 5px;
+  }
+
+  .form-label {
+    font-size: 14px;
+    color: #333;
+    display: block;
+    margin-top: 10px;
+  }
+
+  .form-submit {
+    width: 100%;
+    background-color: #226F54;
+    color: white;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .form-submit:hover {
+    background-color: #333;
+  }
+
+  .login-link {
+    display: block;
+    margin-top: 10px;
+    color: #000;
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  .login-link:hover {
+    text-decoration: underline;
+  }
 
 /* Main Styles */
 * {
@@ -201,5 +376,15 @@ body {
     margin: 0; 
 }
 
+a {
+    color: #31231E ;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #226F54;
+    text-decoration: none;
+    text-decoration: underline;
+}
 
 
