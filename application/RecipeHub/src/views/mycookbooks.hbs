@@ -1,164 +1,74 @@
-<style>
-    .card-container {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.2rem;
-        padding: 0.2rem;
-    }
 
-    .card {
-        background-color: aqua;
-        margin-top: 0.3rem;
-        margin-bottom: 0.5rem;
-        width: 30rem;
-        box-shadow: 5px 5px 3px black;
-        transition: box-shadow 0.25s;
-    }
+<script>
+    window.document.addEventListener('DOMContentLoaded', (e) => {
+        function hoverhandle(event) {
+            menu = window.document.getElementById('menu');
+            if (ddowntoggle) {
+                if (event.type == 'mouseover') {
+                    //On mouseover we want the element to appear next to the options button
+                    //on the right. If there is no space on the left the box will instead appear
+                    //below the button
+                    menu.style.display = 'block';
+                } else if (event.type == 'mouseout') {
+                    menu.style.display = 'none';
+                }
+            } else {
+                console.log('not found');
+            }
+        }
 
-    .btn{
-        margin-right: 1.5rem !important;
-        margin-left: 0.5rem !important;
-        color: black !important;
-        font-size: 25px !important;
-        font-weight: bold;
-        background-color: #58E2E7 !important;
-        height: 2.5rem;
-        width: 8rem;
-        box-shadow: 3px 3px 1px;
-    }
+        ddowntoggle = window.document.getElementById('test');
+        ddowntoggle.onmouseover = ddowntoggle.onmouseout = hoverhandle;
 
-    .btn:active {
-        box-shadow: 0px 0px;
-    }
+    });
 
-    .rate-btn {
-        height: 1.2rem;
-        width: 6rem;
-        text-align: center;
-        vertical-align: middle;
-        font-size: 0.6rem !important;
-        z-index: 2;
-    }
 
-    .card:active {
-        box-shadow: none;
-    }
+
     
-    .card-container .a-card {
-        color: black;
-        cursor: pointer;
-        z-index: 1;
-        padding-left:4rem;
-    }
-
-    .a-card:link, .a-card:hover{
-        text-decoration: none !important;
-        color: black
-    }
-
-    .rating-card {
-        background-color: blue;
-        width: 100%;
-        height:38%;
-        margin-top: 1rem;
-    }
-
-    .newcb-btn {
-        background-color: transparent; 
-        outline: 2px dotted black; 
-        width: 30rem; 
-        height: 359px;
-        border-radius: 0.25rem;
-        justify-content: center;
-        vertical-align: middle;
-    }
-
-</style>
+</script>
 
 <main>
+    {{!-- Title div --}}
+    <div class="page-title">
+        <h5 class="title-text">Your Cookbooks</h5>
+    </div>
+    {{!-- Card container --}}
     <div class="card-container">
-        <a href="/cookbook" class="a-card">
-            <div class="row">
-            {{!-- {{#each cookbooks}}
-                {{>cookbookcard}}
-            {{/each}} --}}
-
-            {{!-- Examples & Testing Below --}}
-                <div class="card mb-3">
-                    <div class="row no-gutters">
-                        <div class="col-md-8">
-                            <div class="card-body">
-                                <h5 class="card-title">Le title</h5>
-                                <small class="card-text">Le Author</small>
-                                <p class="card-text">Ipsom Dolorem Nutrition Redtrittion Bluetrition</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <img src="/images/Pickled-Serrano-Peppers-8.jpg" alt="thumbnail" height="186" width="176" class="card-img">
-                            {{!-- Rating Box Partial --}}
-                            <div class="w-100"></div>
-                            <div class="col rating-card">
-                                <form action="/error">
-                                    <div class="form-group justify-content-center" >
-                                        <div class="form-row">
-                                            <label for="ratingtext">Rate: </label>
-                                            <span>  star placeholder</span>
-                                        </div>
-                                        <textarea name="ratingtext" id="" class="form-control"></textarea>
-                                        <button class="btn rate-btn text-nowrap" onclick="window.location.href = '/error'">Rate</button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
+        {{!-- Card --}}
+        <div class="card">
+            {{!-- Image --}}
+            <img class="thumbnail" src="\images\test-resized-american-250.jpg" alt="">
+            {{!-- Card title & Author --}}
+            <div class="text-container">
+                <div class="card-title">
+                    <span class="cb-title">Cookbook Title</span>
+                    {{!-- Will navigate to user profile --}}
+                    <a href="#" class="cb-author">Cookbook author</a>
+                </div>
+                {{!-- Seperator Line --}}
+                <div class="seperator"></div>
+                <div class="card-text">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
                 </div>
             </div>
-        </a>
-
-        <a href="/cookbook" class="a-card">
-            <div class="row">
-            {{!-- {{#each cookbooks}}
-                {{>cookbookcard}}
-            {{/each}} --}}
-
-            {{!-- Examples & Testing Below --}}
-                <div class="card mb-3">
-                    <div class="row no-gutters">
-                        <div class="col-md-8">
-                            <div class="card-body">
-                                <h5 class="card-title">Le title</h5>
-                                <small class="card-text">Le Author</small>
-                                <p class="card-text">Ipsom Dolorem Nutrition Redtrittion Bluetrition</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <img src="/images/Pickled-Serrano-Peppers-8.jpg" alt="thumbnail" height="186" width="176" class="card-img">
-                            {{!-- Rating Box Partial --}}
-                            <div class="w-100"></div>
-                            <div class="col rating-card">
-                                <form action="/error">
-                                    <div class="form-group justify-content-center" >
-                                        <div class="form-row">
-                                            <label for="ratingtext">Rate: </label>
-                                            <span>  star placeholder</span>
-                                        </div>
-                                        <textarea name="ratingtext" id="" class="form-control"></textarea>
-                                        <button class="btn rate-btn text-nowrap" onclick="window.location.href = '/error'">Rate</button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
+            <div class="split-btn-container">
+                <div class="split-btn">
+                    <button class="view-action">View</button>
+                    <button id="test" class="option-action">Opt</button>
                 </div>
             </div>
-        </a>
-
-        {{!-- Button to add a new div --}}
-
-        <a href="/createCookbook" class="a-card" style="background-color: transparent; ">
-            <div class="row newcb-btn" style="">
-                + Add a new cookbook - SVG PLACEHOLDER
-            </div>
-        </a>
+            {{!-- Card Button --}}
+        </div>
+        <div class="card">test</div>
+        <div class="card">test</div>
+        <div class="card">test</div>
+        <div class="card">test</div>
+        <div class="card">test</div>
     </div>
 </main>
+
+<div id="menu" class="dropdown-menu">
+    <a href="">Bookmark</a>
+    <a href="">Edit</a>
+    <a href="">Delete</a>
+</div>
