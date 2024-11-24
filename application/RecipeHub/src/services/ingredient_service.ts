@@ -13,3 +13,13 @@ export const createIngredient = async (data : IngredientData, recipeEntity : Rec
     console.log(`Ingredient has been saved: ${ingredient.id}  ${ingredient.name}  ${ingredient.quantity}  ${ingredient.unit}`);
     return ingredient;
 }
+
+export const getIngredientsFromRecipe = async (recipeEntity: Recipe) : Promise<Ingredient[]> => {
+    const ingredients : Ingredient[] = await repository.find({
+        where : {
+            recipe : recipeEntity,
+        }
+    })
+
+    return ingredients;
+}

@@ -22,13 +22,23 @@ export const getAll = async (): Promise<Recipe[]> => {
   return recipes;
 };
 
+export const getTop5Recipes = async (): Promise<Recipe[]> => {
+  const recipes : Recipe[] = await repository.find({
+    order: {
+      starRating : "DESC"
+    },
+    take: 5,
+  })
+  return recipes;
+}
+
 export const getByID = async (id: number): Promise<Recipe | null> => {
   const recipe: Recipe | null = await repository.findOneBy({
     id,
   });
   if (recipe !== null) {
     // TODO: We don't need to calculate this every time
-    recipe.starRating = calculateAverageRating(recipe.reviews);
+    //recipe.starRating = calculateAverageRating(recipe.reviews);
   }
 
   return recipe;

@@ -103,5 +103,6 @@ app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
       ? err.status
       : HTTP_CONST.HTTP_STATUS_INTERNAL_SERVER_ERROR,
   );
+  //redirect here
   res.render("error");
 });

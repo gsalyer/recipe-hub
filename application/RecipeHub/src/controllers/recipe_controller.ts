@@ -12,6 +12,11 @@ import type { NextFunction, Request, Response } from "express";
 import { constants as HTTP_CONST } from "http2";
 import { InstructionData } from "@interfaces/instruction_interface";
 import { TagData } from "@interfaces/tag_interface";
+import { Instruction } from "@entities/instruction_entity";
+import { RecipeToTag } from "@entities/recipetotag_entity";
+import { Review } from "@entities/review_entity";
+import { Tag } from "@entities/tag_entity";
+import { Ingredient } from "@entities/ingredient_entity";
 
 // Sort by highest star rating
 const sortDesc = (a: Recipe, b: Recipe): number => {
@@ -32,7 +37,7 @@ export const getAllRecipes = async (
       console.log("No recipes found");
     }
     res.locals.recipes = sort === "desc" ? recipes.sort(sortDesc) : recipes;
-    //console.log(res.locals.recipes);
+    console.log(res.locals.recipes);
     res.render("index");
   } catch (err) {
     next(err);
@@ -52,6 +57,18 @@ export const getRecipeByID = async (
     if (recipe === null) {
       throw new HttpError(HTTP_CONST.HTTP_STATUS_NOT_FOUND);
     }
+
+    console.log(recipe)
+    const instructions: Instruction[] = await InstructionService.getInstructionsFromRecipe(recipe);
+    console.log(instructions);
+    const ingredients: Ingredient[] = await IngredientService.getIngredientsFromRecipe(recipe);
+    console.log(ingredients);
+    const tags: Tag[] = await TagService.getTagsFromRecipe(recipe);
+    console.log(tags);
+    const reviews: Review[] = await ReviewService.getReviewsFromRecipe(recipe);
+    console.log(reviews)
+
+
     res.locals.recipe = recipe;
     res.render("recipe");
   } catch (err) {
@@ -75,6 +92,7 @@ export const searchRecipes = async (
     q = q.trim();
     const recipes: Recipe[] = await RecipeService.search(q);
     res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
+    console.log(recipes);
     if (recipes.length === 0) {
       // TODO: Better redirect, respond with suggestions
       console.log("No recipes found");

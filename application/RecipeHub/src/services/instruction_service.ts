@@ -13,3 +13,12 @@ export const createInstruction = async (data : InstructionData, recipeEntity : R
     console.log(`Instruction has been saved: ${instruction.id}  ${instruction.instructions}  ${instruction.image}`);
     return instruction;
 }
+
+export const getInstructionsFromRecipe = async (recipeEntity : Recipe) : Promise<Instruction[]> => {
+    const instructions = await repository.find({
+        where: {
+            recipe: recipeEntity,
+        }
+    })
+    return instructions;
+}

@@ -30,3 +30,23 @@ export const linkTagToRecipe = async (recipe : Recipe, tag : Tag) : Promise<Reci
     recipeTagLink = await recipeTagRepo.save(recipeTagLink);
     return recipeTagLink;
 }
+
+export const getTagsFromRecipe = async (recipeEntity : Recipe) => {
+    //Having trouble writing a single query to just grab the Tags.
+    const recipeToTag : RecipeToTag[] = await recipeTagRepo.find({
+        relations : {
+            tag : true
+        },
+        where : {
+            recipe : recipeEntity,
+        }
+    })
+
+    //need this loop to parse out the Tag entities
+    const tags : Tag[] = [];
+    for (const tag of recipeToTag){
+        tags.push(tag.tag);
+    }
+    
+    return tags;
+}
