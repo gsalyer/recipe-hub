@@ -9,7 +9,7 @@ export const createDynamicSVG = (
   options: { hash: string },
 ): SafeString => {
   const svgPath = path.join(__dirname, "/public/svg/", icon, ".svg");
-
+  console.log(svgPath);
   try {
     const xmlContent = fs.readFileSync(svgPath, "utf-8");
     const svg = parse(xmlContent);

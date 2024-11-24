@@ -178,6 +178,7 @@ a {
 
 .card-container .card {
     background-color: #A09CB0;
+    border-radius: 5px;
 }
 
 .card .thumbnail {
@@ -207,13 +208,14 @@ a {
     font-size: 10px !important;
 }
 
-.card .text-container .seperator {
+/* .card .text-container .seperator {
     height: 2px;
     width: 220px;
     background-color: #31231E;
     margin-top: 5px;
     margin-bottom: 5px;
-}
+} */
+
 
 .card .text-container .card-text {
     max-height: 75px;
@@ -255,22 +257,78 @@ a {
     padding-right: 10px;
     border-top-right-radius: 20px;
     border-bottom-right-radius: 20px;
-    border: none
+    border: none;
+    transition: border-top-right-radius 0.15s, border-bottom-right-radius 0.15s;
+    
 }
 
-.dropdown-menu {
-    display: none;
-    position: fixed;
-    width: 10%;
-    height: 10%;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background-color: rgba(0,0,0,0.5);
-    z-index: 2;
-    cursor: pointer;
+.card > .split-btn-container > .split-btn > .option-action:hover {
+    border-top-right-radius: 0px;
+    border-bottom-right-radius: 0px;
 }
+
+
+    .option-action:hover {
+        border-top-right-radius: 0px;
+        border-bottom-right-radius: 0px;
+    }
+
+  .popout-menu {
+    position: absolute;
+    visibility: hidden;
+    left: 90%;
+    top: 0%;
+    background-color: #218838;
+    color: white;
+    padding-left: 5%;
+    padding-right: 8%;
+    padding-top: 3%;
+    padding-bottom: 3%;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    border-bottom-left-radius: 5px;
+  }
+
+  .popout-menu .content {
+    display: grid;
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .popout-menu .content .option {
+    opacity: 100%;
+    color: black;
+}
+    
+
+  .option-action:hover > .popout-menu,
+  .option-action:focus > .popout-menu,
+  .option-action:focus-within > .popout-menu {
+    visibility: visible;
+    animation: fadeIn 0.2s;
+  }
+
+  
+
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+
+  /* Transition to fade rounded to sharp corners */
+  @keyframes unbutton {
+    from {
+    }
+    to {
+        border-top-right-radius: 0px;
+        border-bottom-right-radius: 0px;
+    }
+  }
+
+ .popout-seperator {
+    height: 0.05rem !important;
+  }
+
 
 /* Defines the option button overlay */
 .card .split-btn-container .split-btn .option-action:hover+.dropdown-menu {
@@ -387,4 +445,11 @@ a:hover {
     text-decoration: underline;
 }
 
+.seperator {
+    height: 2px;
+    width: 100%;
+    background-color: #31231E;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
 
