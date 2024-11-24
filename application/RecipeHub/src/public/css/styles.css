@@ -267,6 +267,10 @@ a {
     transition: border-top-right-radius 0.15s, border-bottom-right-radius 0.15s;
 }
 
+.options-svg {
+    padding-top: 0.2rem;
+}
+
 .card > .split-btn-container > .split-btn > .option-action:hover {
     border-top-right-radius: 0px;
     border-bottom-right-radius: 0px;
