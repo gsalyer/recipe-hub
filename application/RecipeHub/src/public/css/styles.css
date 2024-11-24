@@ -182,6 +182,19 @@ a {
     border-radius: 5px;
 }
 
+.card-container .new-card {
+    cursor: pointer;
+    background-color: transparent;
+    border: none;
+    transition: background-color 0.15s;
+    height: 405px;
+    width: 350px;
+}
+
+.card-container > .new-card:hover {
+    background-color: #A09CB0;
+}
+
 .card .thumbnail {
     border-radius: 5px;
     max-width: 350px;
@@ -332,30 +345,40 @@ to {opacity: 1;}
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     width: 400px; /* Adjust width to fit design */
     text-align: center;
+    margin-top: 2rem;
   }
 
-  .centered-form .form-container .inputs {
+  .centered-form .form-container form{
+    margin-top: 0.5rem;
     text-align: left;
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 0.5rem;
   }
 
-  .centered-form .radio-container {
-    padding-top: 10px;
-    text-align: left;
+  .forgot-password {
+    font-size: 14px;
+    text-align: right;
+    display: block;
   }
 
   .form-title {
     color: #000;
     font-size: 24px;
     font-weight: bold;
+    text-align: center !important;
   }
 
-  input[type="text"],
-  input[type="password"],
-  input[type="email"] {
+  .form-input {
     width: 100%;
     padding: 12px;
     border: none;
     border-radius: 8px;
+  }
+
+  .split-label {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 
   input[type="checkbox"] {
@@ -364,12 +387,11 @@ to {opacity: 1;}
 
   .form-label {
     font-size: 14px;
-    color: #333;
+    color: #31231E;
     display: block;
-    margin-top: 10px;
   }
 
-  .form-submit {
+  .form-button {
     width: 100%;
     background-color: #226F54;
     color: white;
@@ -379,10 +401,11 @@ to {opacity: 1;}
     border-radius: 8px;
     font-weight: bold;
     cursor: pointer;
+    transition: border 0.20s;
   }
 
-  .form-submit:hover {
-    background-color: #333;
+  .form-button:hover {
+    border-: solid black 0.05rem;
   }
 
   .login-link {

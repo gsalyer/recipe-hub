@@ -12,6 +12,29 @@
     <div class="card-container">
         {{!-- Card --}}
         {{> cookbookcard}}
+        <form class="new-card" method="get" action="/createCookbook">
+            <button type="submit" class="new-card">
+            <svg width="350" height="405">
+                <rect x="0" y="0" width="350" height="405" 
+                    fill="none" 
+                    stroke="black" 
+                    stroke-width="4" 
+                    stroke-dasharray="6, 6" />
+                {{!-- Vert line --}}
+                <line x1="80" y1="177" x2="80" y2="227" 
+                    stroke="black" stroke-width="2" />
+                {{!-- Hor line --}}
+                <line x1="55" y1="202" x2="105" y2="202" 
+                    stroke="black" stroke-width="2" />
+                <text x="195" y="202" 
+                    font-size="16" 
+                    text-anchor="middle" 
+                    dominant-baseline="middle">
+                    New Cookbook
+                </text>
+        </svg>
+        </button>
+        </form> 
     </div>
 </main>
 
