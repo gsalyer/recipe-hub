@@ -165,9 +165,39 @@ a {
     color: #31231E;
 }
 
+.cookbook-controls {
+    display: grid;
+    grid-template-columns: 10rem 10rem;
+    padding-left: 20px;
+    margin-top: 15px;
+}
+
+.cookbook-controls form .newcb-button {
+    visibility: hidden;
+    padding: 0 20px;
+    background-color: #226F54;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+.form-inline {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+}
+
 /* Cookbook Cards Styling */
 .card-container {
-    margin-top: 40px;
+    margin-top: 20px;
     padding-left: 20px;
     padding-right: 20px;
     margin-bottom: 10px;
@@ -186,6 +216,7 @@ a {
     cursor: pointer;
     background-color: transparent;
     border: none;
+    border-radius: 5px;
     transition: background-color 0.15s;
     height: 405px;
     width: 350px;

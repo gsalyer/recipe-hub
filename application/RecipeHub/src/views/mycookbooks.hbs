@@ -2,17 +2,60 @@
     All cookbooks : <>
 --}}
 
+<script>
+function isVisible() {
+    //Will check whether large new-card is visible
+    var rect = window.document.getElementById('newbtn').getBoundingClientRect();
+    var vheight = Math.max(document.documentElement.clientHeight, window.innerHeight);
+    if (!(rect.bottom < 0 || rect.top - vheight >= 0)) {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+
+ window.document.addEventListener("DOMContentLoaded", (e) => {
+    var button = window.document.getElementById('scroll-vis');
+
+    if (!isVisible()) {
+        button.style.visibility = "visible";
+    } else {
+        button.style.visibility = "hidden";        
+    }
+
+    window.document.addEventListener('scroll', (e) => {
+        if (!isVisible()) {
+        button.style.visibility = "visible";
+        } else {
+            button.style.visibility = "hidden";        
+        }
+    })
+ })
+
+
+  
+</script>
+
 {{!-- TODO: Once cookbooks in locals convert to a for handle helper --}}
+{{!-- TODO: Create space for make new button when card button not visible --}}
+{{!-- TODO: Create my cookbook controls container (1row grid) --}}
 <main>
     {{!-- Title div --}}
     <div class="page-title">
         <h5 class="title-text">Your Cookbooks</h5>
     </div>
+    {{!-- My Cookbooks Controls container --}}
+    <div class="cookbook-controls">
+        <form action="">
+            <button id="scroll-vis" class="newcb-button" type="submit">+ New Cookbook</button>
+        </form>  
+    </div>
     {{!-- Card container --}}
     <div class="card-container">
         {{!-- Card --}}
         {{> cookbookcard}}
-        <form class="new-card" method="get" action="/createCookbook">
+        <form id="newbtn" class="new-card" method="get" action="/createCookbook">
             <button type="submit" class="new-card">
             <svg width="350" height="405">
                 <rect x="0" y="0" width="350" height="405" 
