@@ -1,33 +1,8 @@
+{{!-- REQUIRED LOCALS INFORMATION (Format - attribute : name in locals) 
+    All cookbooks : <>
+--}}
 
-<script>
-    window.document.addEventListener('DOMContentLoaded', (e) => {
-        function hoverhandle(event) {
-            menu = window.document.getElementById('menu');
-            if (ddowntoggle) {
-                if (event.type == 'mouseover') {
-                    //On mouseover we want the element to appear next to the options button
-                    //on the right. If there is no space on the left the box will instead appear
-                    //below the button
-
-                    //Determining which opt button was hovered over
-                    menu.classList.toggle('show');
-
-                    console.log(menu);
-                } else if (event.type == 'mouseout') {
-                    //menu.style.display = 'none';
-                    console.log(menu)
-                }
-            } else {
-                console.log('not found');
-            }
-        }
-
-        ddowntoggle = window.document.getElementById('test');
-        ddowntoggle.onmouseover = ddowntoggle.onmouseout = hoverhandle;
-
-    });
-</script>
-
+{{!-- TODO: Once cookbooks in locals convert to a for handle helper --}}
 <main>
     {{!-- Title div --}}
     <div class="page-title">
@@ -36,47 +11,7 @@
     {{!-- Card container --}}
     <div class="card-container">
         {{!-- Card --}}
-        <div class="card">
-            {{!-- Image --}}
-            <img class="thumbnail" src="\images\test-resized-american-250.jpg" alt="">
-            {{!-- Card title & Author --}}
-            <div class="text-container">
-                <div class="card-title">
-                    <span class="cb-title">Cookbook Title</span>
-                    {{!-- Will navigate to user profile --}}
-                    <a href="#" class="cb-author">Cookbook author</a>
-                </div>
-                {{!-- Seperator Line --}}
-                <div class="seperator"></div>
-                <div class="card-text">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
-                </div>
-            </div>
-            <div class="split-btn-container">
-                <div class="split-btn">
-                    <button class="view-action">View</button>
-                    <button id="test" class="option-action">
-                        Opt
-                        <div id="menu" class="popout-menu">
-                            <span class="content">
-                                <a class="option" href="">Bookmark</a>
-                                <div class="seperator popout-seperator"></div>
-                                <a class="option" href="">Edit</a>
-                                <div class="seperator popout-seperator"></div>
-                                <a class="option" style="color: red;" href="">Delete</a>
-                            </span>
-                        </div>
-
-                    </button>
-                </div>
-            </div>
-            {{!-- Card Button --}}
-        </div>
-        <div class="card">test</div>
-        <div class="card">test</div>
-        <div class="card">test</div>
-        <div class="card">test</div>
-        <div class="card">test</div>
+        {{> cookbookcard}}
     </div>
 </main>
 

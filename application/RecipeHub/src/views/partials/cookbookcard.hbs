@@ -1,0 +1,52 @@
+{{!-- REQUIRED LOCALS INFORMATION (Format - attribute : name in locals)
+    Cookbook title : <>
+    Cookbook author: <>
+    Cookbook thumbnail : <>
+    Cookbook description : <>
+    Cookbook ID (hidden - used for del/view): <>
+    bookmark status : <>
+
+    TODO: Once items are in the locals, names need to be modified so handlebars will grab info
+    TODO: Change bookmark button text based on bookmarked status
+--}}
+
+{{! Card }}
+<div class="card">
+  {{! Image }}
+  <img class="thumbnail" src="\images\american.jpg" alt="" />
+  {{! Card title & Author }}
+  <div class="text-container">
+    <div class="card-title">
+      <span class="cb-title">
+        Cookbook Title
+      </span>
+      {{! Will navigate to user profile }}
+      <a href="#" class="cb-author">Cookbook author</a>
+    </div>
+    {{! Seperator Line }}
+    <div class="seperator"></div>
+    <div class="card-text">
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+      tempor incididunt ut labore et dolore magna aliqua.
+    </div>
+  </div>
+  <div class="split-btn-container">
+    <div class="split-btn">
+      <button class="view-action">View</button>
+      <button id="test" class="option-action">
+        Opt
+        <div id="menu" class="popout-menu">
+          <span class="content">
+            <a class="option" href="">Bookmark</a>
+            <div class="seperator popout-seperator"></div>
+            <a class="option" href="">Edit</a>
+            <div class="seperator popout-seperator"></div>
+            <a class="option" style="color: red;" href="">Delete</a>
+          </span>
+        </div>
+
+      </button>
+    </div>
+  </div>
+  {{! Card Button }}
+</div>
