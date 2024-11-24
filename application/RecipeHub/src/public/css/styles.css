@@ -157,11 +157,11 @@ a {
 /* My Cookbooks styles */
 .page-title {
     text-align: center;
-    margin-top: 40px;
+    margin-top: 10px;
 }
 
 .page-title .title-text {
-    font-size: 64px;
+    font-size: 44px;
     color: #31231E;
 }
 
