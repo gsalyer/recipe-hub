@@ -31,10 +31,7 @@ function isVisible() {
             button.style.visibility = "hidden";        
         }
     })
- })
-
-
-  
+ }) 
 </script>
 
 {{!-- TODO: Once cookbooks in locals convert to a for handle helper --}}
@@ -54,7 +51,9 @@ function isVisible() {
     {{!-- Card container --}}
     <div class="card-container">
         {{!-- Card --}}
-        {{> cookbookcard}}
+        {{#each this.cookbooks}}
+            {{>cookbookcard}}
+        {{/each}}
         <form id="newbtn" class="new-card" method="get" action="/createCookbook">
             <button type="submit" class="new-card">
             <svg width="350" height="405">
