@@ -3,6 +3,7 @@ import {
   BaseEntity,
   Column,
   Entity,
+  JoinColumn,
   ManyToOne,
   OneToMany,
   PrimaryGeneratedColumn,
@@ -38,6 +39,7 @@ export class Ingredient extends BaseEntity implements IngredientData {
   unit: string;
 
   @ManyToOne(() => Recipe, (recipe) => recipe.ingredients)
+  @JoinColumn({name : "fk_recipe"})
   recipe: Recipe;
 
   @OneToMany(() => Nutrition, (nutrition) => nutrition.ingredient)

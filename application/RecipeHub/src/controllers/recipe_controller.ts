@@ -1,11 +1,17 @@
 import type { Recipe } from "@entities/recipe_entity";
-import type { RecipeCreateData } from "@interfaces/recipe_interface";
+import { IngredientData } from "@interfaces/ingredient_interface";
+import type { RecipeCreateData, RecipeData } from "@interfaces/recipe_interface";
 import type { ReviewCreateData } from "@interfaces/review_interface";
 import * as RecipeService from "@services/recipe_service";
 import * as ReviewService from "@services/review_service";
+import * as IngredientService from "@services/ingredient_service";
+import * as InstructionService from "@services/instruction_service";
+import * as TagService from "@services/tag_service";
 import { HttpError } from "@utils/http_error";
 import type { NextFunction, Request, Response } from "express";
 import { constants as HTTP_CONST } from "http2";
+import { InstructionData } from "@interfaces/instruction_interface";
+import { TagData } from "@interfaces/tag_interface";
 
 // Sort by highest star rating
 const sortDesc = (a: Recipe, b: Recipe): number => {
@@ -103,6 +109,17 @@ export const reviewRecipe = async (
   }
 };
 
+/*
+Incoming Data: userID, recipeName, difficultyRating
+, thumbnail, ingredients[{ingredient, quantity, unit}, ...],
+ instructions[{instruction, image (optional)} , ...], tags[{string}, ...]
+*/
+/*
+1st step: create the bare minimum recipe entity, need to process the thumbnail with a library.
+2nd step: create the ingredients, grab the recipeID from before
+ iterate and parse the array for {ingredient name, quantity, unit name}
+3rd step: create the instructions
+*/
 export const createRecipe = async (
   req: Request,
   res: Response,
@@ -110,10 +127,92 @@ export const createRecipe = async (
 ): Promise<void> => {
   const data: RecipeCreateData = req.body as RecipeCreateData;
   try {
-    const recipe = await RecipeService.create(data);
+    console.log(req.body);
+    console.log(req.files);
+  
+    //validation checks
+    if(req.files != null){
+      //how tf do i fix this error in the conditional, linter is complaining here
+      if(req.files["thumbnail"] !== undefined){
+        data.thumbnail = req.files["thumbnail"][0].path //set the thumbnail path
+      }
+    }
+
+    //check if the number of imagesAttached match the number of image files in req.files["instructionsImage"]
+    let numImgs = 0;
+    for (const element of req.body.instructions){
+      if(element["imageAttached"] != 0)
+        numImgs++;
+    }
+    if(req.files["instructionsImage"] !== undefined){
+      console.log("number of correct image files received: " + req.files["instructionsImage"].length);
+      console.log("number of files attached to instructions: " + numImgs);
+      if(req.files["instructionsImage"].length != numImgs){
+        console.log("one of the images was not accepted");
+        //throw an error, idk which status
+        throw new HttpError(HTTP_CONST.HTTP_STATUS_BAD_REQUEST);
+      }
+    }
+
+    //create the recipe, thumbnail already set
+    //FIXME: UserID passed in shall be retrieved from the session.
+    const recipe = await RecipeService.create(data, 1);
+
+    //create the ingredients. extract the name, quantity, unit => IngredientData
+    //pass in the recipe ID, call the ingredient create service.
+    for (const element of req.body.ingredients){
+      const ingredientData = element as IngredientData;
+      //console.log(ingredientData);
+      await IngredientService.createIngredient(ingredientData, recipe);
+    }
+
+    //create the instructions. iterate through the instructions, grabbing the text.
+    //check the bit field, if an image is attached, then pop the next image from the instructionsImage field
+    //FIXME: Ordering will be an attribute added to the Instruction Entity.
+    let imageIndex = 0;
+    for(const element of req.body.instructions){
+      const instructionData = element as InstructionData;
+      instructionData.instructions = element.text; //it will depend alot on how the frontend names their data
+      if(element.imageAttached != 0){
+        const imagePath : string = req.files["instructionsImage"][imageIndex].path;
+        instructionData.image = imagePath;
+        console.log(imagePath);
+        imageIndex++;
+      }
+      // call the instruction create service
+      await InstructionService.createInstruction(instructionData, recipe);
+    }
+
+    //update tags and recipeTags.
+    for (const tag of req.body.tag){
+      let tagEntity = await TagService.searchTag(tag);
+      if(tagEntity == null){ //create the tag
+        const tagData = req.body as TagData;
+        tagData.tag = tag;
+        tagEntity = await TagService.createTag(tagData);
+      }
+      else{
+        tagEntity = await TagService.incrementTagCounter(tagEntity);
+      }
+      console.log(tagEntity);
+      await TagService.linkTagToRecipe(recipe, tagEntity);
+    }
+
     res.sendStatus(HTTP_CONST.HTTP_STATUS_CREATED);
-    res.redirect("/recipe/" + recipe.id);
+    //TODO: below route doesn't exist yet
+    //res.redirect("/recipe/" + recipe.id);
   } catch (err) {
     next(err);
   }
 };
+
+export const deleteRecipe = async (req: Request, res: Response, next : NextFunction) : Promise<void> => {
+  const data = req.body as RecipeData;
+  try {
+    const result = await RecipeService.deleteRecipe(data.id);
+    console.log(result);
+    res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
+  } catch (err) {
+    next(err)
+  }
+}
