@@ -3,8 +3,6 @@ import type { RecipeData } from "./recipe_interface";
 
 export interface RecipeToCookbookData {
   id: number;
-  recipeId: number;
-  cookbookId: number;
 }
 
 export interface RecipeToCookbookAllData extends RecipeToCookbookData {

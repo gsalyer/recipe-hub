@@ -3,6 +3,7 @@ import { Session } from "@entities/session_entity";
 import { router as indexRouter } from "@routes/index_route";
 import { router as recipeRouter } from "@routes/recipe_route";
 import { router as userRouter } from "@routes/user_route";
+import { router as cookbookRouter } from "@routes/cookbook_route";
 import { createDynamicSVG } from "@utils/handlebars_helper";
 import { HttpError } from "@utils/http_error";
 import { TypeormStore } from "connect-typeorm";
@@ -22,7 +23,7 @@ import { constants as HTTP_CONST } from "http2";
 import path from "path";
 import "reflect-metadata";
 
-configDotenv()
+configDotenv();
 
 if (
   process.env.HOST === undefined ||
@@ -75,7 +76,7 @@ app.use(urlencoded({ extended: false }));
 app.use("/", indexRouter);
 app.use("/user", userRouter);
 app.use("/recipes", recipeRouter);
-
+app.use("/cookbooks", cookbookRouter);
 /**
  * Catch all route, if we get to here then the
  * resource requested could not be found.

@@ -1,8 +1,8 @@
 import { RecipeToCookbookData } from "@interfaces/recipetocookbook_interface";
 import {
   BaseEntity,
-  Column,
   Entity,
+  JoinColumn,
   ManyToOne,
   PrimaryGeneratedColumn,
 } from "typeorm";
@@ -20,15 +20,11 @@ export class RecipeToCookbook
   })
   id: number;
 
-  @Column({ type: "int" })
-  recipeId: number;
-
-  @Column({ type: "int" })
-  cookbookId: number;
-
   @ManyToOne(() => Recipe, (recipe) => recipe.recipeToCookbooks)
+  @JoinColumn({ name: "fk_recipe" })
   recipe: Recipe;
 
   @ManyToOne(() => Cookbook, (cookbook) => cookbook.recipeToCookbooks)
+  @JoinColumn({ name: "fk_cookbook" })
   cookbook: Cookbook;
 }
