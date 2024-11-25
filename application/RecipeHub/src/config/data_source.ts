@@ -16,7 +16,7 @@ import { UserToCookbook } from "@entities/usertocookbook_entity";
 import { configDotenv } from "dotenv";
 import { DataSource } from "typeorm";
 
-configDotenv()
+configDotenv();
 
 export const AppDataSource = new DataSource({
   type: "mysql",
@@ -42,7 +42,7 @@ export const AppDataSource = new DataSource({
     RecipeToTag,
     Bookmark,
     UserToCookbook,
-    Session
+    Session,
   ],
   migrations: [],
   subscribers: [],

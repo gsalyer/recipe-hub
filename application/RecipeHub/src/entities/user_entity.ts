@@ -12,6 +12,7 @@ import { Notification } from "./notification_entity";
 import { Recipe } from "./recipe_entity";
 import { Review } from "./review_entity";
 import { UserToCookbook } from "./usertocookbook_entity";
+import { Cookbook } from "./cookbook_entity";
 
 @Entity({ name: "Registered_User" })
 export class User extends BaseEntity implements UserData {
@@ -60,4 +61,7 @@ export class User extends BaseEntity implements UserData {
 
   @OneToMany(() => UserToCookbook, (userToCookbook) => userToCookbook.user)
   userToCookbooks: UserToCookbook[];
+
+  @OneToMany(() => Cookbook, (cookbook) => cookbook.user)
+  cookbook: Cookbook;
 }
