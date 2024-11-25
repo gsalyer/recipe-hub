@@ -1,115 +1,69 @@
-<section class="centered-content">
-  <style>
-    /* Background and Container Styling */
-  body {
-  font-family: Arial, sans-serif;
-  background-image: url('/images/background1.jpg');
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-attachment: fixed;
-  margin: 0;
-}
-@media (max-width: 768px) {
-  body {
-    background-size: contain; /* Switch to contain on smaller screens */
-  }
-}
-    .reg-container {
-      background-color: #85d7ff; /* Blue background */
-      padding: 30px;
-      border-radius: 15px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-      width: 350px; /* Adjust width to fit design */
-      text-align: center;
-    }
-
-    h2 {
-      color: #000;
-      font-size: 24px;
-      font-weight: bold;
-    }
-
-    input[type="text"],
-    input[type="password"],
-    input[type="email"] {
-      width: 100%;
-      padding: 12px;
-      margin: 10px 0;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      box-sizing: border-box;
-    }
-
-    input[type="checkbox"] {
-      margin-right: 5px;
-    }
-
-    label {
-      font-size: 14px;
-      color: #333;
-      text-align: left;
-      display: block;
-      margin-top: 10px;
-    }
-
-    input[type="submit"] {
-      width: 100%;
-      background-color: #000;
-      color: white;
-      padding: 12px;
-      margin-top: 15px;
-      border: none;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    input[type="submit"]:hover {
-      background-color: #333;
-    }
-
-    .login-link {
-      display: block;
-      margin-top: 10px;
-      color: #000;
-      font-size: 14px;
-      text-decoration: none;
-    }
-
-    .login-link:hover {
-      text-decoration: underline;
-    }
-  </style>
-
-  <div class="reg-container">
-    <h2>Welcome!</h2>
-    <form id="registrationForm" method="POST" action="/user/register" enctype="application/x-www-form-urlencoded">
-      <label for="nickname">Nickname</label>
-      <input type="text" id="nickname" name="nickname" placeholder="Enter your nickname" required />
-
-      <label for="username">Username</label>
-      <input type="text" id="username" name="username" placeholder="Enter your username" required />
-
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email" placeholder="Enter your email" required />
-
-      <label for="password">Password</label>
-      <input type="password" id="password" name="password" placeholder="Enter your password" required />
-
-      <label for="confirmPassword">Reenter Password</label>
-      <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required />
-
-      <label>
-        <input type="checkbox" name="terms" required /> I have read and acknowledge the 
-        <a href="/terms" target="_blank">Terms and Conditions</a>.
-      </label>
-
-      <input type="submit" value="Create Account" />
-
-      <a href="/login" class="login-link">Already Have an Account?</a>
-    </form>
+<main>
+  <div class="centered-form">
+    <div class="form-container">
+      <h2 class="form-title">Welcome</h2>
+      <form
+        action="/user/register"
+        method="post"
+        enctype="application/x-www-form-urlencoded"
+      >
+        <label for="nickname" class="form-label">Author Name</label>
+        <input
+          type="text"
+          class="form-input"
+          id="nickname"
+          name="nickname"
+          placeholder="Joey Schmoey"
+          required
+        />
+        <label for="username" class="form-label">Username</label>
+        <input
+          type="text"
+          class="form-input"
+          id="username"
+          name="username"
+          placeholder="jimmyJohner68"
+          required
+        />
+        <label for="email" class="form-label">Email</label>
+        <input
+          type="text"
+          class="form-input"
+          id="email"
+          name="email"
+          placeholder="farmer@farmers.farm"
+          required
+        />
+        <label for="password" class="form-label">Password</label>
+        <input
+          type="password"
+          class="form-input"
+          id="password"
+          name="password"
+          placeholder="verySecretPass12#"
+          required
+        />
+        <label for="confirmPassword" class="form-label">Reenter Password</label>
+        <input
+          type="password"
+          class="form-input"
+          id="confirmPassword"
+          name="confirmPassword"
+          placeholder="verySecretPass12#"
+          required
+        />
+        <label for="terms" class="form-label">
+          <input type="checkbox" name="terms" required id="terms" />
+          I have read and acknowledged the
+          <a href="/terms" style="text-decoration: underline !important;" target="_blank"> Terms and Conditions</a>
+        </label>
+        <input type="submit" class="form-button" value="Create an Account" />
+      </form>
+      <a
+        href="/login"
+        class="forgot-password"
+        style="padding-top: 0.2rem;"
+      >Already have an account?</a>
+    </div>
   </div>
-
-  <script src="/scripts/registration.ts"></script>
-</section>
+</main>

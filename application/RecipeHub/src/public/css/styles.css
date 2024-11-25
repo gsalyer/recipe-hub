@@ -440,20 +440,8 @@ to {opacity: 1;}
     transition: border 0.20s;
   }
 
-  .form-button:hover {
-    border-: solid black 0.05rem;
-  }
-
-  .login-link {
-    display: block;
-    margin-top: 10px;
-    color: #000;
-    font-size: 14px;
-    text-decoration: none;
-  }
-
-  .login-link:hover {
-    text-decoration: underline;
+  .radio-container {
+    
   }
 
 /* Main Styles */
