@@ -371,11 +371,12 @@ to {opacity: 1;}
     display: flex;
     justify-content: center;
     align-items: center;
+    margin-top: -15px;
 }
 
 .centered-form .form-container {
     background-color: #D9D9D9; /* Blue background */
-    padding: 30px;
+    padding: 20px;
     border-radius: 15px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     width: 400px; /* Adjust width to fit design */
