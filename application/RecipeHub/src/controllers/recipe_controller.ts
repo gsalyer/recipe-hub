@@ -7,6 +7,7 @@ import * as ReviewService from "@services/review_service";
 import * as IngredientService from "@services/ingredient_service";
 import * as InstructionService from "@services/instruction_service";
 import * as TagService from "@services/tag_service";
+import * as BookmarkService from "@services/bookmark_service";
 import { HttpError } from "@utils/http_error";
 import type { NextFunction, Request, Response } from "express";
 import { constants as HTTP_CONST } from "http2";
@@ -17,6 +18,9 @@ import { RecipeToTag } from "@entities/recipetotag_entity";
 import { Review } from "@entities/review_entity";
 import { Tag } from "@entities/tag_entity";
 import { Ingredient } from "@entities/ingredient_entity";
+import { BookmarkAllData } from "@interfaces/bookmark_interface";
+import { User } from "@entities/user_entity";
+import { getByID } from "@services/user_service";
 
 // Sort by highest star rating
 const sortDesc = (a: Recipe, b: Recipe): number => {
@@ -70,6 +74,12 @@ export const getRecipeByID = async (
 
 
     res.locals.recipe = recipe;
+    res.locals.instructions = instructions;
+    res.locals.ingredients = ingredients;
+    res.locals.tags = tags;
+    res.locals.reviews = reviews;
+    console.log(res.locals);
+
     res.render("recipe");
   } catch (err) {
     next(err);
@@ -233,4 +243,95 @@ export const deleteRecipe = async (req: Request, res: Response, next : NextFunct
   } catch (err) {
     next(err)
   }
+}
+
+export const bookmarkARecipe = async (req: Request, res: Response, next: NextFunction) : Promise<void> => {
+  //incoming data, recipe_id, user_id, 
+  const data = req.body as BookmarkAllData;
+  try {
+    const recipeId : number = req.body.recipe_id;
+    const userId : number = req.body.user_id;
+    // userId will later be retrieved from the session object
+
+    const user = await getByID(userId);
+    if(user == null){
+      console.log("current user couldn't be found");
+      throw new HttpError(HTTP_CONST.HTTP_STATUS_BAD_REQUEST);
+    }
+    const recipe = await RecipeService.getByID(recipeId);
+    if(recipe == null){
+      console.log("recipe couldn't be found");
+      throw new HttpError(HTTP_CONST.HTTP_STATUS_BAD_REQUEST);
+    }
+
+    let result = await BookmarkService.getBookmark(user, recipe);
+    if(result == null){ //no existing bookmark exists
+      result = await BookmarkService.bookmarkARecipe(user, recipe);
+    }
+
+    console.log(result);
+    res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
+  } catch (err) {
+    next(err);
+  }
+}
+
+export const unBookmarkARecipe = async (req: Request, res: Response, next: NextFunction) : Promise<void> => {
+  //incoming data, recipe_id, user_id, 
+  const data = req.body as BookmarkAllData;
+  try {
+    const recipeId : number = req.body.recipe_id;
+    const userId : number = req.body.user_id;
+    // userId will later be retrieved from the session object
+
+    const user = await getByID(userId);
+    if(user == null){
+      console.log("current user couldn't be found");
+      throw new HttpError(HTTP_CONST.HTTP_STATUS_BAD_REQUEST);
+    }
+    const recipe = await RecipeService.getByID(recipeId);
+    if(recipe == null){
+      console.log("recipe couldn't be found");
+      throw new HttpError(HTTP_CONST.HTTP_STATUS_BAD_REQUEST);
+    }
+
+    const bookmark = await BookmarkService.getBookmark(user, recipe);
+    if(bookmark != null){ //no existing bookmark exists
+      console.log(bookmark);
+      const result = await BookmarkService.deleteBookmark(bookmark);
+      console.log(result);
+    }
+    else{
+      console.log("Bookmark to delete couldn't be found");
+    }
+
+    res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
+  } catch (err) {
+    next(err);
+  }
+}
+
+export const getBookmarkedRecipes = async (req : Request, res: Response, next: NextFunction) : Promise<void> => {
+  //check the user's id in the req.session object
+  //load all the recipes that the user has bookmarked
+  //return that information in the response as an array of recipes.
+  try {
+    //should be retrieved from sessions
+    const user = await getByID(1);
+    if(user == null){
+      console.log("User couldn't be found");
+      throw new HttpError(HTTP_CONST.HTTP_STATUS_BAD_REQUEST);
+    }
+
+    const recipes : Recipe[] = await BookmarkService.getAllBookmarkedRecipesFromUser(user);
+    console.log(recipes)
+    //embed recipe array in res.locals or json or whatever
+
+    res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
+
+
+  } catch (err) {
+    next(err)
+  }
+
 }
