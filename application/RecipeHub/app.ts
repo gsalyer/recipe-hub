@@ -58,6 +58,8 @@ app.set("views", path.join(__dirname, "src/views"));
 // Session setup
 const sessionStore = new TypeormStore({
   cleanupLimit: 2,
+  limitSubquery: false,
+  ttl: 86400
 });
 const sessionRepository = AppDataSource.getRepository(Session);
 app.use(
