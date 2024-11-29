@@ -1,8 +1,8 @@
 import { AppDataSource } from "@config/data_source";
-import { Recipe } from "@entities/recipe_entity";
+import type { Recipe } from "@entities/recipe_entity";
 import { RecipeToTag } from "@entities/recipetotag_entity";
 import { Tag } from "@entities/tag_entity";
-import { TagData } from "@interfaces/tag_interface";
+import type { TagData } from "@interfaces/tag_interface";
 
 const repository = AppDataSource.getRepository(Tag);
 const recipeTagRepo = AppDataSource.getRepository(RecipeToTag);
@@ -31,7 +31,15 @@ export const linkTagToRecipe = async (recipe : Recipe, tag : Tag) : Promise<Reci
     return recipeTagLink;
 }
 
-export const getTagsFromRecipe = async (recipeEntity : Recipe) => {
+export const clearTagToRecipeLink = async (recipe : Recipe) : Promise<boolean> => {
+    const result = await recipeTagRepo.delete({recipe : recipe});
+    if (result.affected === 0){
+        return false;
+    }
+    return true;
+}
+
+export const getTagsFromRecipe = async (recipeEntity : Recipe) : Promise<Tag[]> => {
     //Having trouble writing a single query to just grab the Tags.
     const recipeToTag : RecipeToTag[] = await recipeTagRepo.find({
         relations : {

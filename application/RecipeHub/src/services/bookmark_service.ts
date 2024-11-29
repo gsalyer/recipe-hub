@@ -1,7 +1,7 @@
 import { AppDataSource } from "@config/data_source";
 import { Bookmark } from "@entities/bookmark_entity";
-import { Recipe } from "@entities/recipe_entity";
-import { User } from "@entities/user_entity";
+import type { Recipe } from "@entities/recipe_entity";
+import type { User } from "@entities/user_entity";
 
 
 const repository = AppDataSource.getRepository(Bookmark);
@@ -22,9 +22,12 @@ export const getBookmark = async (user : User, recipe : Recipe): Promise<Bookmar
     return bookmark;
 }
 
-export const deleteBookmark = async (bookmark : Bookmark) => {
+export const deleteBookmark = async (bookmark : Bookmark) : Promise<boolean> => {
     const result = await repository.delete(bookmark.id);
-    return result;
+    if (result.affected === 0){
+        return false;
+    }
+    return true;
 }
 
 export const getAllBookmarkedRecipesFromUser = async (user : User) : Promise<Recipe[]> => {

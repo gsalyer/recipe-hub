@@ -1,7 +1,7 @@
 import { AppDataSource } from "@config/data_source";
 import { Instruction } from "@entities/instruction_entity";
-import { Recipe } from "@entities/recipe_entity";
-import { InstructionData } from "@interfaces/instruction_interface";
+import type { Recipe } from "@entities/recipe_entity";
+import type { InstructionData } from "@interfaces/instruction_interface";
 
 const repository = AppDataSource.getRepository(Instruction);
 
@@ -21,4 +21,12 @@ export const getInstructionsFromRecipe = async (recipeEntity : Recipe) : Promise
         }
     })
     return instructions;
+}
+
+export const clearInstructionsFromRecipe = async (recipeEntity : Recipe) : Promise<boolean> => {
+    const result = await repository.delete({recipe : recipeEntity});
+    if (result.affected === 0){
+        return false;
+    }
+    return true;
 }

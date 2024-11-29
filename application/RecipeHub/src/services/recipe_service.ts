@@ -8,7 +8,7 @@ import { User } from "@entities/user_entity";
 
 const repository = AppDataSource.getRepository(Recipe);
 
-function calculateAverageRating(reviews: Review[]): number {
+export function calculateAverageRating(reviews: Review[]): number {
   let sum = 0;
   for (const review of reviews) {
     sum += review.starRating;
@@ -79,6 +79,13 @@ export const create = async (data: RecipeCreateData, userid : number): Promise<R
 };
 
 export const deleteRecipe = async (id: number): Promise<boolean> => {
-  await repository.delete(id);
-  
+  const result = await repository.delete(id);
+  if (result.affected === 0){
+    return false;
+  }
+  return true;
+}
+
+export const updateRecipe = async (recipe : Recipe) : Promise<Recipe> => {
+  return await repository.save(recipe);
 }

@@ -1,7 +1,7 @@
 import { AppDataSource } from "@config/data_source";
 import { Ingredient } from "@entities/ingredient_entity";
 import { Recipe } from "@entities/recipe_entity";
-import { IngredientData } from "@interfaces/ingredient_interface";
+import type { IngredientData } from "@interfaces/ingredient_interface";
 
 const repository = AppDataSource.getRepository(Ingredient);
 
@@ -22,4 +22,12 @@ export const getIngredientsFromRecipe = async (recipeEntity: Recipe) : Promise<I
     })
 
     return ingredients;
+}
+
+export const clearIngredientsFromRecipe = async (recipeEntity: Recipe) : Promise<boolean> => {
+    const result = await repository.delete({recipe : recipeEntity});
+    if(result.affected === 0){
+        return false;
+    }
+    return true;
 }

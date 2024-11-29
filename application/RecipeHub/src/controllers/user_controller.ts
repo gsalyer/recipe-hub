@@ -139,7 +139,7 @@ export const logoutUser = async (
   console.log(req.sessionID);
   //req.session.userId = undefined;
   req.session.destroy((err) => {
-    if (err) {
+    if (err !== undefined) {
       console.log("Error in destroying the session");
       console.log(err);
       next(err);

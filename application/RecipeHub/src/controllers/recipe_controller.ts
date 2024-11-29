@@ -1,6 +1,6 @@
 import type { Recipe } from "@entities/recipe_entity";
-import { IngredientData } from "@interfaces/ingredient_interface";
-import type { RecipeCreateData, RecipeData } from "@interfaces/recipe_interface";
+import type { IngredientData } from "@interfaces/ingredient_interface";
+import type { RecipeCreateData, RecipeData, RecipeEditData } from "@interfaces/recipe_interface";
 import type { ReviewCreateData } from "@interfaces/review_interface";
 import * as RecipeService from "@services/recipe_service";
 import * as ReviewService from "@services/review_service";
@@ -11,14 +11,14 @@ import * as BookmarkService from "@services/bookmark_service";
 import { HttpError } from "@utils/http_error";
 import type { NextFunction, Request, Response } from "express";
 import { constants as HTTP_CONST } from "http2";
-import { InstructionData } from "@interfaces/instruction_interface";
-import { TagData } from "@interfaces/tag_interface";
-import { Instruction } from "@entities/instruction_entity";
+import type { InstructionData } from "@interfaces/instruction_interface";
+import type { TagData } from "@interfaces/tag_interface";
+import type { Instruction } from "@entities/instruction_entity";
 import { RecipeToTag } from "@entities/recipetotag_entity";
-import { Review } from "@entities/review_entity";
-import { Tag } from "@entities/tag_entity";
-import { Ingredient } from "@entities/ingredient_entity";
-import { BookmarkAllData } from "@interfaces/bookmark_interface";
+import type { Review } from "@entities/review_entity";
+import type { Tag } from "@entities/tag_entity";
+import type { Ingredient } from "@entities/ingredient_entity";
+import type { BookmarkAllData } from "@interfaces/bookmark_interface";
 import { User } from "@entities/user_entity";
 import { getByID } from "@services/user_service";
 
@@ -62,7 +62,7 @@ export const getRecipeByID = async (
       throw new HttpError(HTTP_CONST.HTTP_STATUS_NOT_FOUND);
     }
 
-    console.log(recipe)
+    console.log(recipe);
     const instructions: Instruction[] = await InstructionService.getInstructionsFromRecipe(recipe);
     console.log(instructions);
     const ingredients: Ingredient[] = await IngredientService.getIngredientsFromRecipe(recipe);
@@ -70,7 +70,7 @@ export const getRecipeByID = async (
     const tags: Tag[] = await TagService.getTagsFromRecipe(recipe);
     console.log(tags);
     const reviews: Review[] = await ReviewService.getReviewsFromRecipe(recipe);
-    console.log(reviews)
+    console.log(reviews);
 
 
     res.locals.recipe = recipe;
@@ -244,6 +244,123 @@ export const deleteRecipe = async (req: Request, res: Response, next : NextFunct
     next(err)
   }
 }
+
+
+/**
+ * Input
+ * recipe ID, check user has permissions to edit from req.session
+ * delete all existing information for recipe id
+ * create recipe information
+ */
+export const editRecipe = async (req: Request, res: Response, next: NextFunction) : Promise<void> => {
+  const data: RecipeEditData = req.body as RecipeEditData;
+  try {
+    console.log(req.body);
+    //make sure user has permission to edit this recipe
+    let recipe = await RecipeService.getByID(data.id);
+    if(recipe === null){
+      throw new HttpError(HTTP_CONST.HTTP_STATUS_BAD_REQUEST);
+    }
+    console.log(recipe);
+    //refactor it later, just get it done for now
+    await clearRecipe(recipe);
+
+    recipe.name = data.name;
+    recipe.difficultyRating = data.difficultyRating;
+    //process recipe thumbnail if there is any
+
+    //validation checks
+    if(req.files != null){
+      //how tf do i fix this error in the conditional, linter is complaining here
+      if(req.files["thumbnail"] !== undefined){
+        data.thumbnail = req.files["thumbnail"][0].path //set the thumbnail path
+      }
+    }
+    recipe.thumbnail = data.thumbnail;
+    recipe = await RecipeService.updateRecipe(recipe);
+
+    if(recipe === null){
+      console.log("Something happened while updating the recipe");
+      throw new HttpError(HTTP_CONST.HTTP_STATUS_BAD_REQUEST);
+    }
+
+    //same process as create recipe but for the other data...
+    //check if the number of imagesAttached match the number of image files in req.files["instructionsImage"]
+    let numImgs = 0;
+    for (const element of req.body.instructions){
+      if(element["imageAttached"] != 0){
+        numImgs++;
+      }
+    }
+    if(req.files["instructionsImage"] !== undefined){
+      console.log("number of correct image files received: " + req.files["instructionsImage"].length);
+      console.log("number of files attached to instructions: " + numImgs);
+      if(req.files["instructionsImage"].length != numImgs){
+        console.log("one of the images was not accepted");
+        //throw an error, idk which status
+        throw new HttpError(HTTP_CONST.HTTP_STATUS_BAD_REQUEST);
+      }
+    }
+
+    for (const element of req.body.ingredients){
+      const ingredientData = element as IngredientData;
+      //console.log(ingredientData);
+      await IngredientService.createIngredient(ingredientData, recipe);
+    }
+
+    //create the instructions. iterate through the instructions, grabbing the text.
+    //check the bit field, if an image is attached, then pop the next image from the instructionsImage field
+    //FIXME: Ordering will be an attribute added to the Instruction Entity.
+    let imageIndex = 0;
+    for(const element of req.body.instructions){
+      const instructionData = element as InstructionData;
+      instructionData.instructions = element.text; //it will depend alot on how the frontend names their data
+      if(element.imageAttached != 0){
+        const imagePath : string = req.files["instructionsImage"][imageIndex].path;
+        instructionData.image = imagePath;
+        console.log(imagePath);
+        imageIndex++;
+      }
+      // call the instruction create service
+      await InstructionService.createInstruction(instructionData, recipe);
+    }
+
+    //update tags and recipeTags.
+    for (const tag of req.body.tag){
+      let tagEntity = await TagService.searchTag(tag);
+      if(tagEntity == null){ //create the tag
+        const tagData = {} as TagData; //insidious bug here with the id if using req.body as TagData
+        tagData.tag = tag;
+        tagEntity = await TagService.createTag(tagData);
+      }
+      else{
+        tagEntity = await TagService.incrementTagCounter(tagEntity);
+      }
+      console.log(tagEntity);
+      await TagService.linkTagToRecipe(recipe, tagEntity);
+    }
+    
+    res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
+  } catch (err) {
+    next(err);
+  }
+}
+
+const clearRecipe = async (recipe : Recipe): Promise<boolean> => {
+  //may want to clear the photos in the instructions as well
+  //clear the instructions
+  let result = await InstructionService.clearInstructionsFromRecipe(recipe);
+  console.log("Instructions have been cleared: " + result);
+  //clear the ingredients
+  result = await IngredientService.clearIngredientsFromRecipe(recipe);
+  console.log("Ingredients have been cleared: " + result);
+  //clear the tag links
+  result = await TagService.clearTagToRecipeLink(recipe);
+  console.log("Tags have been cleared from the Recipe: " + result);
+  return true;
+}
+
+
 
 export const bookmarkARecipe = async (req: Request, res: Response, next: NextFunction) : Promise<void> => {
   //incoming data, recipe_id, user_id, 
