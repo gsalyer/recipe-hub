@@ -1,9 +1,9 @@
 {{!-- REQUIRED LOCALS INFORMATION (Format - attribute : name in locals)
-    Cookbook title : <>
-    Cookbook author: <>
-    Cookbook thumbnail : <>
-    Cookbook description : <>
-    Cookbook ID (hidden - used for del/view): <>
+    Cookbook title : <name>
+    Cookbook author: <user.username>
+    Cookbook thumbnail : <thumbnail>
+    Cookbook description : <description>
+    Cookbook ID (hidden - used for del/view): <id>
     bookmark status : <>
 
     TODO: Once items are in the locals, names need to be modified so handlebars will grab info
@@ -11,30 +11,29 @@
 --}}
 
 {{! Card }}
-<div class="card">
+<div id="" class="card">
   {{! Image }}
-  <img class="thumbnail" src="\images\american.jpg" alt="" />
+  <img class="thumbnail" src="{{this.thumbnail}}" alt="" />
   {{! Card title & Author }}
   <div class="text-container">
     <div class="card-title">
       <span class="cb-title">
-        Cookbook Title
+        {{this.title}}
       </span>
       {{! Will navigate to user profile }}
-      <a href="#" class="cb-author">Cookbook author</a>
+      <a href="#" class="cb-author">{{this.user.username}}</a>
     </div>
     {{! Seperator Line }}
     <div class="seperator"></div>
     <div class="card-text">
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-      tempor incididunt ut labore et dolore magna aliqua.
+      {{this.description}}
     </div>
   </div>
   <div class="split-btn-container">
     <div class="split-btn">
       <button class="view-action">View</button>
       <button id="test" class="option-action">
-        Opt
+        {{createDynamicSVG "options" height="25" width="45" class="options-svg"}}
         <div id="menu" class="popout-menu">
           <span class="content">
             <a class="option" href="">Bookmark</a>

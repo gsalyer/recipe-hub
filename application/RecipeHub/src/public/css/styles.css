@@ -157,17 +157,47 @@ a {
 /* My Cookbooks styles */
 .page-title {
     text-align: center;
-    margin-top: 40px;
+    margin-top: 10px;
 }
 
 .page-title .title-text {
-    font-size: 64px;
+    font-size: 44px;
     color: #31231E;
+}
+
+.cookbook-controls {
+    display: grid;
+    grid-template-columns: 10rem 10rem;
+    padding-left: 20px;
+    margin-top: 15px;
+}
+
+.cookbook-controls form .newcb-button {
+    visibility: hidden;
+    padding: 0 20px;
+    background-color: #226F54;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+.form-inline {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
 }
 
 /* Cookbook Cards Styling */
 .card-container {
-    margin-top: 40px;
+    margin-top: 20px;
     padding-left: 20px;
     padding-right: 20px;
     margin-bottom: 10px;
@@ -180,6 +210,20 @@ a {
 .card-container .card {
     background-color: #A09CB0;
     border-radius: 5px;
+}
+
+.card-container .new-card {
+    cursor: pointer;
+    background-color: transparent;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.15s;
+    height: 405px;
+    width: 350px;
+}
+
+.card-container > .new-card:hover {
+    background-color: #A09CB0;
 }
 
 .card .thumbnail {
@@ -254,6 +298,10 @@ a {
     transition: border-top-right-radius 0.15s, border-bottom-right-radius 0.15s;
 }
 
+.options-svg {
+    padding-top: 0.2rem;
+}
+
 .card > .split-btn-container > .split-btn > .option-action:hover {
     border-top-right-radius: 0px;
     border-bottom-right-radius: 0px;
@@ -323,39 +371,50 @@ to {opacity: 1;}
     display: flex;
     justify-content: center;
     align-items: center;
+    margin-top: -15px;
 }
 
 .centered-form .form-container {
     background-color: #D9D9D9; /* Blue background */
-    padding: 30px;
+    padding: 20px;
     border-radius: 15px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     width: 400px; /* Adjust width to fit design */
     text-align: center;
+    margin-top: 2rem;
   }
 
-  .centered-form .form-container .inputs {
+  .centered-form .form-container form{
+    margin-top: 0.5rem;
     text-align: left;
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 0.5rem;
   }
 
-  .centered-form .radio-container {
-    padding-top: 10px;
-    text-align: left;
+  .forgot-password {
+    font-size: 14px;
+    text-align: right;
+    display: block;
   }
 
   .form-title {
     color: #000;
     font-size: 24px;
     font-weight: bold;
+    text-align: center !important;
   }
 
-  input[type="text"],
-  input[type="password"],
-  input[type="email"] {
+  .form-input {
     width: 100%;
     padding: 12px;
     border: none;
     border-radius: 8px;
+  }
+
+  .split-label {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 
   input[type="checkbox"] {
@@ -364,12 +423,11 @@ to {opacity: 1;}
 
   .form-label {
     font-size: 14px;
-    color: #333;
+    color: #31231E;
     display: block;
-    margin-top: 10px;
   }
 
-  .form-submit {
+  .form-button {
     width: 100%;
     background-color: #226F54;
     color: white;
@@ -379,22 +437,11 @@ to {opacity: 1;}
     border-radius: 8px;
     font-weight: bold;
     cursor: pointer;
+    transition: border 0.20s;
   }
 
-  .form-submit:hover {
-    background-color: #333;
-  }
-
-  .login-link {
-    display: block;
-    margin-top: 10px;
-    color: #000;
-    font-size: 14px;
-    text-decoration: none;
-  }
-
-  .login-link:hover {
-    text-decoration: underline;
+  .radio-container {
+    
   }
 
 /* Main Styles */
