@@ -1,4 +1,5 @@
 import type { Cookbook } from "@entities/cookbook_entity";
+import { User } from "@entities/user_entity";
 import type {
   CookbookCreateData,
 } from "@interfaces/cookbook_interface";
@@ -40,7 +41,7 @@ export const getCookbooksByUser = async (
 ): Promise<void> => {
   try {
     //We get the user from sessions
-    const userID = 4;
+    const userID = 1;
 
 
     const cookbooks = await CookbookService.getByUser(userID);
@@ -49,9 +50,8 @@ export const getCookbooksByUser = async (
       throw new HttpError(HTTP_CONST.HTTP_STATUS_NOT_FOUND);
     }
 
-    res.locals.cookbooks = cookbooks;
-
-    console.log(res.locals.cookbooks);
+    res.locals.utc = cookbooks;
+    console.log(res.locals.utc);
     res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
 
     res.render("myCookbooks");
@@ -98,40 +98,40 @@ export const deleteCookbook = async (
 
 //Still figuring out how collaboration will work
 
-// export const removeCollaborator = async (
-//   req: Request,
-//   res: Response,
-//   next: NextFunction,
-// ): Promise<void> => {
-//   try {
+export const removeCollaborator = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> => {
+  try {
 
-//     //We get the user that is being removed and cookbook from the frontend, the user thats doing the removing from sessions
+    //We get the user that is being removed and cookbook from the frontend, the user thats doing the removing from sessions
 
-//     const owner = 4;
-//     const user = 1;
-//     const cookbook = 7;
+    const owner = 2;
+    const user = 1;
+    const cookbook = 2;
 
-//     //Check if the session user is the owner
-//     const isOwner = await CookbookService.cookbookOwner(owner, cookbook);
+    //Check if the session user is the owner
+    const isOwner = await CookbookService.cookbookOwner(owner, cookbook);
 
-//     if (!isOwner) {
-//       console.log("You cant remove user from the cookbook");
-//       res
-//         .sendStatus(HTTP_CONST.HTTP_STATUS_NOT_ACCEPTABLE)
-//         .send("Permission Denied");
-//     }
+    if (!isOwner) {
+      console.log("You cant remove user from the cookbook");
+      res
+        .sendStatus(HTTP_CONST.HTTP_STATUS_NOT_ACCEPTABLE)
+        .send("Permission Denied");
+    }
 
-//     console.log("Checked owner");
 
-//     await CookbookService.removeCollaborator(user, cookbook);
+    await CookbookService.removeCollaborator(user, cookbook);
 
-//     res
-//       .sendStatus(HTTP_CONST.HTTP_STATUS_OK)
-//       .send("Succesfully removed cookbook");
-//   } catch (err) {
-//     next(err);
-//   }
-// };
+    res
+      .sendStatus(HTTP_CONST.HTTP_STATUS_OK)
+      .send("Succesfully removed cookbook");
+      console.log("Succesfully removed user")
+  } catch (err) {
+    next(err);
+  }
+};
 
 
 export const setVisibility = async (
@@ -245,6 +245,55 @@ export const getallPublicCookbooks = async (
     res.locals.cookbooks = cookbook;
     console.log(res.locals)
     res.render("cookbook");
+
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const addCollaborator = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> => {
+  try {
+
+    //We get the cookbook ID from the routes
+    //We get the user from sessions
+    //We get the username from the body
+
+    let userID = 2;
+    let cookbookID = 2;
+
+    let username = "keyroguepuma";
+
+
+    //Check if the User is the owner
+    let isOWner = await CookbookService.cookbookOwner(userID,cookbookID);
+
+    if(!isOWner){
+      res.sendStatus(HTTP_CONST.HTTP_STATUS_NOT_ACCEPTABLE).send("Not owner")
+      console.log("not owner")
+      next();
+    }
+
+    //Check if the username exists
+    let user: User | null = await UserService.getByUsername(username);
+
+    if(user === null){
+      res.sendStatus(HTTP_CONST.HTTP_STATUS_NOT_ACCEPTABLE)
+      console.log("Username doesnt exist")
+      next();
+    }
+
+    //Add as a contributor
+    let cookbook: Cookbook | null = await CookbookService.getByID(cookbookID);
+
+    await CookbookService.addCollaborator(user,cookbook);
+
+    console.log("Succesfully added new user");
+
+
 
   } catch (err) {
     next(err);

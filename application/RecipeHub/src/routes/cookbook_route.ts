@@ -41,6 +41,8 @@ router.post("/setVisibility", CookbookController.setVisibility);
 
 router.post("/remove", CookbookController.removeExistingRecipe);
 
-router.post("/add", CookbookController.addExistingRecipe);
-
 router.get("/public", CookbookController.getallPublicCookbooks);
+
+router.post("/addCollaborator", CookbookController.addCollaborator);
+
+router.post("/removeCollaborator", CookbookController.removeCollaborator);

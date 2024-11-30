@@ -4,6 +4,7 @@ import type { CookbookCreateData } from "@interfaces/cookbook_interface";
 import { UserToCookbook } from "@entities/usertocookbook_entity";
 import { RecipeToCookbook } from "@entities/recipetocookbook_entity";
 import { Like } from "typeorm";
+import { User } from "@entities/user_entity";
 
 const repository = AppDataSource.getRepository(Cookbook);
 const userToCookbook = AppDataSource.getRepository(UserToCookbook);
@@ -60,20 +61,28 @@ export const getByID = async (id: number): Promise<Cookbook | null> => {
   return cookbook;
 };
 
-export const getByUser = async (id: number): Promise<Cookbook[]> => {
-  const cookbooks: Cookbook[] = await repository.find({
-    where: { user: { id } },
-    relations: ["user"],
-  });
+export const getByUser = async (userId: number): Promise<UserToCookbook[]> => {
+  try {
 
-  return cookbooks;
+    const cookbooks = await userToCookbook.find({
+      where: { user: { id: userId } },
+      relations: ["cookbook", "cookbook.user"], 
+    });
+
+    
+    return cookbooks;
+
+  } catch (error) {
+    console.log(error);
+    throw new Error("Failed to fetch data.");
+  }
 };
 
 export const deleteCookbook = async (id: number): Promise<void> => {
   await repository.delete(id);
 };
 
-//Still need to figure out how collaboration will work
+
 export const removeCollaborator = async (
   userID: number,
   cookbookID: number,
@@ -159,6 +168,29 @@ export const getAllPublicCookbooks = async (): Promise<Cookbook[]> =>{
     const cookbooks: Cookbook[] = await repository.find({where: {private: false}})
 
     return cookbooks;
+
+  } catch (error) {
+    console.log(error);
+    throw new Error();
+    
+  }
+}
+
+export const addCollaborator = async (user: User | null, cookbook: Cookbook | null): Promise<void> =>{
+  try {
+
+    if (!user || !cookbook) {
+      throw new Error('Invalid user or cookbook');
+    }
+
+    let newUser = new UserToCookbook();
+
+    newUser.user = user;
+    newUser.cookbook = cookbook;
+    newUser.permission = 1;
+
+    await userToCookbook.save(newUser);
+
 
   } catch (error) {
     console.log(error);
