@@ -46,3 +46,5 @@ router.get("/public", CookbookController.getallPublicCookbooks);
 router.post("/addCollaborator", CookbookController.addCollaborator);
 
 router.post("/removeCollaborator", CookbookController.removeCollaborator);
+
+//edit routes

@@ -4,7 +4,7 @@ import type { CookbookCreateData } from "@interfaces/cookbook_interface";
 import { UserToCookbook } from "@entities/usertocookbook_entity";
 import { RecipeToCookbook } from "@entities/recipetocookbook_entity";
 import { Like } from "typeorm";
-import { User } from "@entities/user_entity";
+import type { User } from "@entities/user_entity";
 
 const repository = AppDataSource.getRepository(Cookbook);
 const userToCookbook = AppDataSource.getRepository(UserToCookbook);
@@ -134,7 +134,7 @@ export const removeRecipe = async (id: number): Promise<void> => {
   }
 };
 
-//Still working on it
+
 export const search = async (searchStr: string): Promise<Cookbook[]> => {
   try {
     const cookbook: Cookbook[] = await repository.findBy([
@@ -179,11 +179,11 @@ export const getAllPublicCookbooks = async (): Promise<Cookbook[]> =>{
 export const addCollaborator = async (user: User | null, cookbook: Cookbook | null): Promise<void> =>{
   try {
 
-    if (!user || !cookbook) {
+    if (user === null || cookbook == null) {
       throw new Error('Invalid user or cookbook');
     }
 
-    let newUser = new UserToCookbook();
+    const newUser = new UserToCookbook();
 
     newUser.user = user;
     newUser.cookbook = cookbook;
@@ -198,3 +198,5 @@ export const addCollaborator = async (user: User | null, cookbook: Cookbook | nu
     
   }
 }
+
+//Updates

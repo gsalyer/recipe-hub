@@ -44,13 +44,14 @@ export const getCookbooksByUser = async (
     const userID = 1;
 
 
-    const cookbooks = await CookbookService.getByUser(userID);
+    const myCookbooks = await CookbookService.getByUser(userID);
 
-    if (cookbooks === null) {
+    if (myCookbooks === null) {
       throw new HttpError(HTTP_CONST.HTTP_STATUS_NOT_FOUND);
     }
 
-    res.locals.utc = cookbooks;
+    res.locals.utc= myCookbooks;
+
     console.log(res.locals.utc);
     res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
 
