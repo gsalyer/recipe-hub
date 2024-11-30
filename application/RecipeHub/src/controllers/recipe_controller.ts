@@ -59,16 +59,21 @@ export const searchRecipes = async (
   next: NextFunction,
 ): Promise<void> => {
   try {
+    console.log("Enter SearchRecipes");
     let {
       query: { q, sort },
     } = req;
+    console.log(req.query);
     if (typeof q !== "string") {
+      console.log("Bad Request");
       throw new HttpError(HTTP_CONST.HTTP_STATUS_BAD_REQUEST);
     }
     // TODO: Properly pre-process search string
     q = q.trim();
+    console.log(q);
     const recipes: Recipe[] = await RecipeService.search(q);
-    res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
+    console.log(recipes);
+    //res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
     if (recipes.length === 0) {
       // TODO: Better redirect, respond with suggestions
       console.log("No recipes found");
@@ -77,9 +82,12 @@ export const searchRecipes = async (
       });
     } else {
       res.locals.recipes = sort === "desc" ? recipes.sort(sortDesc) : recipes;
-      res.render("index");
+
+      res.render("searchresults", {/**css : ['styles.css']*/});
     }
   } catch (err) {
+    console.log("Error was encountered");
+    
     next(err);
   }
 };
