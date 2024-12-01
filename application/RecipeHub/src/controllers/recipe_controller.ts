@@ -198,9 +198,12 @@ export const createRecipe = async (
     //check the bit field, if an image is attached, then pop the next image from the instructionsImage field
     //FIXME: Ordering will be an attribute added to the Instruction Entity.
     let imageIndex = 0;
+    let instructionStep = 0;
     for(const element of req.body.instructions){
+      instructionStep++;
       const instructionData = element as InstructionData;
       instructionData.instructions = element.text; //it will depend alot on how the frontend names their data
+      instructionData.steps = instructionStep;
       if(element.imageAttached != 0){
         const imagePath : string = req.files["instructionsImage"][imageIndex].path;
         instructionData.image = imagePath;
@@ -312,8 +315,11 @@ export const editRecipe = async (req: Request, res: Response, next: NextFunction
     //check the bit field, if an image is attached, then pop the next image from the instructionsImage field
     //FIXME: Ordering will be an attribute added to the Instruction Entity.
     let imageIndex = 0;
+    let instructionStep = 0;
     for(const element of req.body.instructions){
+      instructionStep++;
       const instructionData = element as InstructionData;
+      instructionData.steps = instructionStep;
       instructionData.instructions = element.text; //it will depend alot on how the frontend names their data
       if(element.imageAttached != 0){
         const imagePath : string = req.files["instructionsImage"][imageIndex].path;
@@ -337,7 +343,7 @@ export const editRecipe = async (req: Request, res: Response, next: NextFunction
         tagEntity = await TagService.incrementTagCounter(tagEntity);
       }
       console.log(tagEntity);
-      await TagService.linkTagToRecipe(recipe, tagEntity);
+      await TagService.linkTagToRecipe(recipe, tagEntity); //should check if an existing link already exists
     }
     
     res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);

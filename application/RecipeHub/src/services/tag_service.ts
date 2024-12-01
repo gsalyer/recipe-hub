@@ -23,12 +23,26 @@ export const createTag = async (data : TagData) : Promise<Tag> => {
     return await repository.save(tag);
 }
 
-export const linkTagToRecipe = async (recipe : Recipe, tag : Tag) : Promise<RecipeToTag> => {
-    let recipeTagLink = recipeTagRepo.create()
-    recipeTagLink.recipe = recipe;
-    recipeTagLink.tag = tag;
-    recipeTagLink = await recipeTagRepo.save(recipeTagLink);
-    return recipeTagLink;
+export const linkTagToRecipe = async (recipe : Recipe, tag : Tag) : Promise<RecipeToTag | null> => {
+
+    const result = await recipeTagRepo.findOne({
+        where : {
+            recipe : recipe,
+            tag : tag
+        }
+    })
+
+    if(result !== null){
+        console.log("Tag is already linked to the Recipe, no need to create a new one");
+        return null;
+    }
+    else{
+        let recipeTagLink = recipeTagRepo.create()
+        recipeTagLink.recipe = recipe;
+        recipeTagLink.tag = tag;
+        recipeTagLink = await recipeTagRepo.save(recipeTagLink);
+        return recipeTagLink;
+    }
 }
 
 export const clearTagToRecipeLink = async (recipe : Recipe) : Promise<boolean> => {

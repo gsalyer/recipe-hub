@@ -18,6 +18,9 @@ export const getInstructionsFromRecipe = async (recipeEntity : Recipe) : Promise
     const instructions = await repository.find({
         where: {
             recipe: recipeEntity,
+        },
+        order : {
+            steps : "ASC"
         }
     })
     return instructions;

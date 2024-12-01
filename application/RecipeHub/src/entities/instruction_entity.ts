@@ -18,6 +18,12 @@ export class Instruction extends BaseEntity implements InstructionData {
   id: number;
 
   @Column({
+    type: "tinyint",
+    name: "steps"
+  })
+  steps: number;
+
+  @Column({
     type: "text",
   })
   instructions: string;
