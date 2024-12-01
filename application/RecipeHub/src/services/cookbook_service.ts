@@ -239,7 +239,7 @@ export const cookbookNameEdit = async (cookbookID: number, newName: string): Pro
 export const cookbookDescriptionEdit = async (cookbookID: number, newDescription: string): Promise<void> => {
   try {
     await repository.update(cookbookID, {description: newDescription})
-    
+
   } catch (error) {
     console.log(error);
     throw new Error();
@@ -247,9 +247,10 @@ export const cookbookDescriptionEdit = async (cookbookID: number, newDescription
   }
 }
 
-export const cookbookThumbnailEdit = async (cookbookID: number, thumbnail: string): Promise<void> => {
+export const cookbookThumbnailEdit = async (cookbookID: number, newThumbnail: string): Promise<void> => {
   try {
-    
+
+    await repository.update(cookbookID, {thumbnail: newThumbnail})
   } catch (error) {
     console.log(error);
     throw new Error();

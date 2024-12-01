@@ -55,4 +55,4 @@ router.post("/removeCollaborator", CookbookController.removeCollaborator);
 //edit routes
 router.post("/setVisibility", CookbookController.setVisibility);
 
-router.put("/edit", CookbookController.EditCookbook);
+router.put("/edit", upload.single("thumbnail"), CookbookController.EditCookbook);
