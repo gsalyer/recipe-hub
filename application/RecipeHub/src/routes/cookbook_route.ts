@@ -28,23 +28,31 @@ const upload = multer({
 
 export const router = Router();
 
-//The routes are just for testing 
-router.get("/:id(\\d+)", CookbookController.getRecipesFromCookbook);
+//cookbook routes
+
+
+router.get("/public",CookbookController.getallPublicCookbooks);
+
 
 router.get("/myCookbooks", CookbookController.getCookbooksByUser);
+
+
+router.get("/:id(\\d+)", CookbookController.getRecipesFromCookbook);
 
 router.post("/create", upload.single("thumbnail"), CookbookController.createCookbook,);
 
 router.post("/delete", CookbookController.deleteCookbook);
 
-router.post("/setVisibility", CookbookController.setVisibility);
 
 router.post("/remove", CookbookController.removeExistingRecipe);
 
-router.get("/public", CookbookController.getallPublicCookbooks);
+
 
 router.post("/addCollaborator", CookbookController.addCollaborator);
 
 router.post("/removeCollaborator", CookbookController.removeCollaborator);
 
 //edit routes
+router.post("/setVisibility", CookbookController.setVisibility);
+
+router.put("/edit", CookbookController.EditCookbook);

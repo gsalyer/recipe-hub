@@ -1,4 +1,4 @@
-import type { Cookbook } from "@entities/cookbook_entity";
+import { Cookbook } from "@entities/cookbook_entity";
 import { User } from "@entities/user_entity";
 import type {
   CookbookCreateData,
@@ -9,6 +9,7 @@ import * as UserService from "@services/user_service";
 import { HttpError } from "@utils/http_error";
 import type { NextFunction, Request, Response } from "express";
 import { constants as HTTP_CONST } from "http2";
+
 
 export const createCookbook = async (
   req: Request,
@@ -26,7 +27,7 @@ export const createCookbook = async (
     const cookbook = await CookbookService.create(data);
 
     res.sendStatus(HTTP_CONST.HTTP_STATUS_CREATED);
-    res.redirect("/cookbook/" + cookbook.id);
+    res.redirect("/cookbooks/" + cookbook.id);
   } catch (err) {
     next(err);
   }
@@ -83,6 +84,7 @@ export const deleteCookbook = async (
       res
         .sendStatus(HTTP_CONST.HTTP_STATUS_NOT_ACCEPTABLE)
         .send("Permission Denied");
+        next();
     }
 
     await CookbookService.deleteCookbook(cookbookID);
@@ -142,10 +144,12 @@ export const setVisibility = async (
 ): Promise<void> => {
   try {
     //We get the cookbookID from the front end and the visibility
-    const visibility = true;
+    const visibility = false;
     const cookbookID = 3;
 
     await CookbookService.setCookbookVisibility(cookbookID, visibility);
+
+    console.log("Changed visibility")
 
     res
       .sendStatus(HTTP_CONST.HTTP_STATUS_OK)
@@ -167,8 +171,10 @@ export const getRecipesFromCookbook = async (
     } = req;
 
     const recipes = await CookbookService.getRecipesByCookbook(+id);
+    const users = await CookbookService.collaborators(+id)
 
-    console.log(recipes);
+    res.locals.recipes = recipes;
+    res.locals.users = users;
 
     res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
   } catch (err) {
@@ -245,7 +251,7 @@ export const getallPublicCookbooks = async (
 
     res.locals.cookbooks = cookbook;
     console.log(res.locals)
-    res.render("cookbook");
+    
 
   } catch (err) {
     next(err);
@@ -295,6 +301,49 @@ export const addCollaborator = async (
     console.log("Succesfully added new user");
 
 
+
+  } catch (err) {
+    next(err);
+  }
+};
+
+//Edit Cookbook
+export const EditCookbook = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> => {
+  try {
+
+    const {
+      body: { name, description },
+    } = req;
+    //Get the cookbook ID from the front end
+    //Get the User ID from sessions
+
+    console.log(name)
+    let userID = 4;
+    let cookbookID = 5;
+
+    //Check if the user is a contributor
+    const hasPermission = await CookbookService.permission(userID, cookbookID);
+
+    if(!hasPermission){
+      console.log("User doesnt have permission to edit cookbook");
+      next();
+    }
+
+    //Calling the edit function
+    if(name){
+      await CookbookService.cookbookNameEdit(cookbookID, name)
+      console.log("Succesfully changed names");
+
+    }
+
+    if(description){
+      await CookbookService.cookbookDescriptionEdit(cookbookID, description)
+      console.log("Succesfully changed description")
+    }
 
   } catch (err) {
     next(err);

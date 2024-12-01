@@ -138,7 +138,7 @@ export const removeRecipe = async (id: number): Promise<void> => {
 export const search = async (searchStr: string): Promise<Cookbook[]> => {
   try {
     const cookbook: Cookbook[] = await repository.findBy([
-      { name: Like(`%${searchStr}%`) },
+      { name: Like(`%${searchStr}%`)  },
     ]);
 
     return cookbook;
@@ -199,4 +199,61 @@ export const addCollaborator = async (user: User | null, cookbook: Cookbook | nu
   }
 }
 
-//Updates
+//List of collaborators in a cookbook
+export const collaborators = async (cookbookID: number): Promise<UserToCookbook[]> =>{
+  try {
+
+    const users : UserToCookbook[] = await userToCookbook.find({
+      where:{
+        cookbook: {id :cookbookID},
+        permission: 1
+      },
+      relations: ["user"]
+    })
+
+    return users;
+
+
+  } catch (error) {
+    console.log(error)
+    throw new Error()
+  }
+}
+
+//Cookbook edits
+
+//Edit Name
+export const cookbookNameEdit = async (cookbookID: number, newName: string): Promise<void> => {
+  try {
+
+    await repository.update(cookbookID, {name: newName})
+
+    
+  } catch (error) {
+    console.log(error);
+    throw new Error();
+    
+  }
+}
+
+export const cookbookDescriptionEdit = async (cookbookID: number, newDescription: string): Promise<void> => {
+  try {
+    await repository.update(cookbookID, {description: newDescription})
+    
+  } catch (error) {
+    console.log(error);
+    throw new Error();
+    
+  }
+}
+
+export const cookbookThumbnailEdit = async (cookbookID: number, thumbnail: string): Promise<void> => {
+  try {
+    
+  } catch (error) {
+    console.log(error);
+    throw new Error();
+    
+  }
+}
+
