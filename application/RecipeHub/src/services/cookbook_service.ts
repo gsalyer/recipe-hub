@@ -141,8 +141,11 @@ export const search = async (searchStr: string): Promise<Cookbook[]> => {
       { name: Like(`%${searchStr}%`)  },
     ]);
 
+    console.log(cookbook);
+
     return cookbook;
   } catch (error) {
+    console.log(error);
     throw new Error();
   }
 };
