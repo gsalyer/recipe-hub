@@ -109,6 +109,15 @@
     font-size: 16px;
   }
 
+  .carousel-header {
+    color: black;
+    text-align: center;
+    font-size: 32px;
+    margin-top: 10px;
+  }
+
+
+
 
 
 
@@ -124,7 +133,7 @@
 
 
   <!-- Recipe Categories Section -->
-<h2>Recipe Categories Section</h2>
+<h2 class="carousel-header">Categories</h2>
   <div class="recipe-categories">
     <div class="recipe-category" onclick="window.location.href = '/recipes/search?q=Pizza'";>
       <img src="/images/pizza.jpg" alt="Pizza">
@@ -149,7 +158,7 @@
   </div>
 
     <!-- Recipe Featured Section -->
-<h2>Recipe Featured Section: Still placehold. Will Fix it later</h2>
+<h2 class="carousel-header">Featured Recipes</h2>
 <div class="recipe-feature">
   <div class="recipe-featured" onclick="window.location.href = '/recipes/{{recipes.[0].id}}'">
     <img src="{{recipes.[0].thumbnail}}" alt="Pizza">
