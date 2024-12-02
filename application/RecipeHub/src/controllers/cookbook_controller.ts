@@ -1,13 +1,15 @@
 import type { Cookbook } from "@entities/cookbook_entity";
+import type { User } from "@entities/user_entity";
 import type {
+  CookbookAllData,
   CookbookCreateData,
 } from "@interfaces/cookbook_interface";
 
 import * as CookbookService from "@services/cookbook_service";
 import * as UserService from "@services/user_service";
-import { HttpError } from "@utils/http_error";
 import type { NextFunction, Request, Response } from "express";
 import { constants as HTTP_CONST } from "http2";
+
 
 export const createCookbook = async (
   req: Request,
@@ -25,7 +27,7 @@ export const createCookbook = async (
     const cookbook = await CookbookService.create(data);
 
     res.sendStatus(HTTP_CONST.HTTP_STATUS_CREATED);
-    res.redirect("/cookbook/" + cookbook.id);
+    res.redirect("/cookbooks/" + cookbook.id);
   } catch (err) {
     next(err);
   }
@@ -40,18 +42,15 @@ export const getCookbooksByUser = async (
 ): Promise<void> => {
   try {
     //We get the user from sessions
-    const userID = 4;
+    const userID = 1;
 
 
-    const cookbooks = await CookbookService.getByUser(userID);
+    const myCookbooks = await CookbookService.getByUser(userID);
 
-    if (cookbooks === null) {
-      throw new HttpError(HTTP_CONST.HTTP_STATUS_NOT_FOUND);
-    }
 
-    res.locals.cookbooks = cookbooks;
+    res.locals.utc= myCookbooks;
 
-    console.log(res.locals.cookbooks);
+    console.log(res.locals.utc);
     res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
 
     res.render("myCookbooks");
@@ -82,6 +81,7 @@ export const deleteCookbook = async (
       res
         .sendStatus(HTTP_CONST.HTTP_STATUS_NOT_ACCEPTABLE)
         .send("Permission Denied");
+        next();
     }
 
     await CookbookService.deleteCookbook(cookbookID);
@@ -98,40 +98,40 @@ export const deleteCookbook = async (
 
 //Still figuring out how collaboration will work
 
-// export const removeCollaborator = async (
-//   req: Request,
-//   res: Response,
-//   next: NextFunction,
-// ): Promise<void> => {
-//   try {
+export const removeCollaborator = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> => {
+  try {
 
-//     //We get the user that is being removed and cookbook from the frontend, the user thats doing the removing from sessions
+    //We get the user that is being removed and cookbook from the frontend, the user thats doing the removing from sessions
 
-//     const owner = 4;
-//     const user = 1;
-//     const cookbook = 7;
+    const owner = 2;
+    const user = 1;
+    const cookbook = 2;
 
-//     //Check if the session user is the owner
-//     const isOwner = await CookbookService.cookbookOwner(owner, cookbook);
+    //Check if the session user is the owner
+    const isOwner = await CookbookService.cookbookOwner(owner, cookbook);
 
-//     if (!isOwner) {
-//       console.log("You cant remove user from the cookbook");
-//       res
-//         .sendStatus(HTTP_CONST.HTTP_STATUS_NOT_ACCEPTABLE)
-//         .send("Permission Denied");
-//     }
+    if (!isOwner) {
+      console.log("You cant remove user from the cookbook");
+      res
+        .sendStatus(HTTP_CONST.HTTP_STATUS_NOT_ACCEPTABLE)
+        .send("Permission Denied");
+    }
 
-//     console.log("Checked owner");
 
-//     await CookbookService.removeCollaborator(user, cookbook);
+    await CookbookService.removeCollaborator(user, cookbook);
 
-//     res
-//       .sendStatus(HTTP_CONST.HTTP_STATUS_OK)
-//       .send("Succesfully removed cookbook");
-//   } catch (err) {
-//     next(err);
-//   }
-// };
+    res
+      .sendStatus(HTTP_CONST.HTTP_STATUS_OK)
+      .send("Succesfully removed cookbook");
+      console.log("Succesfully removed user")
+  } catch (err) {
+    next(err);
+  }
+};
 
 
 export const setVisibility = async (
@@ -141,10 +141,12 @@ export const setVisibility = async (
 ): Promise<void> => {
   try {
     //We get the cookbookID from the front end and the visibility
-    const visibility = true;
+    const visibility = false;
     const cookbookID = 3;
 
     await CookbookService.setCookbookVisibility(cookbookID, visibility);
+
+    console.log("Changed visibility")
 
     res
       .sendStatus(HTTP_CONST.HTTP_STATUS_OK)
@@ -166,8 +168,10 @@ export const getRecipesFromCookbook = async (
     } = req;
 
     const recipes = await CookbookService.getRecipesByCookbook(+id);
+    const users = await CookbookService.collaborators(+id)
 
-    console.log(recipes);
+    res.locals.recipes = recipes;
+    res.locals.users = users;
 
     res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
   } catch (err) {
@@ -244,7 +248,110 @@ export const getallPublicCookbooks = async (
 
     res.locals.cookbooks = cookbook;
     console.log(res.locals)
-    res.render("cookbook");
+    
+
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const addCollaborator = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> => {
+  try {
+
+    //We get the cookbook ID from the routes
+    //We get the user from sessions
+    //We get the username from the body
+
+    const userID = 2;
+    const cookbookID = 2;
+
+    const username = "keyroguepuma";
+
+
+    //Check if the User is the owner
+    const isOWner = await CookbookService.cookbookOwner(userID,cookbookID);
+
+    if(!isOWner){
+      res.sendStatus(HTTP_CONST.HTTP_STATUS_NOT_ACCEPTABLE).send("Not owner")
+      console.log("not owner")
+      next();
+    }
+
+    //Check if the username exists
+    const user: User | null = await UserService.getByUsername(username);
+
+    if(user === null){
+      res.sendStatus(HTTP_CONST.HTTP_STATUS_NOT_ACCEPTABLE)
+      console.log("Username doesnt exist")
+      next();
+    }
+
+    //Add as a contributor
+    const cookbook: Cookbook | null = await CookbookService.getByID(cookbookID);
+
+    await CookbookService.addCollaborator(user,cookbook);
+
+    console.log("Succesfully added new user");
+
+
+
+  } catch (err) {
+    next(err);
+  }
+};
+
+//Edit Cookbook
+export const EditCookbook = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> => {
+  try {
+    
+
+
+    const data: CookbookAllData = req.body as CookbookAllData;
+
+    if (req.file !== undefined) {
+      const {file : {path},} = req;
+      data.thumbnail = path;
+    }
+    
+    //Get the cookbook ID from the front end
+    //Get the User ID from sessions
+
+    console.log(data.name)
+    const userID = 4;
+    const cookbookID = 5;
+
+    //Check if the user is a contributor
+    const hasPermission = await CookbookService.permission(userID, cookbookID);
+
+    if(!hasPermission){
+      console.log("User doesnt have permission to edit cookbook");
+      next();
+    }
+
+    //Calling the edit function
+    if(data.name !== null){
+      await CookbookService.cookbookNameEdit(cookbookID, data.name)
+      console.log("Succesfully changed names");
+
+    }
+
+    if(data.description !== null){
+      await CookbookService.cookbookDescriptionEdit(cookbookID, data.description)
+      console.log("Succesfully changed description")
+    }
+
+    if(data.thumbnail !== null){
+      await CookbookService.cookbookThumbnailEdit(cookbookID, data.thumbnail)
+      console.log("Succesfully changed thumbnail")
+    }
 
   } catch (err) {
     next(err);
