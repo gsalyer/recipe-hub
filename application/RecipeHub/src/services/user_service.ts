@@ -1,7 +1,7 @@
 import { AppDataSource } from "@config/data_source";
 import { User } from "@entities/user_entity";
 import type { UserCreateData } from "@interfaces/user_interface";
-import { genSaltSync, hashSync } from "bcrypt";
+// import { genSaltSync, hashSync } from "bcrypt";
 
 const repository = AppDataSource.getRepository(User);
 

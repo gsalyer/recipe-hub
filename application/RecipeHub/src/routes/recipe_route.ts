@@ -19,8 +19,8 @@ const storage = multer.diskStorage({
 const upload = multer({
     storage : storage,
     fileFilter: (req, file, cb) => {
-        const fileExt = file.mimetype.split('/')[1];
-        if (fileExt == "jpeg" || fileExt == "jpg" || fileExt == "png") {
+        const [,fileExt] = file.mimetype.split('/');
+        if (fileExt === "jpeg" || fileExt === "jpg" || fileExt === "png") {
             cb(null, true);
         }
         else {
@@ -40,8 +40,39 @@ router.get("/search", RecipeController.searchRecipes);
  * ingredients: [{name, quantity, unit},...]
  * instructions: [{text, image}]
  * thumbnail : image
- * 
  */
 router.post("/create", /*validateBody,*/ upload.fields([{name: 'instructionsImage'} ,{name: 'thumbnail'}]), RecipeController.createRecipe);
 router.get("/delete", RecipeController.deleteRecipe);
-router.post("/review", validateBody, RecipeController.reviewRecipe); // TODO: Proper reviews
+router.post("/review", /*validateBody,*/ RecipeController.reviewRecipe); // TODO: Proper reviews
+
+
+router.post("/bookmark", RecipeController.bookmarkARecipe);
+router.post("/unbookmark", RecipeController.unBookmarkARecipe);
+router.get("/bookmarkedRecipes", RecipeController.getBookmarkedRecipes);
+
+/**
+ * Fetch API for editing a recipe.
+ * Fields to edit:
+ * Recipe Name {PUT}
+ * Difficulty Rating {PUT}
+ * Ingredients {PUT, POST, DELETE}
+ * Instructions {PUT, POST, DELETE}
+ * Tags {POST, DELETE}
+ * Thumbnail {PUT, POST, DELETE}
+ * 
+ * Pros: Each route is a lot simpler to implement.
+ * Cons: More routes for each field.
+ */
+
+/**
+ * Overwrite method: Delete Data and Create New Information
+ * On Edit Form Submission -> Clear existing data on DB {name, difficultyRating, Ingredients, Instructions, Tags, Thumbnail}
+ * -> Create New Entities based on Edit Form Information
+ * -> Done
+ * 
+ * Pros: Just one route needed, send all the edit form data in the request body.
+ * Cons: DB Intensive
+ */
+
+//Overwrite Route - Edit Form Submission
+router.post("/editSubmit", upload.fields([{name: 'instructionsImage'} ,{name: 'thumbnail'}]), RecipeController.editRecipe);

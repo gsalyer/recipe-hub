@@ -58,6 +58,8 @@ app.set("views", path.join(__dirname, "src/views"));
 // Session setup
 const sessionStore = new TypeormStore({
   cleanupLimit: 2,
+  limitSubquery: false,
+  ttl: 86400
 });
 const sessionRepository = AppDataSource.getRepository(Session);
 app.use(
@@ -104,5 +106,6 @@ app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
       ? err.status
       : HTTP_CONST.HTTP_STATUS_INTERNAL_SERVER_ERROR,
   );
+  //redirect here
   res.render("error");
 });

@@ -3,6 +3,7 @@ import {
   BaseEntity,
   Column,
   Entity,
+  JoinColumn,
   ManyToOne,
   PrimaryGeneratedColumn,
 } from "typeorm";
@@ -24,8 +25,10 @@ export class Bookmark extends BaseEntity implements BookmarkData {
   date: Date;
 
   @ManyToOne(() => User, (user) => user.bookmarks)
+  @JoinColumn({name: "fk_user"})
   user: User;
 
   @ManyToOne(() => Recipe)
+  @JoinColumn({name: "fk_recipe"})
   recipe: Recipe;
 }
