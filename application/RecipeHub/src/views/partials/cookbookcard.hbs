@@ -1,0 +1,51 @@
+{{!-- REQUIRED LOCALS INFORMATION (Format - attribute : name in locals)
+    Cookbook title : <name>
+    Cookbook author: <user.username>
+    Cookbook thumbnail : <thumbnail>
+    Cookbook description : <description>
+    Cookbook ID (hidden - used for del/view): <id>
+    bookmark status : <>
+
+    TODO: Once items are in the locals, names need to be modified so handlebars will grab info
+    TODO: Change bookmark button text based on bookmarked status
+--}}
+
+{{! Card }}
+<div id="" class="card">
+  {{! Image }}
+  <img class="thumbnail" src="{{this.thumbnail}}" alt="" />
+  {{! Card title & Author }}
+  <div class="text-container">
+    <div class="card-title">
+      <span class="cb-title">
+        {{this.title}}
+      </span>
+      {{! Will navigate to user profile }}
+      <a href="#" class="cb-author">{{this.user.username}}</a>
+    </div>
+    {{! Seperator Line }}
+    <div class="seperator"></div>
+    <div class="card-text">
+      {{this.description}}
+    </div>
+  </div>
+  <div class="split-btn-container">
+    <div class="split-btn">
+      <button class="view-action">View</button>
+      <button id="test" class="option-action">
+        {{createDynamicSVG "options" height="25" width="45" class="options-svg"}}
+        <div id="menu" class="popout-menu">
+          <span class="content">
+            <a class="option" href="">Bookmark</a>
+            <div class="seperator popout-seperator"></div>
+            <a class="option" href="">Edit</a>
+            <div class="seperator popout-seperator"></div>
+            <a class="option" style="color: red;" href="">Delete</a>
+          </span>
+        </div>
+
+      </button>
+    </div>
+  </div>
+  {{! Card Button }}
+</div>

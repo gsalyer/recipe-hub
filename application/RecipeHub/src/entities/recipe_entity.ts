@@ -62,7 +62,7 @@ export class Recipe extends BaseEntity implements RecipeData {
   thumbnail: string;
 
   @ManyToOne(() => User, (user) => user.recipes)
-  @JoinColumn({ name: "fk_user" })
+  @JoinColumn({name : 'fk_user'})
   user: User;
 
   @OneToMany(() => Review, (review) => review.recipe)

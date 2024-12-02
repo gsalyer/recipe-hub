@@ -94,24 +94,30 @@ export const searchRecipes = async (
   next: NextFunction,
 ): Promise<void> => {
   try {
+    console.log("Enter SearchRecipes");
     let {
       query: { q, sort },
     } = req;
+    console.log(req.query);
     if (typeof q !== "string") {
+      console.log("Bad Request");
       throw new HttpError(HTTP_CONST.HTTP_STATUS_BAD_REQUEST);
     }
     // TODO: Properly pre-process search string
     q = q.trim();
+    console.log(q);
     const recipes: Recipe[] = await RecipeService.search(q);
+
     const cookbooks: Cookbook[] = await CookbookService.search(q);
-    res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
+    //res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
     console.log(recipes);
     if (recipes.length === 0 && cookbooks.length === 0) {
       // TODO: Better redirect, respond with suggestions
       console.log("No recipes found");
-      req.session.save(() => {
-        res.redirect("/");
-      });
+//       req.session.save(() => {
+//         res.redirect("/");
+//       });
+      res.render("searchresults");
     } else {
       res.locals.recipes = sort === "desc" ? recipes.sort(sortDesc) : recipes;
       res.locals.cookbooks = cookbooks;
@@ -119,9 +125,11 @@ export const searchRecipes = async (
       console.log(res.locals.recipes);
       console.log("Cookbboks");
       console.log(res.locals.cookbooks);
-      res.render("index");
+      res.render("searchresults");
     }
   } catch (err) {
+    console.log("Error was encountered");
+    
     next(err);
   }
 };

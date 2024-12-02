@@ -1,164 +1,82 @@
-<style>
-    .card-container {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.2rem;
-        padding: 0.2rem;
+{{!-- REQUIRED LOCALS INFORMATION (Format - attribute : name in locals) 
+    All cookbooks : <>
+--}}
+
+<script>
+function isVisible() {
+    //Will check whether large new-card is visible
+    var rect = window.document.getElementById('newbtn').getBoundingClientRect();
+    var vheight = Math.max(document.documentElement.clientHeight, window.innerHeight);
+    if (!(rect.bottom < 0 || rect.top - vheight >= 0)) {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+
+ window.document.addEventListener("DOMContentLoaded", (e) => {
+    var button = window.document.getElementById('scroll-vis');
+
+    if (!isVisible()) {
+        button.style.visibility = "visible";
+    } else {
+        button.style.visibility = "hidden";        
     }
 
-    .card {
-        background-color: aqua;
-        margin-top: 0.3rem;
-        margin-bottom: 0.5rem;
-        width: 30rem;
-        box-shadow: 5px 5px 3px black;
-        transition: box-shadow 0.25s;
-    }
+    window.document.addEventListener('scroll', (e) => {
+        if (!isVisible()) {
+        button.style.visibility = "visible";
+        } else {
+            button.style.visibility = "hidden";        
+        }
+    })
+ }) 
+</script>
 
-    .btn{
-        margin-right: 1.5rem !important;
-        margin-left: 0.5rem !important;
-        color: black !important;
-        font-size: 25px !important;
-        font-weight: bold;
-        background-color: #58E2E7 !important;
-        height: 2.5rem;
-        width: 8rem;
-        box-shadow: 3px 3px 1px;
-    }
-
-    .btn:active {
-        box-shadow: 0px 0px;
-    }
-
-    .rate-btn {
-        height: 1.2rem;
-        width: 6rem;
-        text-align: center;
-        vertical-align: middle;
-        font-size: 0.6rem !important;
-        z-index: 2;
-    }
-
-    .card:active {
-        box-shadow: none;
-    }
-    
-    .card-container .a-card {
-        color: black;
-        cursor: pointer;
-        z-index: 1;
-        padding-left:4rem;
-    }
-
-    .a-card:link, .a-card:hover{
-        text-decoration: none !important;
-        color: black
-    }
-
-    .rating-card {
-        background-color: blue;
-        width: 100%;
-        height:38%;
-        margin-top: 1rem;
-    }
-
-    .newcb-btn {
-        background-color: transparent; 
-        outline: 2px dotted black; 
-        width: 30rem; 
-        height: 359px;
-        border-radius: 0.25rem;
-        justify-content: center;
-        vertical-align: middle;
-    }
-
-</style>
-
+{{!-- TODO: Once cookbooks in locals convert to a for handle helper --}}
+{{!-- TODO: Create space for make new button when card button not visible --}}
+{{!-- TODO: Create my cookbook controls container (1row grid) --}}
 <main>
+    {{!-- Title div --}}
+    <div class="page-title">
+        <h5 class="title-text">Your Cookbooks</h5>
+    </div>
+    {{!-- My Cookbooks Controls container --}}
+    <div class="cookbook-controls">
+        <form action="">
+            <button id="scroll-vis" class="newcb-button" type="submit">+ New Cookbook</button>
+        </form>  
+    </div>
+    {{!-- Card container --}}
     <div class="card-container">
-        <a href="/cookbook" class="a-card">
-            <div class="row">
-            {{!-- {{#each cookbooks}}
-                {{>cookbookcard}}
-            {{/each}} --}}
-
-            {{!-- Examples & Testing Below --}}
-                <div class="card mb-3">
-                    <div class="row no-gutters">
-                        <div class="col-md-8">
-                            <div class="card-body">
-                                <h5 class="card-title">Le title</h5>
-                                <small class="card-text">Le Author</small>
-                                <p class="card-text">Ipsom Dolorem Nutrition Redtrittion Bluetrition</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <img src="/images/Pickled-Serrano-Peppers-8.jpg" alt="thumbnail" height="186" width="176" class="card-img">
-                            {{!-- Rating Box Partial --}}
-                            <div class="w-100"></div>
-                            <div class="col rating-card">
-                                <form action="/error">
-                                    <div class="form-group justify-content-center" >
-                                        <div class="form-row">
-                                            <label for="ratingtext">Rate: </label>
-                                            <span>  star placeholder</span>
-                                        </div>
-                                        <textarea name="ratingtext" id="" class="form-control"></textarea>
-                                        <button class="btn rate-btn text-nowrap" onclick="window.location.href = '/error'">Rate</button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </a>
-
-        <a href="/cookbook" class="a-card">
-            <div class="row">
-            {{!-- {{#each cookbooks}}
-                {{>cookbookcard}}
-            {{/each}} --}}
-
-            {{!-- Examples & Testing Below --}}
-                <div class="card mb-3">
-                    <div class="row no-gutters">
-                        <div class="col-md-8">
-                            <div class="card-body">
-                                <h5 class="card-title">Le title</h5>
-                                <small class="card-text">Le Author</small>
-                                <p class="card-text">Ipsom Dolorem Nutrition Redtrittion Bluetrition</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <img src="/images/Pickled-Serrano-Peppers-8.jpg" alt="thumbnail" height="186" width="176" class="card-img">
-                            {{!-- Rating Box Partial --}}
-                            <div class="w-100"></div>
-                            <div class="col rating-card">
-                                <form action="/error">
-                                    <div class="form-group justify-content-center" >
-                                        <div class="form-row">
-                                            <label for="ratingtext">Rate: </label>
-                                            <span>  star placeholder</span>
-                                        </div>
-                                        <textarea name="ratingtext" id="" class="form-control"></textarea>
-                                        <button class="btn rate-btn text-nowrap" onclick="window.location.href = '/error'">Rate</button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </a>
-
-        {{!-- Button to add a new div --}}
-
-        <a href="/createCookbook" class="a-card" style="background-color: transparent; ">
-            <div class="row newcb-btn" style="">
-                + Add a new cookbook - SVG PLACEHOLDER
-            </div>
-        </a>
+        {{!-- Card --}}
+        {{#each this.cookbooks}}
+            {{>cookbookcard}}
+        {{/each}}
+        <form id="newbtn" class="new-card" method="get" action="/createCookbook">
+            <button type="submit" class="new-card">
+            <svg width="350" height="405">
+                <rect x="0" y="0" width="350" height="405" 
+                    fill="none" 
+                    stroke="black" 
+                    stroke-width="4" 
+                    stroke-dasharray="6, 6" />
+                {{!-- Vert line --}}
+                <line x1="80" y1="177" x2="80" y2="227" 
+                    stroke="black" stroke-width="2" />
+                {{!-- Hor line --}}
+                <line x1="55" y1="202" x2="105" y2="202" 
+                    stroke="black" stroke-width="2" />
+                <text x="195" y="202" 
+                    font-size="16" 
+                    text-anchor="middle" 
+                    dominant-baseline="middle">
+                    New Cookbook
+                </text>
+        </svg>
+        </button>
+        </form> 
     </div>
 </main>
+
