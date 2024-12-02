@@ -13,20 +13,20 @@
 {{! Card }}
 <div id="" class="card">
   {{! Image }}
-  <img class="thumbnail" src="{{this.thumbnail}}" alt="" />
+  <img class="thumbnail" src="{{this.cookbook.thumbnail}}" alt="" />
   {{! Card title & Author }}
   <div class="text-container">
     <div class="card-title">
       <span class="cb-title">
-        {{this.title}}
+        {{this.cookbook.name}}
       </span>
       {{! Will navigate to user profile }}
-      <a href="#" class="cb-author">{{this.user.username}}</a>
+      <a href="#" class="cb-author">{{this.cookbook.user.username}}</a>
     </div>
     {{! Seperator Line }}
     <div class="seperator"></div>
     <div class="card-text">
-      {{this.description}}
+      {{this.cookbook.description}}
     </div>
   </div>
   <div class="split-btn-container">

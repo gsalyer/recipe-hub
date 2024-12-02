@@ -23,6 +23,7 @@ export const createCookbook = async (
     if (req.file !== undefined) {
       const {file : {path},} = req;
       data.thumbnail = path;
+      data.thumbnail = data.thumbnail.replace("src\\public\\","");
     }
     const cookbook = await CookbookService.create(data);
 
@@ -42,7 +43,7 @@ export const getCookbooksByUser = async (
 ): Promise<void> => {
   try {
     //We get the user from sessions
-    const userID = 1;
+    const userID = 5;
 
 
     const myCookbooks = await CookbookService.getByUser(userID);
@@ -51,9 +52,8 @@ export const getCookbooksByUser = async (
     res.locals.utc= myCookbooks;
 
     console.log(res.locals.utc);
-    res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
 
-    res.render("myCookbooks");
+    next();
   } catch (err) {
     next(err);
   }

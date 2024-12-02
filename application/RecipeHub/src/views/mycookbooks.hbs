@@ -51,7 +51,7 @@ function isVisible() {
     {{!-- Card container --}}
     <div class="card-container">
         {{!-- Card --}}
-        {{#each this.cookbooks}}
+        {{#each this.utc}}
             {{>cookbookcard}}
         {{/each}}
         <form id="newbtn" class="new-card" method="get" action="/createCookbook">
