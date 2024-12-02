@@ -46,7 +46,7 @@ export const registration = (
 
 export const myCookbooks = (req: Request, res: Response, next: NextFunction): void => {
   try {
-    res.render("mycookbooks", { title: "Recipe Hub" ,css: ["globalstyles.css", "navbarStyle.css", "styles.css"]});
+    res.render("mycookbooks", { title: "Recipe Hub" ,css: ["styles.css"]});
   } catch (err) {
     next(err);
   }
