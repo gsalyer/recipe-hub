@@ -82,7 +82,7 @@ export const getRecipeByID = async (
     res.locals.reviews = reviews;
     console.log(res.locals);
 
-    res.render("recipe");
+    res.send(res.locals);
   } catch (err) {
     next(err);
   }
