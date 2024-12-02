@@ -34,8 +34,6 @@ export const router = Router();
 router.get("/public",CookbookController.getallPublicCookbooks);
 
 
-router.get("/myCookbooks", CookbookController.getCookbooksByUser);
-
 
 router.get("/:id(\\d+)", CookbookController.getRecipesFromCookbook);
 

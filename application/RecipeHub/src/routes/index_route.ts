@@ -1,5 +1,6 @@
 import { Router } from "express";
 import * as IndexController from "@controllers/index_controller";
+import * as CookbookController from "@controllers/cookbook_controller";
 import { Index } from "typeorm";
 
 export const router = Router();
@@ -10,7 +11,7 @@ router.get("/login", IndexController.login);
 router.get("/registration", IndexController.registration);
 
 //new additions
-router.get("/mycookbooks", IndexController.myCookbooks);
+router.get("/mycookbooks", CookbookController.getCookbooksByUser ,IndexController.myCookbooks);
 router.get("/cookbook", IndexController.cookbook);
 router.get("/createCookbook", IndexController.createCookbook);
 router.get("/recipe", IndexController.recipe);
