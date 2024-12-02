@@ -115,15 +115,3 @@ export const cookbooks = (
     next(err);
   }
 };
-
-export const createRecipe = (
-  req: Request,
-  res: Response,
-  next: NextFunction,
-): void => {
-  try {
-    res.render("createRecipe", { title: "Recipe Hub" });
-  } catch (err) {
-    next(err);
-  }
-};
