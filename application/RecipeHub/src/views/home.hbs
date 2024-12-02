@@ -126,23 +126,23 @@
   <!-- Recipe Categories Section -->
 <h2>Recipe Categories Section</h2>
   <div class="recipe-categories">
-    <div class="recipe-category">
+    <div class="recipe-category" onclick="window.location.href = '/recipes/search?q=Pizza'";>
       <img src="/images/pizza.jpg" alt="Pizza">
       <div class="label">Pizza</div>
     </div>
-    <div class="recipe-category">
+    <div class="recipe-category" onclick="window.location.href = '/recipes/search?q=Pasta'">
       <img src="/images/pasta.jpg" alt="Pasta">
       <div class="label">Pasta</div>
     </div>
-    <div class="recipe-category">
+    <div class="recipe-category" onclick="window.location.href = '/recipes/search?q=Burger'">
       <img src="/images/burger.jpg" alt="Burgers">
       <div class="label">Burgers</div>
     </div>
-    <div class="recipe-category">
+    <div class="recipe-category" onclick="window.location.href = '/recipes/search?q=American'">
       <img src="/images/american.jpg" alt="American">
       <div class="label">American</div>
     </div>
-     <div class="recipe-category">
+     <div class="recipe-category" onclick="window.location.href = '/recipes/search?q=Chinese'">
       <img src="/images/chinesefood.jpg" alt="American">
       <div class="label">Chinese</div>
     </div>
@@ -151,23 +151,23 @@
     <!-- Recipe Featured Section -->
 <h2>Recipe Featured Section: Still placehold. Will Fix it later</h2>
 <div class="recipe-feature">
-  <div class="recipe-featured">
+  <div class="recipe-featured" onclick="window.location.href = '/recipes/{{recipes.[0].id}}'">
     <img src="{{recipes.[0].thumbnail}}" alt="Pizza">
     <div class="label">{{recipes.[0].name}}</div>
   </div>
-  <div class="recipe-featured">
+  <div class="recipe-featured" onclick="window.location.href = '/recipes/{{recipes.[1].id}}'">
     <img src="{{recipes.[1].thumbnail}}" alt="Pasta">
     <div class="label">{{recipes.[1].name}}</div>
   </div>
-  <div class="recipe-featured">
+  <div class="recipe-featured" onclick="window.location.href = '/recipes/{{recipes.[2].id}}'">
     <img src="{{recipes.[2].thumbnail}}" alt="Burgers">
     <div class="label">{{recipes.[2].name}}</div>
   </div>
-  <div class="recipe-featured">
+  <div class="recipe-featured" onclick="window.location.href = '/recipes/{{recipes.[3].id}}'">
     <img src="{{recipes.[3].thumbnail}}" alt="American">
     <div class="label">{{recipes.[3].name}}</div>
   </div>
-   <div class="recipe-category">
+   <div class="recipe-category" onclick="window.location.href = '/recipes/{{recipes.[4].id}}'">
       <img src="{{recipes.[4].thumbnail}}" alt="American">
       <div class="label">{{recipes.[4].name}}</div>
     </div>
