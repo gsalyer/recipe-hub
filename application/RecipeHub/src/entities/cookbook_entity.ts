@@ -60,7 +60,7 @@ export class Cookbook extends BaseEntity implements CookbookData {
   @OneToOne(() => Challenge, (challenge) => challenge.cookbook)
   challenge: Challenge;
 
-  // @ManyToOne(() => User, (user) => user.cookbook)
-  // @JoinColumn({ name: "fk_user" })
-  // user: User;
+  @ManyToOne(() => User, (user) => user.cookbook)
+  @JoinColumn({ name: "fk_user" })
+  user: User;
 }
