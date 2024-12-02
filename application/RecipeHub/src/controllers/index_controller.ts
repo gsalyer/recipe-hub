@@ -1,10 +1,13 @@
 import type { NextFunction, Request, Response } from "express";
+import * as RecipeService from "@services/recipe_service"
 
-export const index = (
+export const index = async (
   req: Request,
   res: Response,
   next: NextFunction,
-): void => {
+): Promise<void> => {
+  res.locals.recipes = await RecipeService.getTop5Recipes();
+  console.log(res.locals.recipes);
   res.render("home", { title: "Recipe Hub" ,css: ["globalstyles.css", "navbarStyle.css", "styles.css"]});
 };
 
