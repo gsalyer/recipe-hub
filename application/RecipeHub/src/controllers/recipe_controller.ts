@@ -2,6 +2,7 @@ import type { Recipe } from "@entities/recipe_entity";
 import type { IngredientData } from "@interfaces/ingredient_interface";
 import type { RecipeCreateData, RecipeData, RecipeEditData } from "@interfaces/recipe_interface";
 import type { ReviewCreateData } from "@interfaces/review_interface";
+import * as CookbookService from "@services/cookbook_service";
 import * as RecipeService from "@services/recipe_service";
 import * as ReviewService from "@services/review_service";
 import * as IngredientService from "@services/ingredient_service";
@@ -21,6 +22,7 @@ import type { Ingredient } from "@entities/ingredient_entity";
 import type { BookmarkAllData } from "@interfaces/bookmark_interface";
 import { User } from "@entities/user_entity";
 import { getByID } from "@services/user_service";
+import { Cookbook } from "@entities/cookbook_entity";
 
 // Sort by highest star rating
 const sortDesc = (a: Recipe, b: Recipe): number => {
@@ -101,9 +103,10 @@ export const searchRecipes = async (
     // TODO: Properly pre-process search string
     q = q.trim();
     const recipes: Recipe[] = await RecipeService.search(q);
+    const cookbooks: Cookbook[] = await CookbookService.search(q);
     res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
     console.log(recipes);
-    if (recipes.length === 0) {
+    if (recipes.length === 0 && cookbooks.length === 0) {
       // TODO: Better redirect, respond with suggestions
       console.log("No recipes found");
       req.session.save(() => {
@@ -111,6 +114,11 @@ export const searchRecipes = async (
       });
     } else {
       res.locals.recipes = sort === "desc" ? recipes.sort(sortDesc) : recipes;
+      res.locals.cookbooks = cookbooks;
+      console.log("Recipes");
+      console.log(res.locals.recipes);
+      console.log("Cookbboks");
+      console.log(res.locals.cookbooks);
       res.render("index");
     }
   } catch (err) {

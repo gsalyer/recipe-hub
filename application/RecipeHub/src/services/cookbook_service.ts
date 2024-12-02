@@ -4,6 +4,7 @@ import type { CookbookCreateData } from "@interfaces/cookbook_interface";
 import { UserToCookbook } from "@entities/usertocookbook_entity";
 import { RecipeToCookbook } from "@entities/recipetocookbook_entity";
 import { Like } from "typeorm";
+import type { User } from "@entities/user_entity";
 
 const repository = AppDataSource.getRepository(Cookbook);
 const userToCookbook = AppDataSource.getRepository(UserToCookbook);
@@ -60,20 +61,28 @@ export const getByID = async (id: number): Promise<Cookbook | null> => {
   return cookbook;
 };
 
-export const getByUser = async (id: number): Promise<Cookbook[]> => {
-  const cookbooks: Cookbook[] = await repository.find({
-    where: { user: { id } },
-    relations: ["user"],
-  });
+export const getByUser = async (userId: number): Promise<UserToCookbook[]> => {
+  try {
 
-  return cookbooks;
+    const cookbooks = await userToCookbook.find({
+      where: { user: { id: userId } },
+      relations: ["cookbook", "cookbook.user"], 
+    });
+
+    
+    return cookbooks;
+
+  } catch (error) {
+    console.log(error);
+    throw new Error("Failed to fetch data.");
+  }
 };
 
 export const deleteCookbook = async (id: number): Promise<void> => {
   await repository.delete(id);
 };
 
-//Still need to figure out how collaboration will work
+
 export const removeCollaborator = async (
   userID: number,
   cookbookID: number,
@@ -125,11 +134,11 @@ export const removeRecipe = async (id: number): Promise<void> => {
   }
 };
 
-//Still working on it
+
 export const search = async (searchStr: string): Promise<Cookbook[]> => {
   try {
     const cookbook: Cookbook[] = await repository.findBy([
-      { name: Like(`%${searchStr}%`) },
+      { name: Like(`%${searchStr}%`)  },
     ]);
 
     return cookbook;
@@ -166,3 +175,86 @@ export const getAllPublicCookbooks = async (): Promise<Cookbook[]> =>{
     
   }
 }
+
+export const addCollaborator = async (user: User | null, cookbook: Cookbook | null): Promise<void> =>{
+  try {
+
+    if (user === null || cookbook == null) {
+      throw new Error('Invalid user or cookbook');
+    }
+
+    const newUser = new UserToCookbook();
+
+    newUser.user = user;
+    newUser.cookbook = cookbook;
+    newUser.permission = 1;
+
+    await userToCookbook.save(newUser);
+
+
+  } catch (error) {
+    console.log(error);
+    throw new Error();
+    
+  }
+}
+
+//List of collaborators in a cookbook
+export const collaborators = async (cookbookID: number): Promise<UserToCookbook[]> =>{
+  try {
+
+    const users : UserToCookbook[] = await userToCookbook.find({
+      where:{
+        cookbook: {id :cookbookID},
+        permission: 1
+      },
+      relations: ["user"]
+    })
+
+    return users;
+
+
+  } catch (error) {
+    console.log(error)
+    throw new Error()
+  }
+}
+
+//Cookbook edits
+
+//Edit Name
+export const cookbookNameEdit = async (cookbookID: number, newName: string): Promise<void> => {
+  try {
+
+    await repository.update(cookbookID, {name: newName})
+
+    
+  } catch (error) {
+    console.log(error);
+    throw new Error();
+    
+  }
+}
+
+export const cookbookDescriptionEdit = async (cookbookID: number, newDescription: string): Promise<void> => {
+  try {
+    await repository.update(cookbookID, {description: newDescription})
+
+  } catch (error) {
+    console.log(error);
+    throw new Error();
+    
+  }
+}
+
+export const cookbookThumbnailEdit = async (cookbookID: number, newThumbnail: string): Promise<void> => {
+  try {
+
+    await repository.update(cookbookID, {thumbnail: newThumbnail})
+  } catch (error) {
+    console.log(error);
+    throw new Error();
+    
+  }
+}
+
