@@ -5,7 +5,7 @@ export const index = (
   res: Response,
   next: NextFunction,
 ): void => {
-  res.render("index", { title: "Recipe Hub" });
+  res.render("home", { title: "Recipe Hub" });
 };
 
 export const about = (

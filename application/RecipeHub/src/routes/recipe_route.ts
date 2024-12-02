@@ -19,8 +19,8 @@ const storage = multer.diskStorage({
 const upload = multer({
     storage : storage,
     fileFilter: (req, file, cb) => {
-        const fileExt = file.mimetype.split('/')[1];
-        if (fileExt == "jpeg" || fileExt == "jpg" || fileExt == "png") {
+        const [,fileExt] = file.mimetype.split('/');
+        if (fileExt === "jpeg" || fileExt === "jpg" || fileExt === "png") {
             cb(null, true);
         }
         else {
@@ -40,11 +40,10 @@ router.get("/search", RecipeController.searchRecipes);
  * ingredients: [{name, quantity, unit},...]
  * instructions: [{text, image}]
  * thumbnail : image
- * 
  */
 router.post("/create", /*validateBody,*/ upload.fields([{name: 'instructionsImage'} ,{name: 'thumbnail'}]), RecipeController.createRecipe);
 router.get("/delete", RecipeController.deleteRecipe);
-router.post("/review", validateBody, RecipeController.reviewRecipe); // TODO: Proper reviews
+router.post("/review", /*validateBody,*/ RecipeController.reviewRecipe); // TODO: Proper reviews
 
 
 router.post("/bookmark", RecipeController.bookmarkARecipe);

@@ -163,6 +163,7 @@ export const createRecipe = async (
       //how tf do i fix this error in the conditional, linter is complaining here
       if(req.files["thumbnail"] !== undefined){
         data.thumbnail = req.files["thumbnail"][0].path //set the thumbnail path
+        data.thumbnail = data.thumbnail.replace("src\\public\\","")
       }
     }
 
@@ -205,7 +206,7 @@ export const createRecipe = async (
       instructionData.instructions = element.text; //it will depend alot on how the frontend names their data
       instructionData.steps = instructionStep;
       if(element.imageAttached != 0){
-        const imagePath : string = req.files["instructionsImage"][imageIndex].path;
+        const imagePath : string = req.files["instructionsImage"][imageIndex].path.replace("src\\public\\","");
         instructionData.image = imagePath;
         console.log(imagePath);
         imageIndex++;
@@ -276,7 +277,7 @@ export const editRecipe = async (req: Request, res: Response, next: NextFunction
     if(req.files != null){
       //how tf do i fix this error in the conditional, linter is complaining here
       if(req.files["thumbnail"] !== undefined){
-        data.thumbnail = req.files["thumbnail"][0].path //set the thumbnail path
+        data.thumbnail = req.files["thumbnail"][0].path.replace("src\\public\\","") //set the thumbnail path
       }
     }
     recipe.thumbnail = data.thumbnail;
@@ -322,7 +323,7 @@ export const editRecipe = async (req: Request, res: Response, next: NextFunction
       instructionData.steps = instructionStep;
       instructionData.instructions = element.text; //it will depend alot on how the frontend names their data
       if(element.imageAttached != 0){
-        const imagePath : string = req.files["instructionsImage"][imageIndex].path;
+        const imagePath : string = req.files["instructionsImage"][imageIndex].path.replace("src\\public\\","");
         instructionData.image = imagePath;
         console.log(imagePath);
         imageIndex++;
