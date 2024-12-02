@@ -74,17 +74,19 @@ export const searchRecipes = async (
     const recipes: Recipe[] = await RecipeService.search(q);
     console.log(recipes);
     //res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
-    if (recipes.length === 0) {
-      // TODO: Better redirect, respond with suggestions
-      console.log("No recipes found");
-      req.session.save(() => {
-        res.redirect("/");
-      });
-    } else {
+
+    // if (recipes.length === 0) {
+    //   // TODO: Better redirect, respond with suggestions
+    //   console.log("No recipes found");
+    //   req.session.save(() => {
+    //     res.render("searchresults");
+    //   });
+    // } else {
+
       res.locals.recipes = sort === "desc" ? recipes.sort(sortDesc) : recipes;
 
       res.render("searchresults", {/**css : ['styles.css']*/});
-    }
+    //}
   } catch (err) {
     console.log("Error was encountered");
     
