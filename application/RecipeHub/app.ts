@@ -3,9 +3,11 @@ import { Session } from "@entities/session_entity";
 import { router as indexRouter } from "@routes/index_route";
 import { router as recipeRouter } from "@routes/recipe_route";
 import { router as userRouter } from "@routes/user_route";
+import { router as cookbookRouter } from "@routes/cookbook_route";
 import { createDynamicSVG } from "@utils/handlebars_helper";
 import { HttpError } from "@utils/http_error";
 import { TypeormStore } from "connect-typeorm";
+import { configDotenv } from "dotenv";
 import express, {
   static as expressStatic,
   json,
@@ -21,6 +23,8 @@ import { constants as HTTP_CONST } from "http2";
 import path from "path";
 import "reflect-metadata";
 import { configDotenv } from "dotenv";
+configDotenv();
+
 configDotenv();
 
 if (
@@ -56,6 +60,8 @@ app.set("views", path.join(__dirname, "src/views"));
 // Session setup
 const sessionStore = new TypeormStore({
   cleanupLimit: 2,
+  limitSubquery: false,
+  ttl: 86400
 });
 const sessionRepository = AppDataSource.getRepository(Session);
 app.use(
@@ -72,9 +78,9 @@ app.use(json());
 app.use(urlencoded({ extended: false }));
 
 app.use("/", indexRouter);
-app.use("/users", userRouter);
+app.use("/user", userRouter);
 app.use("/recipes", recipeRouter);
-
+app.use("/cookbooks", cookbookRouter);
 /**
  * Catch all route, if we get to here then the
  * resource requested could not be found.
@@ -102,5 +108,6 @@ app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
       ? err.status
       : HTTP_CONST.HTTP_STATUS_INTERNAL_SERVER_ERROR,
   );
+  //redirect here
   res.render("error");
 });

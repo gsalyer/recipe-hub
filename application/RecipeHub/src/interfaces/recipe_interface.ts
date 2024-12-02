@@ -36,3 +36,15 @@ export type RecipeCreateData = Pick<
   | "recipeToTags"
   | "recipeToCookbooks"
 >;
+
+export type RecipeEditData = Pick<
+  RecipeAllData,
+  | "id"
+  | "name"
+  | "difficultyRating"
+  | "thumbnail"
+  | "ingredients"
+  | "instructions"
+  | "recipeToTags"
+  | "recipeToCookbooks"
+>;

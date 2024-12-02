@@ -1,7 +1,7 @@
 import { AppDataSource } from "@config/data_source";
 import { User } from "@entities/user_entity";
 import type { UserCreateData } from "@interfaces/user_interface";
-import { genSaltSync, hashSync } from "bcrypt";
+// import { genSaltSync, hashSync } from "bcrypt";
 
 const repository = AppDataSource.getRepository(User);
 
@@ -19,30 +19,37 @@ export const getByEmail = async (email: string): Promise<User | null> => {
 
 // FIXME
 export const create = async (data: UserCreateData): Promise<User | null> => {
-  const { username, password, email } = data;
+  console.log("attempting to get user repository");
   const repository = AppDataSource.getRepository(User);
-  const salt = genSaltSync(10);
 
-  //Check if username already exists
-  let user = await repository.findOneBy({ username });
-  if (user !== null) {
-    return null;
-  }
+  // const salt = genSaltSync(10);
 
-  //Check if email already exist
-  user = await repository.findOneBy({ email });
-  if (user !== null) {
-    return null;
-  }
+  // //Check if username already exists
+  // let user = await repository.findOneBy({ username });
+  // if (user !== null) {
+  //   return null;
+  // }
 
-  //If the username and email are unique then encrypt the password
-  const hashPassword = hashSync(password, salt);
+  // //Check if email already exist
+  // user = await repository.findOneBy({ email });
+  // if (user !== null) {
+  //   return null;
+  // }
+
+  // //If the username and email are unique then encrypt the password
+  // const hashPassword = hashSync(password, salt);
 
   //Username and email are unique and now the user is store in the database
-  user = repository.create(data);
-  user.password = hashPassword;
+  const user : User = repository.create(data);
+ 
+  console.log(data);
+  console.log(user);
+
+  console.log("creation of new user");
 
   await repository.save(user);
+
+  console.log("saving of new user");
 
   return user;
 };

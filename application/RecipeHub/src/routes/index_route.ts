@@ -18,5 +18,5 @@ router.get("/createRecipe", IndexController.createRecipe);
 router.get("/bookmarks", IndexController.bookmarks);
 
 
-
 router.get("/recipes", IndexController.recipes);
+router.get("/cookbooks", IndexController.cookbooks);

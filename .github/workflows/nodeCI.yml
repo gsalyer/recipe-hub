@@ -2,11 +2,34 @@ name : Node Continuous Integration
 
 on : 
   pull_request:
-    branches: [master, development]
+    branches:
+      - '**'
 
 jobs :
-  test_pull_request: 
+  lint_pull_request:
+    name: Run on all pull requests
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          cache-dependency-path: application/RecipeHub/package-lock.json
+          node-version: 20
+          cache: 'npm'
+          
+        # Each run creates a separate shell, hence why we need to pipe multiple commands in one run
+      - run: pwd
+      - run: ls
+      - run: |
+            cd application/RecipeHub
+            npm install
+            npm run lint
+
+
+  test_pull_request:
+    name: Run on PR to master or development 
+    runs-on: ubuntu-latest
+    if: github.base_ref == 'master' || github.base_ref == 'development'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

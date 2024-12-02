@@ -16,7 +16,7 @@ up to date with the latest information.
 
   - | **Item**               | **Credentials**                                      |
     |------------------------|------------------------------------------------------|
-    | **Website URL**        | http://recipehub.live:3000/     |
+    | **Website URL**        | http://recipehub.live/     |
     | **SSH URL**            | @recipehub.live                                   |
     | **SSH Username**       | ec2-user                             |
     | **SSH Password/Key**   | CSC648PemKey.pem                           |

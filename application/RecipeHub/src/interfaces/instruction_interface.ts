@@ -4,6 +4,7 @@ export interface InstructionData {
   id: number;
   instructions: string;
   image: string;
+  steps: number;
 }
 
 export interface InstructionAllData extends InstructionData {

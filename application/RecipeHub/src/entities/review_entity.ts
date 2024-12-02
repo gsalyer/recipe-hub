@@ -3,6 +3,7 @@ import {
   BaseEntity,
   Column,
   Entity,
+  JoinColumn,
   ManyToOne,
   PrimaryGeneratedColumn,
 } from "typeorm";
@@ -19,6 +20,7 @@ export class Review extends BaseEntity implements ReviewData {
 
   @Column({
     type: "text",
+    name: "comment"
   })
   text: string;
 
@@ -35,8 +37,10 @@ export class Review extends BaseEntity implements ReviewData {
   starRating: number;
 
   @ManyToOne(() => Recipe, (recipe) => recipe.reviews)
+  @JoinColumn({name: "fk_recipe"})
   recipe: Recipe;
 
   @ManyToOne(() => User, (user) => user.reviews)
+  @JoinColumn({name: "fk_user"})
   user: User;
 }

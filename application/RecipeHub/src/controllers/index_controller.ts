@@ -103,3 +103,27 @@ export const recipes = (
     next(err);
   }
 };
+
+export const cookbooks = (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): void => {
+  try {
+    res.render("cookbooks", { title: "Recipe Hub" });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const createRecipe = (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): void => {
+  try {
+    res.render("createRecipe", { title: "Recipe Hub" });
+  } catch (err) {
+    next(err);
+  }
+};
