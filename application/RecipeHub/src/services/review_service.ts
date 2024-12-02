@@ -28,3 +28,12 @@ export const create = async (
 
   return review;
 };
+
+export const getReviewsFromRecipe = async (recipeEntity : Recipe): Promise<Review[]> => {
+  const reviews = await reviewRepository.find({
+    where: {
+      recipe: recipeEntity
+    }
+  })
+  return reviews;
+}

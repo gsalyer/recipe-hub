@@ -5,7 +5,7 @@ export const index = (
   res: Response,
   next: NextFunction,
 ): void => {
-  res.render("index", { title: "Recipe Hub" });
+  res.render("home", { title: "Recipe Hub" });
 };
 
 export const about = (
@@ -51,6 +51,30 @@ export const recipes = (
 ): void => {
   try {
     res.render("recipes", { title: "Recipe Hub" });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const cookbooks = (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): void => {
+  try {
+    res.render("cookbooks", { title: "Recipe Hub" });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const createRecipe = (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): void => {
+  try {
+    res.render("createRecipe", { title: "Recipe Hub" });
   } catch (err) {
     next(err);
   }

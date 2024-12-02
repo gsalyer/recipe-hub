@@ -38,6 +38,7 @@ export const registerUser = async (
   next: NextFunction,
 ): Promise<void> => {
   try {
+    console.log("attempting to register user");
     const data: UserCreateData = req.body as UserCreateData;
     const { username, email } = data;
 
@@ -55,7 +56,9 @@ export const registerUser = async (
     const salt = 10;
     const hashPassword = await hash(data.password, salt);
     data.password = hashPassword;
+    console.log ("Enter UserService.create");
     const user = await UserService.create(data);
+    console.log ("exit userService.create");
     if (user === null) {
       throw new HttpError(
         HTTP_CONST.HTTP_STATUS_BAD_REQUEST,
@@ -76,6 +79,7 @@ export const loginUser = async (
   next: NextFunction,
 ): Promise<void> => {
   try {
+    console.log("Looking for user");
     const data: UserLoginData = req.body as UserLoginData;
     const user = await findUser(data);
     if (user === null) {
@@ -84,19 +88,43 @@ export const loginUser = async (
         "Invalid login credentials",
       );
     }
+    console.log("User Found");
+    console.log(data.password + " " + user.password);
     if (compareSync(data.password, user.password)) {
-      req.session.regenerate((err) => {
-        if (err !== null) next(err);
-      });
+      console.log("Enter if statement");
+      //FIXME: SESSIONS ARE WORKING, BUT NEED TO LOOK INTO REGENERATE.
+      
+      // req.session.regenerate((err) => {
+      //   if (err !== null){
+      //     console.log("there was an error regnerating the session");
+      //     next(err);
+      //   }
+      // });
       const { id, username } = user;
       req.session.userId = id;
       req.session.username = username;
-      req.session.save((err) => {
-        if (err !== null) next(err);
-      });
+      console.log(req.session);
+      console.log(req.sessionID);
+
+      // Note: Save is done automatically at the end of the HTTP response if session data has been altered
+
+      // req.session.save((err) => {
+      //   if (err !== null) {
+      //     console.log("there was an error saving the session");
+      //     next(err);
+      //   }
+      // });
+      
+      
+      console.log("Redirecting to home");
       res.redirect("/");
     }
+    else{
+      console.log("Couldn't login");
+      res.redirect("/login");
+    }
   } catch (err) {
+    console.log("Error found");
     next(err);
   }
 };
@@ -106,10 +134,22 @@ export const logoutUser = async (
   res: Response,
   next: NextFunction,
 ): Promise<void> => {
-  req.session.userId = undefined;
+  console.log("Entering logout");
+  console.log(req.session);
+  console.log(req.sessionID);
+  //req.session.userId = undefined;
   req.session.destroy((err) => {
-    if (err !== null) next(err);
-    else res.status(HTTP_CONST.HTTP_STATUS_OK).send("Logged out");
+    if (err !== undefined) {
+      console.log("Error in destroying the session");
+      console.log(err);
+      next(err);
+    }
+    else {
+      res.clearCookie('connect.sid');
+      res.status(HTTP_CONST.HTTP_STATUS_OK).send("Logged out");
+      //do a redirect to the login page, ^ however the response has already been sent.
+    };
   });
-  res.redirect("/");
+  console.log(req.session);
+  //res.redirect("/");
 };

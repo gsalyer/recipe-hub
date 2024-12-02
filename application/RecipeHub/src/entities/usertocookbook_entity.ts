@@ -3,6 +3,7 @@ import {
   BaseEntity,
   Column,
   Entity,
+  JoinColumn,
   ManyToOne,
   PrimaryGeneratedColumn,
 } from "typeorm";
@@ -15,24 +16,16 @@ export class UserToCookbook extends BaseEntity implements UserToCookbookData {
   id: number;
 
   @Column({
-    type: "int",
-  })
-  userId: number;
-
-  @Column({
-    type: "int",
-  })
-  cookbookId: number;
-
-  @Column({
     type: "tinyint",
     name: "permission_level",
   })
   permission: number;
 
   @ManyToOne(() => User, (user) => user.userToCookbooks)
+  @JoinColumn({ name: "fk_user" })
   user: User;
 
   @ManyToOne(() => Cookbook, (cookbook) => cookbook.userToCookbooks)
+  @JoinColumn({ name: "fk_cookbook" })
   cookbook: Cookbook;
 }

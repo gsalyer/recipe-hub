@@ -3,10 +3,12 @@ import { Recipe } from "@entities/recipe_entity";
 import type { Review } from "@entities/review_entity";
 import type { RecipeCreateData } from "@interfaces/recipe_interface";
 import { Like } from "typeorm";
+import { getByID as getUserByID} from "./user_service";
+import { User } from "@entities/user_entity";
 
 const repository = AppDataSource.getRepository(Recipe);
 
-function calculateAverageRating(reviews: Review[]): number {
+export function calculateAverageRating(reviews: Review[]): number {
   let sum = 0;
   for (const review of reviews) {
     sum += review.starRating;
@@ -20,13 +22,23 @@ export const getAll = async (): Promise<Recipe[]> => {
   return recipes;
 };
 
+export const getTop5Recipes = async (): Promise<Recipe[]> => {
+  const recipes : Recipe[] = await repository.find({
+    order: {
+      starRating : "DESC"
+    },
+    take: 5,
+  })
+  return recipes;
+}
+
 export const getByID = async (id: number): Promise<Recipe | null> => {
   const recipe: Recipe | null = await repository.findOneBy({
     id,
   });
   if (recipe !== null) {
     // TODO: We don't need to calculate this every time
-    recipe.starRating = calculateAverageRating(recipe.reviews);
+    //recipe.starRating = calculateAverageRating(recipe.reviews);
   }
 
   return recipe;
@@ -41,11 +53,39 @@ export const search = async (searchStr: string): Promise<Recipe[]> => {
   return recipes;
 };
 
-export const create = async (data: RecipeCreateData): Promise<Recipe> => {
-  const recipe: Recipe = repository.create(data);
-  recipe.date = new Date();
-  recipe.starRating = 0;
-  await repository.save(recipe);
+export const create = async (data: RecipeCreateData, userid : number): Promise<Recipe> => {
+  let recipe: Recipe = repository.create(data);
+  recipe.date = new Date(); //always hardcoded as Date.now()
+  recipe.starRating = 0; //always 0
+  //RecipeCreateData doesn't have user information, but session does.
+  //For now we hardcode the ID, but we still need to grab the User Entity.
+  //FIXME: grab userID from session.
 
+  await getUserByID(userid).then((value) => {
+    if(value instanceof User){
+      recipe.user = value;
+    }
+    else{
+      //error couldn't find user
+      console.log("Couldn't find the user");
+    }
+  }) //the userID should be fetched from the session
+  // console.log()
+  console.log(recipe);
+  recipe = await repository.save(recipe);
+
+  console.log(`Recipe has been saved with id: ${recipe.id}`);
   return recipe;
 };
+
+export const deleteRecipe = async (id: number): Promise<boolean> => {
+  const result = await repository.delete(id);
+  if (result.affected === 0){
+    return false;
+  }
+  return true;
+}
+
+export const updateRecipe = async (recipe : Recipe) : Promise<Recipe> => {
+  return await repository.save(recipe);
+}
