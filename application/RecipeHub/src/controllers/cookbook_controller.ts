@@ -43,10 +43,14 @@ export const getCookbooksByUser = async (
 ): Promise<void> => {
   try {
     //We get the user from sessions
-    const userID = 2;
+    //const userID = req.session.userId;
+
+    const userID = 1;
+
+    
 
 
-    const myCookbooks = await CookbookService.getByUser(userID);
+    const myCookbooks = await CookbookService.getByUser(userID as number);
 
 
     res.locals.utc= myCookbooks;

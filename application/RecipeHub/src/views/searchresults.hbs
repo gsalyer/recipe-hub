@@ -121,6 +121,10 @@
             <body id="search-form" action="/searchResults" method="POST">
                  
                  {{> recipecontainer}}
+                 {{#each this.cookbooks}}
+                    {{>searchcookbook}}
+                {{/each}}
+                 
             </body>
 
             {{!-- <!-- Pagination -->
