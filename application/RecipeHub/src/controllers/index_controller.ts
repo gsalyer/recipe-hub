@@ -29,7 +29,7 @@ export const login = (
   next: NextFunction,
 ): void => {
   try {
-    res.render("login", { title: "Recipe Hub" , css: ["globalstyles.css", "navbarStyle.css", "styles.css"]});
+    res.render("login", { title: "Recipe Hub" , css: ["styles.css"]});
   } catch (err) {
     next(err);
   }
@@ -49,7 +49,7 @@ export const registration = (
 
 export const myCookbooks = (req: Request, res: Response, next: NextFunction): void => {
   try {
-    res.render("mycookbooks", { title: "Recipe Hub" ,css: ["styles.css"]});
+    res.render("mycookbooks", { title: "Recipe Hub" , css: ["styles.css"]});
   } catch (err) {
     next(err);
   }
@@ -57,7 +57,7 @@ export const myCookbooks = (req: Request, res: Response, next: NextFunction): vo
 
 export const bookmarks = (req: Request, res: Response, next: NextFunction): void => {
   try {
-    res.render("bookmarks", { title: "Recipe Hub" ,css: ["globalstyles.css", "navbarStyle.css", "styles.css"]});
+    res.render("bookmarks", { title: "Recipe Hub" ,css: ["styles.css"]});
   } catch (err) {
     next(err);
   }
@@ -65,7 +65,7 @@ export const bookmarks = (req: Request, res: Response, next: NextFunction): void
 
 export const cookbook = (req: Request, res: Response, next: NextFunction): void => {
   try {
-    res.render("recipesInCookbook", { title: "Recipe Hub" ,css: ["globalstyles.css", "navbarStyle.css", "styles.css"]});
+    res.render("recipesInCookbook", { title: "Recipe Hub" ,css: ["styles.css"]});
   } catch (err) {
     next(err);
   }
@@ -73,7 +73,7 @@ export const cookbook = (req: Request, res: Response, next: NextFunction): void 
 
 export const createCookbook = (req: Request, res: Response, next: NextFunction): void => {
   try {
-    res.render("createCookbook", { title: "Recipe Hub" ,css: ["globalstyles.css", "navbarStyle.css", "styles.css"]});
+    res.render("createCookbook", { title: "Recipe Hub" ,css: ["styles.css"]});
   } catch (err) {
     next(err);
   }
@@ -81,7 +81,7 @@ export const createCookbook = (req: Request, res: Response, next: NextFunction):
 
 export const recipe = (req: Request, res: Response, next: NextFunction): void => {
   try {
-    res.render("recipe", { title: "Recipe Hub" ,css: ["globalstyles.css", "navbarStyle.css", "styles.css"]});
+    res.render("recipe", { title: "Recipe Hub" ,css: ["styles.css"]});
   } catch (err) {
     next(err);
   }
@@ -89,7 +89,7 @@ export const recipe = (req: Request, res: Response, next: NextFunction): void =>
 
 export const createRecipe = (req: Request, res: Response, next: NextFunction): void => {
   try {
-    res.render("createRecipe", { title: "Recipe Hub" ,css: ["globalstyles.css", "navbarStyle.css", "styles.css"]});
+    res.render("createRecipe", { title: "Recipe Hub" ,css: ["styles.css"]});
   } catch (err) {
     next(err);
   }

@@ -83,10 +83,17 @@ export const loginUser = async (
     const data: UserLoginData = req.body as UserLoginData;
     const user = await findUser(data);
     if (user === null) {
-      throw new HttpError(
-        HTTP_CONST.HTTP_STATUS_BAD_REQUEST,
-        "Invalid login credentials",
-      );
+      //Instead of throwing an error and rendering a WIP page,
+      //Display an error message overlay to the user
+      //and redirect to the login page to try again.
+
+      // throw new HttpError(
+      //   HTTP_CONST.HTTP_STATUS_BAD_REQUEST,
+      //   "Invalid login credentials",
+      // );
+
+      res.redirect('/login');
+      return;
     }
     console.log("User Found");
     console.log(data.password + " " + user.password);
