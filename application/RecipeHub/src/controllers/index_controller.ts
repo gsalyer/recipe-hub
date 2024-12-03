@@ -8,7 +8,7 @@ export const index = async (
 ): Promise<void> => {
   res.locals.recipes = await RecipeService.getTop5Recipes();
   console.log(res.locals.recipes);
-  res.render("home", { title: "Recipe Hub" ,css: ["globalstyles.css", "navbarStyle.css", "styles.css"]});
+  res.render("home", { title: "Recipe Hub" ,css: ["styles.css"]});
 };
 
 export const about = (

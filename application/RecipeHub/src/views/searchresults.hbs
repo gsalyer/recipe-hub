@@ -118,14 +118,13 @@
         <!-- Main Content Area -->
         <div class="main-content">
             <h2>Search Results</h2>
-            <body id="search-form" action="/searchResults" method="POST">
-                 
+            {{!-- <body id="search-form" action="/searchResults" method="POST"> --}}     
                  {{> recipecontainer}}
                  {{#each this.cookbooks}}
                     {{>searchcookbook}}
                 {{/each}}
                  
-            </body>
+            {{!-- </body> --}}
 
             {{!-- <!-- Pagination -->
             <nav aria-label="Page navigation">
@@ -133,10 +132,12 @@
                     <li><a class="page-link" href="#">1</a></li>
                     <li><a class="page-link" href="#">2</a></li>
                     <li><a class="page-link" href="#">3</a></li>
-                    <li><a class="page-link" href="#">...</a></li> --}}
+                    <li><a class="page-link" href="#">...</a></li>
                 </ul>
             </nav>
+            --}}
         </div>
     </div>
+</main>
 
 
