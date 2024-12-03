@@ -107,6 +107,19 @@ export const recipes = (
   }
 };
 
+export const terms = (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): void => {
+  try {
+    res.render("terms", { title: "Recipe Hub", css: ["styles.css"] });
+  } catch (err) {
+    next(err);
+  }
+};
+
+
 export const cookbooks = (
   req: Request,
   res: Response,
