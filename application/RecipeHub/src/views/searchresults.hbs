@@ -5,7 +5,7 @@
         font-family: Arial, sans-serif;
         margin: 0;
         padding: 0;
-        background-color: #f5f5f5;
+        /*background-color: #f5f5f5;*/
     }
 
     /* Container Layout */
@@ -27,7 +27,7 @@
     .main-content {
         width: 100%;
         padding: 20px;
-        background-color: #fff;
+        background-color: #fffde4;
         border-radius: 10px;
         box-shadow: 0px 2px 5px rgba(0,0,0,0.3);
     }
@@ -74,12 +74,73 @@
     .pagination .page-link:hover {
         background-color: #58B7E7;
     }
+
+    /*Search Results Styling*/
+
+    /*Flex Container*/
+    .search-results-flex-container {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 40px;
+    }
+
+    /*Cards*/
+    .search-results-flex-container > * {
+        width: 350px;
+        height: 400px;
+        background-color:#A09CB0;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .search-results-flex-container > *:hover{
+        background-color: #b7b3c6;
+    }
+
+    /*Recipe Thumbnail*/
+    .card-thumbnail {
+        height: 300px;
+        background-color: #58B7E7;
+        border-radius: 5px;
+    }
+
+    .card-thumbnail img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+        border-radius: 5px;
+        color: black;
+        font-size: 20px;
+    }
+
+    .card-description {
+        height: 100px;
+        border-radius: 5px;
+    }
+
+    .card-description > *{
+        color: black;
+        padding-left: 10px;
+        padding-top: 5px;
+        height: 23px;
+        overflow: hidden;
+    }
+
+    .card-title {
+        font-size: 20px;
+    }
+
+    .card-cb-desc {
+        height: 50px;
+        overflow-y: auto;
+    }
 </style>
 
 <main>
     <div class="container">
         <!-- Sidebar -->
-        <div class="sidebar">
+        {{!-- <div class="sidebar">
             <div class="list-group">
                 <h4 class="list-group-item">Category</h4>
 
@@ -113,16 +174,22 @@
                     </select>
                 </div>
             </div>
-        </div>
+        </div> --}}
 
         <!-- Main Content Area -->
         <div class="main-content">
             <h2>Search Results</h2>
             {{!-- <body id="search-form" action="/searchResults" method="POST"> --}}     
-                 {{> recipecontainer}}
-                 {{#each this.cookbooks}}
+                 {{!-- {{> recipecontainer}} --}}
+                 <div class="search-results-flex-container">
+                {{#each this.cookbooks}}
                     {{>searchcookbook}}
                 {{/each}}
+
+                {{#each this.recipes}}
+                    {{>searchrecipes}}
+                {{/each}}
+                </div>
                  
             {{!-- </body> --}}
 

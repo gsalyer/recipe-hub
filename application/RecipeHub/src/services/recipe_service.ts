@@ -46,8 +46,13 @@ export const getByID = async (id: number): Promise<Recipe | null> => {
 
 export const search = async (searchStr: string): Promise<Recipe[]> => {
   console.log("Given searchstring: " + searchStr);
-  const recipes: Recipe[] = await repository.findBy({
-     name: Like(`%${searchStr}%`)
+  const recipes: Recipe[] = await repository.find({
+     where: {
+      name: Like(`%${searchStr}%`)
+    },
+     relations: {
+      user: true
+     }
     }
     // { ingredients: Like(`%${searchStr}%`) }, FIXME
   );

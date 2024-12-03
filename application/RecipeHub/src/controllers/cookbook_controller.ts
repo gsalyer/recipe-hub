@@ -177,7 +177,7 @@ export const getRecipesFromCookbook = async (
     res.locals.recipes = recipes;
     res.locals.users = users;
 
-    res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
+    res.status(HTTP_CONST.HTTP_STATUS_OK).send(res.locals.recipes);
   } catch (err) {
     next(err);
   }

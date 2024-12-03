@@ -1,38 +1,13 @@
-{{!-- REQUIRED LOCALS INFORMATION (Format - attribute : name in locals)
-    Cookbook title : <name>
-    Cookbook author: <user.username>
-    Cookbook thumbnail : <thumbnail>
-    Cookbook description : <description>
-    Cookbook ID (hidden - used for del/view): <id>
-    bookmark status : <>
+<div class="recipe-card-container" onclick="window.location.href = '/cookbooks/{{this.id}}'">
 
-    TODO: Once items are in the locals, names need to be modified so handlebars will grab info
-    TODO: Change bookmark button text based on bookmarked status
---}}
+    <div class="card-thumbnail">
+        <img src="{{this.thumbnail}}" alt="Thumbnail Not Available">
+    </div>
 
-{{! Card }}
-<div id="" class="card">
-  {{! Image }}
-  <img class="thumbnail" src="{{this.thumbnail}}" alt="" />
-  {{! Card title & Author }}
-  <div class="text-container">
-    <div class="card-title">
-      <span class="cb-title">
-        {{this.name}}
-      </span>
-      {{! Will navigate to user profile }}
-      <a href="#" class="cb-author">{{this.user.username}}</a>
+    <div class="card-description">
+        <div class="card-title">Cookbook: {{this.name}}</div>
+        <div class="card-username">By: {{this.user.username}}</div>
+        <div class="card-cb-desc">{{this.description}}</div>
     </div>
-    {{! Seperator Line }}
-    <div class="seperator"></div>
-    <div class="card-text">
-      {{this.description}}
-    </div>
-  </div>
-  <div class="split-btn-container">
-    <div class="split-btn">
-      <button class="view-action">View</button>
-    </div>
-  </div>
-  {{! Card Button }}
+
 </div>
