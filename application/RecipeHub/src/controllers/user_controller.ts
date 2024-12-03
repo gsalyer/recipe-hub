@@ -92,13 +92,14 @@ export const loginUser = async (
       //   "Invalid login credentials",
       // );
 
+      console.log("User could not be found");
       res.redirect('/login');
       return;
     }
-    console.log("User Found");
+    console.log("User found");
     console.log(data.password + " " + user.password);
     if (compareSync(data.password, user.password)) {
-      console.log("Enter if statement");
+      console.log("Passwords match");
       //FIXME: SESSIONS ARE WORKING, BUT NEED TO LOOK INTO REGENERATE.
       
       // req.session.regenerate((err) => {
@@ -127,7 +128,7 @@ export const loginUser = async (
       res.redirect("/");
     }
     else{
-      console.log("Couldn't login");
+      console.log("Passwords don't match");
       res.redirect("/login");
     }
   } catch (err) {

@@ -41,7 +41,7 @@ export const registration = (
   next: NextFunction,
 ): void => {
   try {
-    res.render("registration", { title: "Recipe Hub" ,css: ["globalstyles.css", "navbarStyle.css", "styles.css"]});
+    res.render("registration", { title: "Recipe Hub" ,css: ["styles.css"]});
   } catch (err) {
     next(err);
   }
