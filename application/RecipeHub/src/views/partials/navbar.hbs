@@ -14,8 +14,12 @@
     {{!-- Button div --}}
     <div class="nav nav-btns">
       <ul>
-        <li><a href="/login">Login</a></li>
-        <li><a href="/registration">Registration</a></li>
+        {{#if isLogged}}
+          <li><a href="/user/logout">Logout</a></li>
+        {{else}}
+          <li><a href="/login">Login</a></li>
+          <li><a href="/registration">Registration</a></li>
+        {{/if}}
         <li><a href="/mycookbooks">Cookbooks</a></li>
         <li><a href="/bookmarks">Bookmarks</a></li>
       </ul>

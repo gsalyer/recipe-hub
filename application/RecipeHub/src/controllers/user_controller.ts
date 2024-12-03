@@ -115,17 +115,18 @@ export const loginUser = async (
       console.log(req.sessionID);
 
       // Note: Save is done automatically at the end of the HTTP response if session data has been altered
-
-      // req.session.save((err) => {
-      //   if (err !== null) {
-      //     console.log("there was an error saving the session");
-      //     next(err);
-      //   }
-      // });
-      
-      
-      console.log("Redirecting to home");
-      res.redirect("/");
+      req.session.save((err) => {
+        if (err !== undefined) {
+          console.log("There was an error saving the session");
+          next(err);
+        }
+        else{
+          //The redirect must be in this callback, otherwise, a very weird bug happens
+          //where the navbar isn't updated upon login redirect to homepage.
+          console.log("Redirecting to home");
+          res.redirect("/");
+        }
+      });
     }
     else{
       console.log("Passwords don't match");
@@ -154,10 +155,11 @@ export const logoutUser = async (
     }
     else {
       res.clearCookie('connect.sid');
-      res.status(HTTP_CONST.HTTP_STATUS_OK).send("Logged out");
+      console.log("Logged out");
+      res.redirect("/login");
+      //res.status(HTTP_CONST.HTTP_STATUS_OK).send("Logged out");
       //do a redirect to the login page, ^ however the response has already been sent.
     };
   });
-  console.log(req.session);
   //res.redirect("/");
 };
