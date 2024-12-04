@@ -632,8 +632,31 @@ to {opacity: 1;}
     transition: border 0.20s;
   }
 
-  .radio-container {
-    
+  .message-container {
+    position: absolute;
+    left: 30px;
+    top: 70px; 
+    display: visible;
+    opacity: 75%;
+    background-color: lightcoral;
+    text-align: center;
+    vertical-align: middle;
+    padding: 2rem;
+    border-radius: 20px;
+    z-index: 2;
+    animation: fadeOut 2s;
+    animation-fill-mode: both;
+  }
+
+  .message-text {
+    vertical-align: middle;
+    font-size:xx-large;
+    color: #31231E;
+  }
+
+  @keyframes fadeOut {
+    0% {opacity: 1;}
+    100% {opacity: 0;}
   }
 
 /* Main Styles */

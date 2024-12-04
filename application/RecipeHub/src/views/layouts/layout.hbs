@@ -20,6 +20,11 @@
     
   </head>
   <body>
+    {{!-- Message partial --}}
+    {{#if message}}
+      {{> messageoverlay color=message.severity}}
+    {{/if}}
+    {{> messageoverlay}}
     <!-- Navbar -->
     {{> navbar}}
     <!-- Main Content Wrapper -->
