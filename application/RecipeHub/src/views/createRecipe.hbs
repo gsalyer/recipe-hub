@@ -1,3 +1,5 @@
+<script src="/Scripts/createRecipe.js"></script>
+
 <div id="createRecipeForm" class="centered-form">
     <div class="form-container">
         <h2 class="form-title">Create a Recipe</h2>
@@ -42,46 +44,3 @@
         </div>
     </div>
 </div>
-
-<script type="module">
-    // Function to dynamically add a new ingredient input field
-    function addIngredient() {
-        const container = document.getElementById('ingredients-container');
-        const newInputField = document.createElement('div');
-        newInputField.classList.add('dynamic-input');
-        newInputField.innerHTML = `
-            <input type="text" name="ingredients[]" class="form-input" placeholder="E.g., 1 cup of sugar">
-            <button type="button" class="remove-btn" onclick="this.parentElement.remove()">Remove</button>
-        `;
-        container.appendChild(newInputField);
-    }
-
-    // Function to dynamically add a new instruction input field
-    function addInstruction() {
-        const container = document.getElementById('instructions-container');
-        const newInputField = document.createElement('div');
-        newInputField.classList.add('dynamic-input');
-        newInputField.innerHTML = `
-            <input type="text" name="instructions[]" class="form-input" placeholder="E.g., Preheat oven to 350°F.">
-            <button type="button" class="remove-btn" onclick="this.parentElement.remove()">Remove</button>
-        `;
-        container.appendChild(newInputField);
-    }
-
-    // Function to dynamically add a new tag input field
-    function addTag() {
-        const container = document.getElementById('tags-container');
-        const newInputField = document.createElement('div');
-        newInputField.classList.add('dynamic-input');
-        newInputField.innerHTML = `
-            <input type="text" name="tags[]" class="form-input" placeholder="E.g., dessert">
-            <button type="button" class="remove-btn" onclick="this.parentElement.remove()">Remove</button>
-        `;
-        container.appendChild(newInputField);
-    }
-
-    // Attach event listeners for the "Add" buttons
-    document.getElementById('add-ingredient-btn').addEventListener('click', addIngredient);
-    document.getElementById('add-instruction-btn').addEventListener('click', addInstruction);
-    document.getElementById('add-tag-btn').addEventListener('click', addTag);
-</script>
