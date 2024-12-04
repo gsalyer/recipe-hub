@@ -208,7 +208,7 @@ a {
 }
 
 .card-container .card {
-    background-color: #A09CB0;
+    background-color: #DBDBDA ;
     border-radius: 5px;
 }
 
@@ -373,6 +373,198 @@ to {opacity: 1;}
     align-items: center;
     margin-top: -15px;
 }
+/* Create Cookbook Form Styles */
+#createCookbookForm .form-container {
+    background-color: #DBDBDA; 
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    width: 400px;
+    text-align: center;
+    margin-top: 2rem;
+}
+
+#createCookbookForm .form-title {
+    color: #31231E; 
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center !important;
+}
+
+#createCookbookForm .form-label {
+    font-size: 14px;
+    color: #31231E;
+    display: block;
+    margin-bottom: 5px;
+}
+
+#createCookbookForm .form-input {
+    width: 100%;
+    padding: 12px;
+    background-color: #f8f7f7; 
+    border: none;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+#createCookbookForm input[type="file"] {
+    padding: 5px;
+    background-color: transparent; 
+}
+
+#createCookbookForm .form-button {
+    width: 100%;
+    background-color: #226F54; 
+    color: white;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#createCookbookForm .form-button:hover {
+    background-color: #218838; 
+}
+
+#createCookbookForm .forgot-password {
+    font-size: 14px;
+    text-align: right;
+    color: #31231E;
+    margin-top: 10px;
+    display: block;
+}
+
+#createCookbookForm .forgot-password:hover {
+    color: #226F54; 
+}
+
+.radio-container {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.radio-container input[type="checkbox"] {
+    margin-right: 5px;
+}
+
+/* Create Recipe Form Styles */
+#createRecipeForm .form-container {
+    background-color: #DBDBDA; 
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    width: 400px;
+    text-align: center;
+    margin-top: 2rem;
+}
+
+#createRecipeForm .form-title {
+    color: #31231E; 
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center !important;
+}
+
+#createRecipeForm .form-label {
+    font-size: 14px;
+    color: #31231E;
+    display: block;
+    margin-bottom: 5px;
+}
+
+#createRecipeForm .form-input {
+    width: 100%;
+    padding: 12px;
+    background-color: #ffffff; 
+    border: none;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2); 
+}
+
+#createRecipeForm input[type="file"] {
+    padding: 5px;
+    background-color: transparent; 
+}
+
+#createRecipeForm .form-button {
+    width: 100%;
+    background-color: #226F54; 
+    color: white;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#createRecipeForm .form-button:hover {
+    background-color: #218838; 
+}
+
+#createRecipeForm .forgot-password {
+    font-size: 14px;
+    text-align: right;
+    color: #31231E;
+    margin-top: 10px;
+    display: block;
+}
+
+#createRecipeForm .forgot-password:hover {
+    color: #226F54; 
+}
+
+/*add/erase ingredients style*/
+.dynamic-input {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.dynamic-input input {
+    flex: 1;
+    margin-right: 10px;
+}
+
+.remove-btn {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.remove-btn:hover {
+    background-color: #cc0000;
+}
+
+#add-ingredient-btn,
+#add-instruction-btn {
+    margin-top: 10px;
+    background-color: #226F54;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+}
+
+#add-ingredient-btn:hover,
+#add-instruction-btn:hover {
+    background-color: #218838;
+}
+
 
 .centered-form .form-container {
     background-color: #D9D9D9; /* Blue background */
