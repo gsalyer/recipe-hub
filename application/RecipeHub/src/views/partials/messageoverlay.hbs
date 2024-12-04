@@ -1,15 +1,5 @@
-{{#if this.severtiy=="high"}}
-    <div class="message-container fade-out">
-        <small class="message-text">
-            {{this.message}}
-        </small>
-    </div>
-{{else}}
-    {{#if this.severity=="low"}}
-    <div class="message-container fade-out" style="background-color: lightgreen;">
-        <small class="message-text">
-            {{this.message}}
-        </small>
-    </div>
-    {{/if}}
-{{/if}}
+<div class="message-container fade-out">
+    <small class="message-text">
+        {{this.message}}
+    </small>
+</div>
