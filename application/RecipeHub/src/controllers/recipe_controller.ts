@@ -116,6 +116,7 @@ export const searchRecipes = async (
     console.log(res.locals.recipes);
     console.log("Cookbooks");
     console.log(res.locals.cookbooks);
+    res.locals.message = "Search has been successful!";
 
     res.render("searchresults", {css: ["styles.css"]});
   } catch (err) {
@@ -255,6 +256,19 @@ export const createRecipe = async (
         await TagService.linkTagToRecipe(recipe, tagEntity);
       }
     }
+
+    res.locals.message = "Recipe has been created!";
+
+    //place the created recipe in a cookbook
+    //
+
+    console.log(req.body.cookbook_id);
+    const cookbookId : number = req.body.cookbook_id;
+    if(cookbook_id !== undefined){
+      await CookbookService.addRecipe(cookbookId, recipe.id);
+    }
+
+    res.redirect('/mycookbooks')
 
     res.sendStatus(HTTP_CONST.HTTP_STATUS_CREATED);
     //TODO: below route doesn't exist yet

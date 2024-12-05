@@ -22,8 +22,6 @@ import session from "express-session";
 import { constants as HTTP_CONST } from "http2";
 import path from "path";
 import "reflect-metadata";
-import { configDotenv } from "dotenv";
-configDotenv();
 
 configDotenv();
 

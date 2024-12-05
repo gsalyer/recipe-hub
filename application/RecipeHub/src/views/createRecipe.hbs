@@ -4,6 +4,9 @@
     <div class="form-container">
         <h2 class="form-title">Create a Recipe</h2>
         <form method="POST" action="/recipes/create" enctype="multipart/form-data">
+
+            <input type="hidden" name="cookbook_id" value="{{this.cookbook_id}}">
+
             <label for="title" class="form-label">Title</label>
             <input type="text" id="title" name="name" class="form-input" placeholder="E.g., Grandma's Apple Pie">
 
