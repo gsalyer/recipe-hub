@@ -1,4 +1,5 @@
 import * as RecipeController from "@controllers/recipe_controller";
+import { setIsLogged } from "@middleware/auth";
 import { validateBody } from "@middleware/validation";
 import { Router } from "express";
 import multer from "multer";
@@ -31,8 +32,8 @@ const upload = multer({
 
 // Recipe routes
 router.get("/", RecipeController.getAllRecipes); // TODO: Differentiate from home page
-router.get("/:id(\\d+)", RecipeController.getRecipeByID);
-router.get("/search", RecipeController.searchRecipes);
+router.get("/:id(\\d+)", setIsLogged, RecipeController.getRecipeByID);
+router.get("/search", setIsLogged, RecipeController.searchRecipes);
 
 /**
  * name: string
