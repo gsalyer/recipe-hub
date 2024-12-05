@@ -46,9 +46,11 @@ export const create = async (data: CookbookCreateData): Promise<Cookbook> => {
 
   console.log(data);
 
-  const cookbook: Cookbook = repository.create(data);
+  let cookbook: Cookbook = repository.create(data);
 
-  await repository.save(cookbook);
+   cookbook = await repository.save(cookbook);
+
+   console.log(`Cookbook ID: ${cookbook.id}` )
 
   return cookbook;
 };
@@ -184,7 +186,7 @@ export const addCollaborator = async (user: User | null, cookbook: Cookbook | nu
   try {
 
     if (user === null || cookbook == null) {
-      throw new Error('Invalid user or cookbook');
+      return;
     }
 
     const newUser = new UserToCookbook();
