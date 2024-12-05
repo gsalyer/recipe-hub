@@ -39,7 +39,7 @@
 
 .nav ul li {
     display: inline-block;
-    margin: 0;
+    margin: 0 10px;
     padding: 0;
 }
 
@@ -51,10 +51,22 @@
     text-decoration: none;
 }
 
-.nav > ul > li a:hover {
-    color: #226F54;
-    text-decoration: none;
-    text-decoration: underline;
+.nav ul li a:hover {
+    background-color: rgba(34, 111, 84, 0.1); 
+    color: #226F54; 
+    border-radius: 5px;
+}
+
+.nav .welcome-message {
+    font-size: 16px;
+    color: #000000; /* Accent green */
+    font-style: italic;
+    padding: 5px 10px;
+    background-color: rgba(34, 111, 84, 0.1); /* Subtle green background */
+    border: 1px solid #818181; /* Border for emphasis */
+    border-radius: 15px;
+    margin-right: 20px;
+    display: inline-block;
 }
 
 .centered {
@@ -674,4 +686,100 @@ a:hover {
     margin-top: 5px;
     margin-bottom: 5px;
 }
-
+/*recipe style */
+.recipe-container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+    background: #fffefe;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    font-family: 'Arial', sans-serif;
+    color: #31231E;
+  }
+  
+  /* Header */
+  .recipe-header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+    text-align: center;
+    color: #226F54;
+  }
+  
+  .recipe-header img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 20px 0;
+  }
+  
+  /* Metadata */
+  .recipe-metadata p {
+    font-size: 16px;
+    margin: 5px 0;
+  }
+  
+  .recipe-metadata p strong {
+    color: #226F54;
+  }
+  
+  /* Sections */
+  .recipe-section {
+    margin-top: 30px;
+  }
+  
+  .recipe-section h2,
+  .recipe-section h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #226F54;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 5px;
+  }
+  
+  .recipe-section ul,
+  .recipe-section ol {
+    margin: 0;
+    padding-left: 20px;
+  }
+  
+  .recipe-section ul li,
+  .recipe-section ol li {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+  
+  /* Tags */
+  .recipe-section .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  
+  .recipe-section .tags li {
+    display: inline-block;
+    background-color: #226F54;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 14px;
+  }
+  
+  /* Reviews */
+  .review {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+  }
+  
+  .review p {
+    margin: 5px 0;
+  }
+  
+  .review p strong {
+    color: #226F54;
+  }
