@@ -17,7 +17,7 @@ export const about = (
   next: NextFunction,
 ): void => {
   try {
-    res.render("about", { title: "Recipe Hub" });
+    res.render("about", { title: "Recipe Hub", css : ["styles.css"] });
   } catch (err) {
     next(err);
   }
@@ -89,6 +89,9 @@ export const recipe = (req: Request, res: Response, next: NextFunction): void =>
 
 export const createRecipe = (req: Request, res: Response, next: NextFunction): void => {
   try {
+    //res.locals.cookbook_id = req.params
+    console.log(req.query.cookbook_id);
+    res.locals.cookbook_id = req.query.cookbook_id;
     res.render("createRecipe", { title: "Recipe Hub" ,css: ["styles.css"]});
   } catch (err) {
     next(err);

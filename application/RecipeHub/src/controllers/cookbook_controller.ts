@@ -1,9 +1,10 @@
-import type { Cookbook } from "@entities/cookbook_entity";
+import { Cookbook } from "@entities/cookbook_entity";
 import type { User } from "@entities/user_entity";
 import type {
   CookbookAllData,
   CookbookCreateData,
 } from "@interfaces/cookbook_interface";
+import { UserData } from "@interfaces/user_interface";
 
 import * as CookbookService from "@services/cookbook_service";
 import * as UserService from "@services/user_service";
@@ -19,16 +20,39 @@ export const createCookbook = async (
   console.log("Creating a cookbook");
   const data: CookbookCreateData = req.body as CookbookCreateData;
 
+  if(req.body.private === "on"){
+    data.private = false;
+  }else{
+    data.private = true;
+  }
+  //Get the userID from the req.session.userID
+  const user: UserData = await UserService.getByID(req.session.userId);
+
+
+  data.user = user;
+
   try {
     if (req.file !== undefined) {
       const {file : {path},} = req;
       data.thumbnail = path;
-      data.thumbnail = data.thumbnail.replace("src\\public\\","");
+      data.thumbnail = data.thumbnail.replace("src\\public\\","\\");
     }
     const cookbook = await CookbookService.create(data);
 
-    res.sendStatus(HTTP_CONST.HTTP_STATUS_CREATED);
-    res.redirect("/cookbooks/" + cookbook.id);
+    const contributors = req.body.contributors;
+
+    
+
+    for(const i of contributors){
+      let username = await UserService.getByUsername(i);
+      await CookbookService.addCollaborator(username,cookbook);
+
+    }
+
+    
+
+    
+    res.redirect("/myCookbooks");
   } catch (err) {
     next(err);
   }
@@ -47,10 +71,10 @@ export const getCookbooksByUser = async (
 
     const userID = 1;
 
-    
-
-
-    const myCookbooks = await CookbookService.getByUser(userID as number);
+    if(!req.session.userId){
+      next();
+    }
+    const myCookbooks = await CookbookService.getByUser(req.session.userId);
 
 
     res.locals.utc= myCookbooks;
@@ -72,29 +96,25 @@ export const deleteCookbook = async (
 
     //We will get the user from sessions and cookbook Id from the front end
 
-    const userID = 1;
-    const cookbookID = 7;
+    
+    const {
+      params: { id },
+    } = req;
 
     //Checking if the user has permission to delete the cookbook
-    const isOwner = await CookbookService.cookbookOwner(userID, cookbookID);
+    const isOwner = await CookbookService.cookbookOwner(req.session.userId, +id);
 
     console.log(isOwner);
 
     if (!isOwner) {
-      console.log("User doesnt have permission to delete");
-      res
-        .sendStatus(HTTP_CONST.HTTP_STATUS_NOT_ACCEPTABLE)
-        .send("Permission Denied");
         next();
     }
 
-    await CookbookService.deleteCookbook(cookbookID);
+    await CookbookService.deleteCookbook(+id);
 
     console.log("cookbook deleted");
 
-    res
-      .sendStatus(HTTP_CONST.HTTP_STATUS_OK)
-      .send("Succesfully removed cookbook");
+    res.redirect("/mycookbooks")
   } catch (err) {
     next(err);
   }
@@ -174,10 +194,16 @@ export const getRecipesFromCookbook = async (
     const recipes = await CookbookService.getRecipesByCookbook(+id);
     const users = await CookbookService.collaborators(+id)
 
-    res.locals.recipes = recipes;
-    res.locals.users = users;
+    const cookbook = await CookbookService.getByID(+id);
 
-    res.status(HTTP_CONST.HTTP_STATUS_OK).send(res.locals.recipes);
+    res.locals.rtc = recipes;
+    res.locals.users = users;
+    res.locals.rtc.cookbook = cookbook;
+
+    console.log(res.locals.rtc)
+
+    //redirect viewRecipesInCookbook page
+    res.status(HTTP_CONST.HTTP_STATUS_OK).send(res.locals.rtc.cookbook);
   } catch (err) {
     next(err);
   }

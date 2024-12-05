@@ -1,13 +1,10 @@
 {{!-- REQUIRED LOCALS INFORMATION (Format - attribute : name in locals)
-    Cookbook title : <name>
-    Cookbook author: <user.username>
-    Cookbook thumbnail : <thumbnail>
-    Cookbook description : <description>
-    Cookbook ID (hidden - used for del/view): <id>
+    Cookbook title : <this.cookbook.name>
+    Cookbook author: <this.cookbook.user.username>
+    Cookbook thumbnail : <this.cookbook.thumbnail>
+    Cookbook description : <this.cookbook.description>
+    Cookbook ID (hidden - used for del/view): <this.cookbok.id>
     bookmark status : <>
-
-    TODO: Once items are in the locals, names need to be modified so handlebars will grab info
-    TODO: Change bookmark button text based on bookmarked status
 --}}
 
 {{! Card }}
@@ -31,7 +28,7 @@
   </div>
   <div class="split-btn-container">
     <div class="split-btn">
-      <button class="view-action">View</button>
+      <button class="view-action" onclick=window.location.href='/cookbooks/{{this.cookbook.id}}'>View</button>
       <button id="test" class="option-action">
         {{createDynamicSVG "options" height="25" width="45" class="options-svg"}}
         <div id="menu" class="popout-menu">
@@ -40,12 +37,12 @@
             <div class="seperator popout-seperator"></div>
             <a class="option" href="">Edit</a>
             <div class="seperator popout-seperator"></div>
-            <a class="option" style="color: red;" href="">Delete</a>
+            <form action='/cookbooks/{{this.cookbook.id}}/delete' method="POST">
+              <a class="option" onclick="this.parentNode.submit()" type="submit">Delete</a>
+            </form> 
           </span>
         </div>
-
       </button>
     </div>
   </div>
-  {{! Card Button }}
 </div>

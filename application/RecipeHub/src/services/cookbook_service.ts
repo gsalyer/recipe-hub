@@ -46,9 +46,11 @@ export const create = async (data: CookbookCreateData): Promise<Cookbook> => {
 
   console.log(data);
 
-  const cookbook: Cookbook = repository.create(data);
+  let cookbook: Cookbook = repository.create(data);
 
-  await repository.save(cookbook);
+   cookbook = await repository.save(cookbook);
+
+   console.log(`Cookbook ID: ${cookbook.id}` )
 
   return cookbook;
 };
@@ -114,7 +116,7 @@ export const getRecipesByCookbook = async (
   try {
     const recipeFromCookbook: RecipeToCookbook[] = await recipeToCookbook.find({
       where: { cookbook: { id: cookbookID } },
-      relations: ["recipe"],
+      relations: ["recipe", "recipe.user"],
     });
 
     console.log("Succesfully fetched the recipes");
@@ -138,7 +140,7 @@ export const removeRecipe = async (id: number): Promise<void> => {
 export const search = async (searchStr: string): Promise<Cookbook[]> => {
   try {
     const cookbook: Cookbook[] = await repository.find({
-      where: { name: Like(`%${searchStr}%`) },
+      where: { name: Like(`%${searchStr}%`), private : true },
       relations: ['user'], 
     });
 
@@ -184,7 +186,7 @@ export const addCollaborator = async (user: User | null, cookbook: Cookbook | nu
   try {
 
     if (user === null || cookbook == null) {
-      throw new Error('Invalid user or cookbook');
+      return;
     }
 
     const newUser = new UserToCookbook();

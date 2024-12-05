@@ -116,6 +116,7 @@ export const searchRecipes = async (
     console.log(res.locals.recipes);
     console.log("Cookbooks");
     console.log(res.locals.cookbooks);
+    res.locals.message = "Search has been successful!";
 
     res.render("searchresults", {css: ["styles.css"]});
   } catch (err) {
@@ -154,6 +155,8 @@ Incoming Data: userID, recipeName, difficultyRating
  iterate and parse the array for {ingredient name, quantity, unit name}
 3rd step: create the instructions
 */
+
+//FIXME: THIS FUNCTION HAS BEEN ALTERED TO WORK WITH FRONTEND FORM FOR BETA PROTOTYPE
 export const createRecipe = async (
   req: Request,
   res: Response,
@@ -169,77 +172,108 @@ export const createRecipe = async (
       //how tf do i fix this error in the conditional, linter is complaining here
       if(req.files["thumbnail"] !== undefined){
         data.thumbnail = req.files["thumbnail"][0].path //set the thumbnail path
-        data.thumbnail = data.thumbnail.replace("src\\public\\","")
+        data.thumbnail = data.thumbnail.replace("src\\public","")
       }
     }
 
     //check if the number of imagesAttached match the number of image files in req.files["instructionsImage"]
     let numImgs = 0;
-    for (const element of req.body.instructions){
-      if(element["imageAttached"] != 0)
-        numImgs++;
-    }
-    if(req.files["instructionsImage"] !== undefined){
-      console.log("number of correct image files received: " + req.files["instructionsImage"].length);
-      console.log("number of files attached to instructions: " + numImgs);
-      if(req.files["instructionsImage"].length != numImgs){
-        console.log("one of the images was not accepted");
-        //throw an error, idk which status
-        throw new HttpError(HTTP_CONST.HTTP_STATUS_BAD_REQUEST);
+    if(req.body.instructions !== undefined){
+      for (const element of req.body.instructions){
+        if(element["imageAttached"] != 0)
+          numImgs++;
+      }
+      if(req.files["instructionsImage"] !== undefined){
+        console.log("number of correct image files received: " + req.files["instructionsImage"].length);
+        console.log("number of files attached to instructions: " + numImgs);
+        if(req.files["instructionsImage"].length != numImgs){
+          console.log("one of the images was not accepted");
+          //throw an error, idk which status
+          throw new HttpError(HTTP_CONST.HTTP_STATUS_BAD_REQUEST);
+        }
       }
     }
 
     //create the recipe, thumbnail already set
     //FIXME: UserID passed in shall be retrieved from the session.
-    const recipe = await RecipeService.create(data, 1);
+    const recipe = await RecipeService.create(data, req.session.userId);
 
     //create the ingredients. extract the name, quantity, unit => IngredientData
     //pass in the recipe ID, call the ingredient create service.
-    for (const element of req.body.ingredients){
-      const ingredientData = element as IngredientData;
-      //console.log(ingredientData);
-      await IngredientService.createIngredient(ingredientData, recipe);
+    if(req.body.ingredients !== undefined){
+      for (const element of req.body.ingredients){
+            //TEMPORARY FIX TO WORK WITH BETA PROTOTYPE
+            const ingredientData = {} as IngredientData;
+            // console.log(ingredientData);
+
+            //TEMPORARY FIX TO WORK WITH BETA PROTOTYPE
+            console.log(element);
+            ingredientData.name = element as string;
+
+            await IngredientService.createIngredient(ingredientData, recipe);
+          }
     }
+    
 
     //create the instructions. iterate through the instructions, grabbing the text.
     //check the bit field, if an image is attached, then pop the next image from the instructionsImage field
     //FIXME: Ordering will be an attribute added to the Instruction Entity.
     let imageIndex = 0;
     let instructionStep = 0;
-    for(const element of req.body.instructions){
-      instructionStep++;
-      const instructionData = element as InstructionData;
-      instructionData.instructions = element.text; //it will depend alot on how the frontend names their data
-      instructionData.steps = instructionStep;
-      if(element.imageAttached != 0){
-        const imagePath : string = req.files["instructionsImage"][imageIndex].path.replace("src\\public\\","");
-        instructionData.image = imagePath;
-        console.log(imagePath);
-        imageIndex++;
+    if(req.body.instructions !== undefined){
+        for(const element of req.body.instructions){
+        instructionStep++;
+        const instructionData = {} as InstructionData;
+        instructionData.instructions = element; //it will depend alot on how the frontend names their data
+        instructionData.steps = instructionStep;
+
+        // if(element.imageAttached != 0){
+        //   const imagePath : string = req.files["instructionsImage"][imageIndex].path.replace("src\\public","");
+        //   instructionData.image = imagePath;
+        //   console.log(imagePath);
+        //   imageIndex++;
+        // }
+
+        // call the instruction create service
+        await InstructionService.createInstruction(instructionData, recipe);
       }
-      // call the instruction create service
-      await InstructionService.createInstruction(instructionData, recipe);
     }
+    
 
     //update tags and recipeTags.
-    for (const tag of req.body.tag){
-      let tagEntity = await TagService.searchTag(tag);
-      if(tagEntity == null){ //create the tag
-        const tagData = req.body as TagData;
-        tagData.tag = tag;
-        tagEntity = await TagService.createTag(tagData);
+    if(req.body.tags !== undefined){
+      for (const tag of req.body.tags){
+        let tagEntity = await TagService.searchTag(tag);
+        if(tagEntity == null){ //create the tag
+          const tagData = req.body as TagData;
+          tagData.tag = tag;
+          tagEntity = await TagService.createTag(tagData);
+        }
+        else{
+          tagEntity = await TagService.incrementTagCounter(tagEntity);
+        }
+        console.log(tagEntity);
+        await TagService.linkTagToRecipe(recipe, tagEntity);
       }
-      else{
-        tagEntity = await TagService.incrementTagCounter(tagEntity);
-      }
-      console.log(tagEntity);
-      await TagService.linkTagToRecipe(recipe, tagEntity);
     }
 
-    res.sendStatus(HTTP_CONST.HTTP_STATUS_CREATED);
+    res.locals.message = "Recipe has been created!";
+
+    //Place the created recipe in a cookbook
+
+    console.log(req.body.cookbook_id);
+    const cookbookId : number = req.body.cookbook_id;
+    if(cookbookId !== undefined){
+      await CookbookService.addRecipe(cookbookId, recipe.id);
+    }
+
+    res.redirect('/mycookbooks')
+
+    //res.sendStatus(HTTP_CONST.HTTP_STATUS_CREATED);
     //TODO: below route doesn't exist yet
     //res.redirect("/recipe/" + recipe.id);
   } catch (err) {
+    res.locals.message = "An error has occured";
     next(err);
   }
 };
@@ -380,7 +414,7 @@ export const bookmarkARecipe = async (req: Request, res: Response, next: NextFun
   const data = req.body as BookmarkAllData;
   try {
     const recipeId : number = req.body.recipe_id;
-    const userId : number = req.body.user_id;
+    const userId : number = req.session.userId;
     // userId will later be retrieved from the session object
 
     const user = await getByID(userId);
@@ -389,10 +423,18 @@ export const bookmarkARecipe = async (req: Request, res: Response, next: NextFun
       throw new HttpError(HTTP_CONST.HTTP_STATUS_BAD_REQUEST);
     }
     const recipe = await RecipeService.getByID(recipeId);
+
+
     if(recipe == null){
       console.log("recipe couldn't be found");
       throw new HttpError(HTTP_CONST.HTTP_STATUS_BAD_REQUEST);
     }
+
+    console.log("Bookmarking a Recipe")
+    console.log(userId);
+    console.log(recipeId);
+    console.log(user);
+    console.log(recipe);
 
     let result = await BookmarkService.getBookmark(user, recipe);
     if(result == null){ //no existing bookmark exists
@@ -400,6 +442,8 @@ export const bookmarkARecipe = async (req: Request, res: Response, next: NextFun
     }
 
     console.log(result);
+
+    //Send an appropriate response to the Frontend
     res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
   } catch (err) {
     next(err);
@@ -411,7 +455,7 @@ export const unBookmarkARecipe = async (req: Request, res: Response, next: NextF
   const data = req.body as BookmarkAllData;
   try {
     const recipeId : number = req.body.recipe_id;
-    const userId : number = req.body.user_id;
+    const userId : number = req.session.userId;
     // userId will later be retrieved from the session object
 
     const user = await getByID(userId);
@@ -425,6 +469,12 @@ export const unBookmarkARecipe = async (req: Request, res: Response, next: NextF
       throw new HttpError(HTTP_CONST.HTTP_STATUS_BAD_REQUEST);
     }
 
+    console.log("Unbookmarking a Recipe")
+    console.log(userId);
+    console.log(recipeId);
+    console.log(user)
+    console.log(recipe)
+
     const bookmark = await BookmarkService.getBookmark(user, recipe);
     if(bookmark != null){ //no existing bookmark exists
       console.log(bookmark);
@@ -435,6 +485,7 @@ export const unBookmarkARecipe = async (req: Request, res: Response, next: NextF
       console.log("Bookmark to delete couldn't be found");
     }
 
+    //Send an appropriate response to the Frontend
     res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
   } catch (err) {
     next(err);
@@ -447,7 +498,8 @@ export const getBookmarkedRecipes = async (req : Request, res: Response, next: N
   //return that information in the response as an array of recipes.
   try {
     //should be retrieved from sessions
-    const user = await getByID(1);
+    const userId : number = req.session.userId;
+    const user = await getByID(userId);
     if(user == null){
       console.log("User couldn't be found");
       throw new HttpError(HTTP_CONST.HTTP_STATUS_BAD_REQUEST);

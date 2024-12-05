@@ -1,56 +1,51 @@
-{{! Top level container is passing each recipe from res.locals.recipes using an each }}
-{{! To access passed in object use this.<parametername> }}
-<style>
-  .btn {
-    height: 2rem;
-    font-size: 15px !important;
-  }
-</style>
+{{!-- REQUIRED LOCALS INFORMATION (Format - attribute : name in locals)
+    Cookbook title : <name>
+    Cookbook author: <user.username>
+    Cookbook thumbnail : <thumbnail>
+    Cookbook description : <description>
+    Cookbook ID (hidden - used for del/view): <id>
+    bookmark status : <>
 
-<div class="card">
-  {{! CARD IMAGE GOES HERE }}
-  <div class="card-body">
-    <h5 class="card-title">
-      {{this.name}}
-    </h5>
-    <small class="card-text">
-      {{this.user.username}}
-    </small>
-    <p class="card-text">
-
-      Difficulty Rating :
-      {{this.difficultyRating}}
-      <br />
-      Star Rating :
-      {{this.starRating}}
-      {{! INSERT STAR SVG }}
-    </p>
-    <div class="col">
-      <div class="row">
-        <a href="" class="btn btn-primary btn-sm" role="button">
-          View
-        </a>
-        <form action="/rateRecipe" method='POST' enctype="application/x-www-form-urlencoded" class="form-inline">
-          <input type="hidden" id="" name="rid" value={{this.recipeID}}>
-          <select name="rating" id="" class="custom-select">
-            <option selected value="0">Rate</option>
-            <option value="1">One Stars</option>
-            <option value="2">Two Stars</option>
-            <option value="3">Three Stars</option>
-            <option value="4">Four Stars</option>
-            <option value="5">Five Stars</option>
-          </select>
-          <button tye="submit" class="btn btn-primary btn-sm">Rate</button>
-        </form>
-      </div>
+--}}
+{{log this}}
+{{! Card }}
+<div id="" class="card">
+  {{! Image }}
+  <img class="thumbnail" src="{{this.recipe.thumbnail}}" alt="" />
+  {{! Card title & Author }}
+  <div class="text-container">
+    <div class="card-title">
+      <span class="cb-title">
+        {{this.recipe.name}}
+      </span>
+      {{! Will navigate to user profile }}
+      <a href="#" class="cb-author">{{this.recipe.user.username}}</a>
     </div>
-
-    {{! <button
-        class="btn btn-sm dropdown-toggle dropdown-toggle-split"
-        data-toggle="dropdown"
-        aria-haspopup="true"
-        aria-expanded="false"
-      > }}
-
+    {{! Seperator Line }}
+    <div class="seperator"></div>
+    <div class="card-text">
+      {{this.recipe.description}}
+    </div>
   </div>
+  <div class="split-btn-container">
+    <div class="split-btn">
+      <button class="view-action" onclick=window.location.href='/{{this.recipe.id}}'>View</button>
+      <button id="test" class="option-action">
+        {{createDynamicSVG "options" height="25" width="45" class="options-svg"}}
+        <div id="menu" class="popout-menu">
+          <span class="content">
+            <a class="option" href="">Bookmark</a>
+            <div class="seperator popout-seperator"></div>
+            <a class="option" href="">Edit</a>
+            <div class="seperator popout-seperator"></div>
+            <form action="/{{this.recipe.id}}" method="DELETE">
+              <button class="option" style="color: red;" type="submit">Delete</button>
+            </form>
+          </span>
+        </div>
+
+      </button>
+    </div>
+  </div>
+  {{! Card Button }}
 </div>

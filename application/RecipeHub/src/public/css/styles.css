@@ -44,7 +44,7 @@
 }
 
 .nav ul li a {
-    font-size: 20px;
+    font-size: 30px;
     color: #31231E;
     display: inline-block;
     padding: 5px 10px;
@@ -77,12 +77,13 @@ a {
 
 .a-logo .svg {
     display: inline-block;
-    width: 30px;
+    width: 40px;
     height: auto;
 }
 
 .a-logo .logo-text {
-    font-size: 22px;
+    font-size: 40px;
+    padding-left: 10px;
     display: inline-block;
     line-height: 24px;
     vertical-align: middle;
@@ -91,9 +92,6 @@ a {
 /* Search Bar Styles */
 /* Search Container */
 .search-container {
-    /* display: flex;
-    flex-direction: column;
-    justify-content: center; */
     display: inline-block;
     width: 100%;
     max-width: 600px;
@@ -348,13 +346,10 @@ visibility: visible;
 animation: fadeIn 0.2s;
 }
 
-
-
 @keyframes fadeIn {
 from {opacity: 0;}
 to {opacity: 1;}
 }
-
 
  .popout-seperator {
     height: 0.05rem !important;
@@ -629,12 +624,176 @@ to {opacity: 1;}
     border-radius: 8px;
     font-weight: bold;
     cursor: pointer;
-    transition: border 0.20s;
+    transition: background-color 0.20s;
   }
 
-  .radio-container {
-    
+  .form-button:hover {
+    background-color: #218838;
   }
+
+  .message-container {
+    position: absolute;
+    left: 45%;
+    top: 70px; 
+    display: visible;
+    opacity: 75%;
+    background-color: lightcoral;
+    text-align: center;
+    vertical-align: middle;
+    padding: 0.5rem;
+    border-radius: 20px;
+    z-index: 2;
+    max-width: 14rem;
+    max-height: 5rem;
+    animation: 1s fadeOut 3s;
+    animation-fill-mode: both;
+  }
+
+  .message-text {
+    vertical-align: middle;
+    font-size:large;
+    color: #31231E;
+    font-weight: bold;
+  }
+
+  .hero-slider {
+    flex: 2;
+    position: relative;
+    height: 500px;
+    background-image: url('/images/foodmaking.jpg'); 
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    color: white;
+  }
+
+  .hero-slider .text-container {
+    position: absolute;
+    top: 60%;
+    left: 13%;
+    background-color: black;
+    justify-content: center;
+    vertical-align: middle;
+    padding: 20px;
+    border-radius: 20px;
+    opacity: 0.8;
+ }
+
+  .hero-slider .text {
+    font-size: 60px;
+    line-height: 40px;
+    font-weight: 800;
+    border-radius: 5px;
+    color: white;
+    -webkit-text-stroke: 2.5px black;
+    opacity: 1;
+  }
+
+  /* Recipe Categories styling */
+  .recipe-categories {
+    display: flex;
+    gap: 25px;
+    padding: 20px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .recipe-category {
+    width: 300px;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    border-radius: 5px;
+  }
+
+  .recipe-category img {
+     width: 300px;
+    height: 300px;
+    border-radius: 5px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .recipe-category img:hover {
+    transform: scale(1.05);
+  }
+
+  .recipe-category .label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 5px;
+    font-size: 16px;
+  }
+
+.recipe-featured img:hover {
+  transform: scale(1.05);
+}
+
+.recipe-featured .label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 5px;
+  font-size: 16px;
+}
+
+.carousel-header {
+  color: black;
+  text-align: center;
+  font-size: 32px;
+  margin-top: 10px;
+}
+
+.footer-container {
+    padding: 40px 40px;
+    font-size: 20px;
+    background-color: #D9D9D9;
+}
+
+.footer {
+    display: grid;
+    grid-template-columns: 
+        repeat(auto-fit,
+        minmax(30.5rem, 1fr));
+    justify-items:  center;
+}
+
+.link-container .link {
+    margin-left: 20px;
+}
+
+.footer .footer-text {
+    color: black;
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    row-gap: 20px;
+}
+
+.about-name {
+    font-size: 30px;
+    margin: 10px;
+    color: #000;
+}
+
+.about-description {
+    color: black;
+}
+
+@keyframes fadeOut {
+    0% {opacity: 1;}
+    100% {opacity: 0;}
+}
 
 /* Main Styles */
 * {
@@ -651,9 +810,13 @@ body {
     line-height: 140%;
     font-weight: 400;
     background-color:#fffde4;
-    transition: background 0.2s;
     font-family: Arial, Verdana;
     margin: 0; 
+    position: relative;
+}
+
+.main-content {
+    min-height: 100vh;
 }
 
 a {
