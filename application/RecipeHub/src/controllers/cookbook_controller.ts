@@ -203,7 +203,8 @@ export const getRecipesFromCookbook = async (
     console.log(res.locals.rtc)
 
     //redirect viewRecipesInCookbook page
-    res.status(HTTP_CONST.HTTP_STATUS_OK).send(res.locals.rtc.cookbook);
+    res.render("recipesInCookbook", {css: ["styles.css"]});
+    //res.status(HTTP_CONST.HTTP_STATUS_OK).send(res.locals.rtc.cookbook);
   } catch (err) {
     next(err);
   }
