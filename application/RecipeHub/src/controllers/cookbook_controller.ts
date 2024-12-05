@@ -26,7 +26,7 @@ export const createCookbook = async (
     data.private = false;
   }
   //Get the userID from the req.session.userID
-  const user: UserData = await UserService.getByID(2);
+  const user: UserData = await UserService.getByID(req.session.userId);
 
 
   data.user = user;
@@ -71,8 +71,10 @@ export const getCookbooksByUser = async (
 
     const userID = 1;
 
-
-    const myCookbooks = await CookbookService.getByUser(userID as number);
+    if(!req.session.userId){
+      next();
+    }
+    const myCookbooks = await CookbookService.getByUser(req.session.userId);
 
 
     res.locals.utc= myCookbooks;
