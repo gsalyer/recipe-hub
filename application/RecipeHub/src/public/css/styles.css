@@ -44,7 +44,7 @@
 }
 
 .nav ul li a {
-    font-size: 20px;
+    font-size: 30px;
     color: #31231E;
     display: inline-block;
     padding: 5px 10px;
@@ -77,12 +77,13 @@ a {
 
 .a-logo .svg {
     display: inline-block;
-    width: 30px;
+    width: 40px;
     height: auto;
 }
 
 .a-logo .logo-text {
-    font-size: 22px;
+    font-size: 40px;
+    padding-left: 10px;
     display: inline-block;
     line-height: 24px;
     vertical-align: middle;
@@ -91,9 +92,6 @@ a {
 /* Search Bar Styles */
 /* Search Container */
 .search-container {
-    /* display: flex;
-    flex-direction: column;
-    justify-content: center; */
     display: inline-block;
     width: 100%;
     max-width: 600px;
@@ -657,10 +655,105 @@ to {opacity: 1;}
     font-weight: bold;
   }
 
-  @keyframes fadeOut {
+  .hero-slider {
+    flex: 2;
+    position: relative;
+    height: 500px;
+    background-image: url('/images/foodmaking.jpg'); 
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    color: white;
+  }
+
+  .hero-slider .text-container {
+    position: absolute;
+    top: 60%;
+    left: 13%;
+    background-color: black;
+    justify-content: center;
+    vertical-align: middle;
+    padding: 20px;
+    border-radius: 20px;
+    opacity: 0.8;
+ }
+
+  .hero-slider .text {
+    font-size: 60px;
+    line-height: 40px;
+    font-weight: 800;
+    border-radius: 5px;
+    color: white;
+    -webkit-text-stroke: 2.5px black;
+    opacity: 1;
+  }
+
+  /* Recipe Categories styling */
+  .recipe-categories {
+    display: flex;
+    gap: 25px;
+    padding: 20px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .recipe-category {
+    width: 300px;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    border-radius: 5px;
+  }
+
+  .recipe-category img {
+     width: 300px;
+    height: 300px;
+    border-radius: 5px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .recipe-category img:hover {
+    transform: scale(1.05);
+  }
+
+  .recipe-category .label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 5px;
+    font-size: 16px;
+  }
+
+.recipe-featured img:hover {
+  transform: scale(1.05);
+}
+
+.recipe-featured .label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 5px;
+  font-size: 16px;
+}
+
+.carousel-header {
+  color: black;
+  text-align: center;
+  font-size: 32px;
+  margin-top: 10px;
+}
+
+@keyframes fadeOut {
     0% {opacity: 1;}
     100% {opacity: 0;}
-  }
+}
 
 /* Main Styles */
 * {

@@ -1,134 +1,12 @@
 <main>
-  <style>
-    /* General styling */
-    
-    /* Hero and Featured Recipes container */
 
-    /* Hero Slider styling */
-    .hero-slider {
-      flex: 2;
-      position: relative;
-      height: 500px;
-      background-image: url('/images/foodmaking.jpg'); 
-      background-size: cover;
-      background-position: center;
-      overflow: hidden;
-      color: white;
-    }
-
-    .hero-slider .text {
-      position: absolute;
-      top: 50%;
-      left: 200%;
-      left: 300px;
-      font-size: 24px;
-      background-color: rgba(0, 0, 0, 0.5);
-      padding: 10px 20px;
-      border-radius: 5px;
-    }
-
-    /* Recipe Categories styling */
-    .recipe-categories {
-      display: flex;
-      gap: 25px;
-      padding: 20px;
-      justify-content: center;
-      text-align: center;
-    }
-
-    .recipe-category {
-      width: 300px;
-      position: relative;
-      overflow: hidden;
-      border-radius: 5px;
-    }
-
-    .recipe-category img {
-       width: 300px;
-      height: 300px;
-      border-radius: 5px;
-      object-fit: cover;
-      transition: transform 0.3s ease;
-    }
-
-    .recipe-category img:hover {
-      transform: scale(1.05);
-    }
-
-    .recipe-category .label {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background-color: rgba(0, 0, 0, 0.6);
-      color: white;
-      padding: 5px;
-      font-size: 16px;
-    }
-
-
-      /* Recipe Featured styling */
-  .recipe-feature {
-    display: flex;
-    flex-direction: row;
-    gap: 25px;
-    padding: 20px;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-  }
-
-  .recipe-featured {
-    width: 300px;
-    position: relative;
-    overflow: hidden;
-    border-radius: 5px;
-  }
-
-  .recipe-featured img {
-    width: 300px;
-    height: 300px;
-    border-radius: 5px;
-    object-fit: cover;
-    transition: transform 0.3s ease;
-  }
-
-  .recipe-featured img:hover {
-    transform: scale(1.05);
-  }
-
-
-  .recipe-featured .label {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background-color: rgba(0, 0, 0, 0.6);
-    color: white;
-    padding: 5px;
-    font-size: 16px;
-  }
-
-  .carousel-header {
-    color: black;
-    text-align: center;
-    font-size: 32px;
-    margin-top: 10px;
-  }
-
-
-
-
-
-
-  </style>
 
   {{!-- <!-- Hero and Featured Recipes Section -->
   <div class="hero-featured-container"> --}}
 
     <!-- Hero Slider -->
     <div class="hero-slider">
-      <div class="text">Collaborate, Share, and Manage Recipes</div>
+      <div class="text-container"><span class="text">Collaborate, Share, and Manage Recipes</span></div>
     </div>
 
 
@@ -159,20 +37,20 @@
 
     <!-- Recipe Featured Section -->
 <h2 class="carousel-header">Featured Recipes</h2>
-<div class="recipe-feature">
-  <div class="recipe-featured" onclick="window.location.href = '/recipes/{{recipes.[0].id}}'">
+<div class="recipe-categories">
+  <div class="recipe-category" onclick="window.location.href = '/recipes/{{recipes.[0].id}}'">
     <img src="{{recipes.[0].thumbnail}}" alt="Pizza">
     <div class="label">{{recipes.[0].name}}</div>
   </div>
-  <div class="recipe-featured" onclick="window.location.href = '/recipes/{{recipes.[1].id}}'">
+  <div class="recipe-category" onclick="window.location.href = '/recipes/{{recipes.[1].id}}'">
     <img src="{{recipes.[1].thumbnail}}" alt="Pasta">
     <div class="label">{{recipes.[1].name}}</div>
   </div>
-  <div class="recipe-featured" onclick="window.location.href = '/recipes/{{recipes.[2].id}}'">
+  <div class="recipe-category" onclick="window.location.href = '/recipes/{{recipes.[2].id}}'">
     <img src="{{recipes.[2].thumbnail}}" alt="Burgers">
     <div class="label">{{recipes.[2].name}}</div>
   </div>
-  <div class="recipe-featured" onclick="window.location.href = '/recipes/{{recipes.[3].id}}'">
+  <div class="recipe-category" onclick="window.location.href = '/recipes/{{recipes.[3].id}}'">
     <img src="{{recipes.[3].thumbnail}}" alt="American">
     <div class="label">{{recipes.[3].name}}</div>
   </div>
