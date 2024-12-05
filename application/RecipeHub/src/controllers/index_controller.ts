@@ -17,7 +17,7 @@ export const about = (
   next: NextFunction,
 ): void => {
   try {
-    res.render("about", { title: "Recipe Hub" });
+    res.render("about", { title: "Recipe Hub", css : ["styles.css"] });
   } catch (err) {
     next(err);
   }
