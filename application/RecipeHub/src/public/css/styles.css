@@ -346,13 +346,10 @@ visibility: visible;
 animation: fadeIn 0.2s;
 }
 
-
-
 @keyframes fadeIn {
 from {opacity: 0;}
 to {opacity: 1;}
 }
-
 
  .popout-seperator {
     height: 0.05rem !important;
@@ -627,7 +624,11 @@ to {opacity: 1;}
     border-radius: 8px;
     font-weight: bold;
     cursor: pointer;
-    transition: border 0.20s;
+    transition: background-color 0.20s;
+  }
+
+  .form-button:hover {
+    background-color: #218838;
   }
 
   .message-container {
