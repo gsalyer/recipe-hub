@@ -346,13 +346,10 @@ visibility: visible;
 animation: fadeIn 0.2s;
 }
 
-
-
 @keyframes fadeIn {
 from {opacity: 0;}
 to {opacity: 1;}
 }
-
 
  .popout-seperator {
     height: 0.05rem !important;
@@ -627,7 +624,11 @@ to {opacity: 1;}
     border-radius: 8px;
     font-weight: bold;
     cursor: pointer;
-    transition: border 0.20s;
+    transition: background-color 0.20s;
+  }
+
+  .form-button:hover {
+    background-color: #218838;
   }
 
   .message-container {
@@ -748,6 +749,32 @@ to {opacity: 1;}
   text-align: center;
   font-size: 32px;
   margin-top: 10px;
+}
+
+.footer-container {
+    margin-top: 10rem;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 40px 40px;
+    font-size: 20px;
+    background-color: #D9D9D9;
+}
+
+.footer {
+    display: grid;
+    grid-template-columns: 
+        repeat(auto-fit,
+        minmax(30.5rem, 1fr));
+    justify-items:  center;
+}
+
+.link-container .link {
+    margin-left: 20px;
+}
+
+.footer .footer-text {
+    color: black;
 }
 
 @keyframes fadeOut {
