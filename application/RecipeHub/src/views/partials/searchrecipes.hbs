@@ -1,0 +1,14 @@
+<div class="recipe-card-container" onclick="window.location.href = '/recipes/{{this.id}}'">
+
+    <div class="card-thumbnail">
+        <img src="{{this.thumbnail}}" alt="Thumbnail Not Available">
+    </div>
+
+    <div class="card-description">
+        <div class="card-title">Recipe: {{this.name}}</div>
+        <div class="card-username">By: {{this.user.username}}</div>
+        <div class="card-difficultyRating">Difficulty Rating: {{this.difficultyRating}}</div>
+        <div class="card-starRating">Star Rating: {{this.starRating}}</div>
+    </div>
+
+</div>

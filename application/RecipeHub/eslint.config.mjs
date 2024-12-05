@@ -26,5 +26,12 @@ export default tseslint.config(
       ],
     },
   },
+  {
+    // No magic numbers off for tests and schemas
+    files: ["**/tests/**", "**/schemas/**"],
+    rules: {
+      "@typescript-eslint/no-magic-numbers": "off",
+    },
+  },
   { languageOptions: { globals: { ...globals.browser, ...globals.node } } },
 );

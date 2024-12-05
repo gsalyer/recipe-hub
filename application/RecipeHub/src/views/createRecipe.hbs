@@ -1,125 +1,49 @@
-<style>
-    #createRecipeForm {
-        background-color: #58B7E7;
-        width: 600px; 
-        margin: auto;
-        margin-top: 20px;
-        margin-bottom: 20px;
-        height: 650px;
-        border-radius: 20px;
-    }
+<script src="/Scripts/createRecipe.js"></script>
 
-    #createRecipeForm > *{
-        display: block;
-        margin-left: 10%;
-        margin-right: 10%;
-    }
+<div id="createRecipeForm" class="centered-form">
+    <div class="form-container">
+        <h2 class="form-title">Create a Recipe</h2>
+        <form method="POST" action="/recipes/create" enctype="multipart/form-data">
 
-    #recipeFormHeader {
-        font-weight: bold;
-        padding-top: 10px;
-    }
+            <input type="hidden" name="cookbook_id" value="{{this.cookbook_id}}">
 
-    #createRecipeForm > label {
-        /*background-color: green;*/
-        margin-bottom : 0;
-        margin-top : 10px;
-        width: fit-content;
-    }
+            <label for="title" class="form-label">Title</label>
+            <input type="text" id="title" name="name" class="form-input" placeholder="E.g., Grandma's Apple Pie">
 
-    #createRecipeForm > input,
-    #createRecipeForm > textarea {
-        background-color: #D9D9D9;
-        border-radius: 10px;
-        width: 80%;
-        resize: none;
-        border-style: none;
-        box-shadow: 0px 2px 5px rgba(0,0,0,0.3); 
-    }
+            <label for="ingredients" class="form-label">Ingredients</label>
+            <div id="ingredients-container">
+                <div class="dynamic-input">
+                    <input type="text" name="ingredients[]" class="form-input" placeholder="E.g., 1 cup of sugar">
+                    <button type="button" class="remove-btn" onclick="this.parentElement.remove()">Remove</button>
+                </div>
+            </div>
+            <button type="button" id="add-ingredient-btn" class="form-button">Add Ingredient</button>
 
-    #createRecipeForm > #title {
-        width: 50%;
-    }
+            <label for="instructions" class="form-label">Instructions</label>
+            <div id="instructions-container">
+                <div class="dynamic-input">
+                    <input type="text" name="instructions[]" class="form-input" placeholder="E.g., Preheat oven to 350°F.">
+                    <button type="button" class="remove-btn" onclick="this.parentElement.remove()">Remove</button>
+                </div>
+            </div>
+            <button type="button" id="add-instruction-btn" class="form-button">Add Instruction</button>
 
-    #createRecipeForm > textarea {
-        height: 100px;
-    }
+            <label for="tags" class="form-label">Tags</label>
+            <div id="tags-container">
+                <div class="dynamic-input">
+                    <input type="text" name="tags[]" class="form-input" placeholder="E.g., dessert">
+                    <button type="button" class="remove-btn" onclick="this.parentElement.remove()">Remove</button>
+                </div>
+            </div>
+            <button type="button" id="add-tag-btn" class="form-button">Add Tag</button>
 
-    #createRecipeForm > button {
-        display : inline-block;
-        margin-top: 10px;
-        border-radius: 10px;
-        background-color: #58E2E7;
-        border-style: none;
-        box-shadow: 0px 2px 5px rgba(0,0,0,0.3);
-    }
+            <label for="thumbnail" class="form-label">Upload Thumbnail</label>
+            <input type="file" id="thumbnail" name="thumbnail" class="form-input" accept="image/*">
 
-    #createRecipeForm > #uploadThumbnail {
-        background-color: #EC221F;
-        color : white;
-        display: block;
-    }
-
-    #createRecipeForm > button:hover {
-        box-shadow: 0px 2px 5px rgba(0,0,0,0.7);
-    }
-
-    #createRecipeForm > a {
-        display: inline-block;
-        margin-left : 10%;
-        margin-right: 27%;
-        margin-top: 20px;
-        text-decoration: underline;
-        font-weight: bold;
-        color: black;
-    }
-
-    #createRecipeForm > a:hover {
-        background-color : transparent;
-        color: white;
-    }
-
-    #createRecipeForm > #submitButton {
-        background-color: black;
-        color: white;
-        padding-left: 7%;
-        padding-right: 7%;
-        margin-left: 0;
-        margin-right: 0;
-        margin-top: 20px;
-        height: 35px;
-    }
-
-    #createRecipeForm > #submitButton:hover {
-        background-color: green;
-    }
-
-
-</style>
-<form id="createRecipeForm" method="GET" action="/about">
-    <!-- 
-    Create a Recipe header
-    Recipe Title Field
-    Ingredients Field
-    Instructions Field
-    Tags Field
-    Upload Thumbnail Button
-    Create Recipe Button
-    
-    Can be Implemented Later:
-    Add Ingredient and Add Step
-    -->
-
-    <h2 id="recipeFormHeader">Create a Recipe</h2>
-    <label for="title">Title</label>
-    <input type="text" id="title">
-    <label for="ingredients">Ingredients</label>
-    <textarea type="text" id="ingredients"></textarea>
-    <label for="instructions">Instructions</label>
-    <textarea type="text" id="instructions"></textarea>
-    <label for="tags">Tags</label>
-    <textarea type="text" id="tags"></textarea>
-    <button id="uploadThumbnail" type="button">Upload Thumbnail</button>
-    <a href="/about">Return to Recipes</a>
-    <button id="submitButton" type="submit">Create Recipe</button>
-</form>
+            <button type="submit" class="form-button">Create Recipe</button>
+        </form>
+        <div class="footer-link">
+            <a href="/recipes">Return to Recipes</a>
+        </div>
+    </div>
+</div>

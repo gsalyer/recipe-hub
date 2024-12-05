@@ -1,0 +1,48 @@
+{{!-- REQUIRED LOCALS INFORMATION (Format - attribute : name in locals)
+    Cookbook title : <this.cookbook.name>
+    Cookbook author: <this.cookbook.user.username>
+    Cookbook thumbnail : <this.cookbook.thumbnail>
+    Cookbook description : <this.cookbook.description>
+    Cookbook ID (hidden - used for del/view): <this.cookbok.id>
+    bookmark status : <>
+--}}
+
+{{! Card }}
+<div id="" class="card">
+  {{! Image }}
+  <img class="thumbnail" src="{{this.cookbook.thumbnail}}" alt="" />
+  {{! Card title & Author }}
+  <div class="text-container">
+    <div class="card-title">
+      <span class="cb-title">
+        {{this.cookbook.name}}
+      </span>
+      {{! Will navigate to user profile }}
+      <a href="#" class="cb-author">{{this.cookbook.user.username}}</a>
+    </div>
+    {{! Seperator Line }}
+    <div class="seperator"></div>
+    <div class="card-text">
+      {{this.cookbook.description}}
+    </div>
+  </div>
+  <div class="split-btn-container">
+    <div class="split-btn">
+      <button class="view-action" onclick=window.location.href='/cookbooks/{{this.cookbook.id}}'>View</button>
+      <button id="test" class="option-action">
+        {{createDynamicSVG "options" height="25" width="45" class="options-svg"}}
+        <div id="menu" class="popout-menu">
+          <span class="content">
+            <a class="option" href="">Bookmark</a>
+            <div class="seperator popout-seperator"></div>
+            <a class="option" href="">Edit</a>
+            <div class="seperator popout-seperator"></div>
+            <form action='/cookbooks/{{this.cookbook.id}}/delete' method="POST">
+              <a class="option" onclick="this.parentNode.submit()" type="submit">Delete</a>
+            </form> 
+          </span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,152 +1,98 @@
-//import { none, None } from "@sapphire/framework";
 import { AppDataSource } from "@config/data_source";
 import { Recipe } from "@entities/recipe_entity";
-import { Review } from "@entities/review_entity";
-// import { UserService } from "./user_services";
+import type { Review } from "@entities/review_entity";
+import type { RecipeCreateData } from "@interfaces/recipe_interface";
 import { Like } from "typeorm";
+import { getByID as getUserByID} from "./user_service";
+import { User } from "@entities/user_entity";
 
-//Handles Database Logic concerning a Recipe
-interface DynamicObject {
-  [index: string]: Function;
+const repository = AppDataSource.getRepository(Recipe);
+
+export function calculateAverageRating(reviews: Review[]): number {
+  let sum = 0;
+  for (const review of reviews) {
+    sum += review.starRating;
+  }
+  return Math.round((sum / reviews.length) * 100) / 100;
 }
 
-export const RecipeService: DynamicObject = {};
+export const getAll = async (): Promise<Recipe[]> => {
+  const recipes: Recipe[] = await repository.find();
 
-RecipeService.rank = async function (recipes: Recipe[]) {
-  //sort these based off of star rating (DESC order)
-  return recipes.sort((a, b) => {
-    return b.starRating - a.starRating;
+  return recipes;
+};
+
+export const getTop5Recipes = async (): Promise<Recipe[]> => {
+  const recipes : Recipe[] = await repository.find({
+    order: {
+      starRating : "DESC"
+    },
+    take: 5,
+  })
+  return recipes;
+}
+
+export const getByID = async (id: number): Promise<Recipe | null> => {
+  const recipe: Recipe | null = await repository.findOneBy({
+    id,
   });
+  if (recipe !== null) {
+    // TODO: We don't need to calculate this every time
+    //recipe.starRating = calculateAverageRating(recipe.reviews);
+  }
+
+  return recipe;
 };
 
-RecipeService.search = async function (
-  searchStr: string,
-  appendUserOption: boolean
-) {
-  let tokens = searchStr.split(" ");
-  // let tokens =  typeof(searchStr) === "string" ? searchStr.split(" ") :  console.log('Finding all');
-  let recipes: Recipe[] = [];
-  const recipeRepository = AppDataSource.getRepository(Recipe);
-
-  console.log(tokens);
-
-  //Search on each token
-  //THIS ALGORITHM MAY BE VULNERABLE TO SQL-INJECTION, BUT IT'LL DO FOR NOW!!
-  if (!appendUserOption) {
-    for (let token of tokens) {
-      let result: Recipe[] = await recipeRepository.find({
-        where: [
-          { name: Like(`%${token}%`) },
-          { ingredientList: Like(`%${token}%`) },
-          { instructions: Like(`%${token}%`) },
-        ],
-      });
-      recipes = recipes.concat(result);
+export const search = async (searchStr: string): Promise<Recipe[]> => {
+  console.log("Given searchstring: " + searchStr);
+  const recipes: Recipe[] = await repository.find({
+     where: {
+      name: Like(`%${searchStr}%`)
+    },
+     relations: {
+      user: true
+     }
     }
-  } else {
-    for (let token of tokens) {
-      let result: Recipe[] = await recipeRepository.find({
-        relations: {
-          user: true,
-        },
-        where: [
-          { name: Like(`%${token}%`) },
-          { ingredientList: Like(`%${token}%`) },
-          { instructions: Like(`%${token}%`) },
-        ],
-      });
-      recipes = recipes.concat(result);
-    }
-  }
-
-  //Remove duplicates
-  // go through each recipe
-  // if the recipeID doesn't exist in filtered
-  // add that recipe
-  // otherwise dont add that recipe
-
-  //console.log(recipes)
-
-  let filteredRecipes: Recipe[] = [];
-  for (let recipe of recipes) {
-    if (
-      !filteredRecipes.find((fRecipe) => {
-        return fRecipe.recipeID == recipe.recipeID;
-      })
-    ) {
-      filteredRecipes.push(recipe);
-    }
-  }
-
-  console.log(filteredRecipes);
-  return filteredRecipes;
+    // { ingredients: Like(`%${searchStr}%`) }, FIXME
+  );
+  console.log(recipes);
+  return recipes;
 };
 
-RecipeService.getRecipeUserData = async function (
-  searchStr: string,
-  isRanked: boolean
-) {
-  //grab the recipes
-  //grab the users for each recipe
-  //join the two tables together
-  //return an array of RecipeUserData
+export const create = async (data: RecipeCreateData, userid : number): Promise<Recipe> => {
+  let recipe: Recipe = repository.create(data);
+  recipe.date = new Date(); //always hardcoded as Date.now()
+  recipe.starRating = 0; //always 0
+  //RecipeCreateData doesn't have user information, but session does.
+  //For now we hardcode the ID, but we still need to grab the User Entity.
+  //FIXME: grab userID from session.
 
-  //find a way to use search and rank in here
-  // let recipeUserData : Recipe[] = await AppDataSource.getRepository(Recipe)
-  // .find({
-  //   relations : {
-  //     user : true
-  //   }
-  // })
+  await getUserByID(userid).then((value) => {
+    if(value instanceof User){
+      recipe.user = value;
+    }
+    else{
+      //error couldn't find user
+      console.log("Couldn't find the user");
+    }
+  }) //the userID should be fetched from the session
+  // console.log()
+  console.log(recipe);
+  recipe = await repository.save(recipe);
 
-  let recipeUserData: Recipe[] = await RecipeService.search(searchStr, true); //append user data
-
-  for (let recipe of recipeUserData) {
-    console.log(recipe.user);
-  }
-
-  if (isRanked) {
-    recipeUserData = await RecipeService.rank(recipeUserData);
-  }
-
-  //truncate sensitive details
-  for (let entity of recipeUserData) {
-    entity.starRating = Math.round(entity.starRating * 100) / 100;
-    entity.user.password = "";
-    entity.user.email = "";
-  }
-  // console.log(recipes);
-  return recipeUserData;
+  console.log(`Recipe has been saved with id: ${recipe.id}`);
+  return recipe;
 };
 
-RecipeService.recalculateRating = async function (rid: number) {
-  //grab all reviews referencing the recipe of this rid
-  const recipeRepository = AppDataSource.getRepository(Recipe);
-  const referencedRecipe = await recipeRepository.findOne({
-    where: { recipeID: rid },
-  });
-
-  if (!referencedRecipe) {
-    console.log(`[recalculateRating()] Recipe with ID ${rid} doesn't exist`);
+export const deleteRecipe = async (id: number): Promise<boolean> => {
+  const result = await repository.delete(id);
+  if (result.affected === 0){
     return false;
   }
-
-  const reviewArray: Review[] = await AppDataSource.getRepository(Review).find({
-    where: { recipe: referencedRecipe },
-  });
-
-  //calculate average
-  let average: number = 0;
-  for (let review of reviewArray) {
-    average += review.starRating;
-  }
-  average = average / reviewArray.length;
-  average = Math.round(average * 100) / 100;
-
-  referencedRecipe.starRating = average;
-
-  //update recipe's star rating
-  recipeRepository.save(referencedRecipe);
-  console.log(`Recalculated star rating for Recipe ${rid}`);
   return true;
-};
+}
+
+export const updateRecipe = async (recipe : Recipe) : Promise<Recipe> => {
+  return await repository.save(recipe);
+}

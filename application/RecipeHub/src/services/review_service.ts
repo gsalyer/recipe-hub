@@ -1,42 +1,39 @@
 import { AppDataSource } from "@config/data_source";
-import { Review } from "@entities/review_entity";
 import { Recipe } from "@entities/recipe_entity";
+import { Review } from "@entities/review_entity";
+import { User } from "@entities/user_entity";
+import type { ReviewCreateData } from "@interfaces/review_interface";
 
-interface DynamicObject {
-  [index: string]: Function;
-}
+const recipeRepository = AppDataSource.getRepository(Recipe);
+const reviewRepository = AppDataSource.getRepository(Review);
+const userRepository = AppDataSource.getRepository(User);
 
-export const ReviewService: DynamicObject = {};
+export const create = async (
+  data: ReviewCreateData,
+): Promise<Review | null> => {
+  const { recipeId, userId } = data;
 
-ReviewService.addReview = async (rid: number, starRating0: number) => {
-  //insert into the review table a new review
-  //with a sample comment, comment date, given star rating, and fk_rid
-
-  //make sure rid is valid
-  const recipe = await AppDataSource.getRepository(Recipe).findOne({
-    where: { recipeID: rid },
-  });
-
-  if (!recipe) {
-    console.log(`[addReview()] RECIPE WITH ID: ${rid} CANNOT BE FOUND`);
-    return false;
+  const recipeFromId = await recipeRepository.findOneBy({ id: recipeId });
+  const userFromId = await userRepository.findOneBy({ id: userId });
+  if (recipeFromId === null || userFromId === null) {
+    return null;
   }
 
-  //prep the insert folks
-  const reviewRepository = AppDataSource.getRepository(Review);
+  const review: Review = reviewRepository.create(data);
+  review.date = new Date();
+  review.recipe = recipeFromId;
+  review.user = userFromId;
 
-  const newReview: Review = new Review();
+  await reviewRepository.save(review);
 
-  newReview.comment = "hi mom";
-  newReview.commentDate = new Date();
-  newReview.starRating = starRating0;
-  newReview.recipe = recipe;
-
-  console.log(newReview);
-
-  await reviewRepository.save(newReview);
-
-  console.log(`[addReview()] Review has been saved`);
-
-  return true;
+  return review;
 };
+
+export const getReviewsFromRecipe = async (recipeEntity : Recipe): Promise<Review[]> => {
+  const reviews = await reviewRepository.find({
+    where: {
+      recipe: recipeEntity
+    }
+  })
+  return reviews;
+}

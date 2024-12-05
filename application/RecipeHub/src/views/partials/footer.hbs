@@ -1,25 +1,18 @@
-<style>
-    footer {
-        background-color: rgb(208, 166, 164);
-    }
-</style>
-<footer>
-    
-    <div style="align-items: left;">
-        <ul>
-            <li>
-                <a href=/>Home page</a>
-            </li>
-            <li>
-                <a href=/about>About Us</a>
-            </li>
-            <li>
-                <a href=/terms>Terms and Conditions</a>
-            </li>
-        </ul>
+<div class="footer-container">
+    <footer class="footer">
+    <div class="link-container">
+        <a class="link" href="/">Home</a>
+        {{#if isLogged}}
+            <a class="link" href="/logout">Logout</a>
+        {{else}}
+            <a class="link" href="/login">Login</a>
+            <a class="link" href="/register">Register</a>
+        {{/if}}
+        <a class="link" href="/about">About</a>
     </div>
-     <div style="text-align: center;">
-        <div><span>&copy; 2024 RecipeHub. All Rights Reserved</span></div>
-        <div><span>"Making cooking easier and tastier" - Team Phyve</span></div>
-    </div>
-</footer>
+        <div class="footer-text" >
+            <div><span>&copy; 2024 RecipeHub. All Rights Reserved</span></div>
+            <div><span>"Making cooking easier and tastier" - Team Phyve</span></div>
+        </div>
+    </footer>
+</div>

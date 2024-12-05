@@ -1,165 +1,64 @@
-<main>
-  <style>
-    /* General styling */
-    body {
-  background-image: url('/images/foodbck2.jpg');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  background-blend-mode: overlay;
-  background-color: rgba(255, 255, 255, 0.295);
-}
 
 
-    /* Hero and Featured Recipes container */
-    .hero-featured-container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px;
-      gap: 20px;
-    }
 
-    /* Hero Slider styling */
-    .hero-slider {
-      flex: 2;
-      position: relative;
-      height: 300px;
-      background-image: url('/images/food.jpg'); 
-      background-size: cover;
-      background-position: center;
-      border-radius: 8px;
-      overflow: hidden;
-      color: white;
-    }
+  {{!-- <!-- Hero and Featured Recipes Section -->
+  <div class="hero-featured-container"> --}}
 
-    .hero-slider .text {
-      position: absolute;
-      bottom: 20px;
-      left: 20px;
-      font-size: 24px;
-      background-color: rgba(0, 0, 0, 0.5);
-      padding: 10px 20px;
-      border-radius: 5px;
-    }
-
-    /* Featured Recipes styling */
-    .featured-recipes {
-      flex: 1;
-      background-color: #85d7ff;
-      border-radius: 8px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-      padding: 20px;
-      text-align: center;
-    }
-
-    .featured-recipes h3 {
-      font-size: 20px;
-      margin-bottom: 10px;
-      color: #333;
-    }
-
-    .featured-recipes .recipe-btn {
-      display: block;
-      background-color: #58b7e7;
-      color: #fff;
-      padding: 10px;
-      margin: 5px 0;
-      border-radius: 5px;
-      text-decoration: none;
-      font-size: 18px;
-    }
-
-    /* Recipe Categories styling */
-    .recipe-categories {
-      display: flex;
-      gap: 10px;
-      padding: 20px;
-      justify-content: center;
-      text-align: center;
-    }
-
-    .recipe-category {
-      width: 150px;
-      position: relative;
-      overflow: hidden;
-      border-radius: 5px;
-    }
-
-    .recipe-category img {
-      width: 100%;
-      height: 100%;
-      border-radius: 5px;
-      object-fit: cover;
-      transition: transform 0.3s ease;
-    }
-
-    .recipe-category img:hover {
-      transform: scale(1.05);
-    }
-
-    .recipe-category .label {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background-color: rgba(0, 0, 0, 0.6);
-      color: white;
-      padding: 5px;
-      font-size: 16px;
-    }
-
-    /* Summary Section styling */
-    .summary-section {
-      margin: 20px;
-      padding: 20px;
-      background-color: #85d7ff;
-      border-radius: 8px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-      text-align: center;
-      font-size: 18px;
-      color: #333;
-    }
-  </style>
-
-  <!-- Hero and Featured Recipes Section -->
-  <div class="hero-featured-container">
     <!-- Hero Slider -->
     <div class="hero-slider">
-      <div class="text">News about food right here!</div>
+      <div class="text-container"><span class="text">Collaborate, Share, and Manage Recipes</span></div>
     </div>
 
-    <!-- Featured Recipes Section -->
-    <div class="featured-recipes">
-      <h3>Featured Recipes</h3>
-      <a href="/error" class="recipe-btn">Pepperoni Pizza</a>
-      <a href="/error" class="recipe-btn">Tacos al Pastor</a>
-      <a href="/error" class="recipe-btn">Pasta Alfredo</a>
-    </div>
-  </div>
 
   <!-- Recipe Categories Section -->
+<h2 class="carousel-header">Categories</h2>
   <div class="recipe-categories">
-    <div class="recipe-category">
+    <div class="recipe-category" onclick="window.location.href = '/recipes/search?q=Pizza'";>
       <img src="/images/pizza.jpg" alt="Pizza">
       <div class="label">Pizza</div>
     </div>
-    <div class="recipe-category">
+    <div class="recipe-category" onclick="window.location.href = '/recipes/search?q=Pasta'">
       <img src="/images/pasta.jpg" alt="Pasta">
       <div class="label">Pasta</div>
     </div>
-    <div class="recipe-category">
+    <div class="recipe-category" onclick="window.location.href = '/recipes/search?q=Burger'">
       <img src="/images/burger.jpg" alt="Burgers">
       <div class="label">Burgers</div>
     </div>
-    <div class="recipe-category">
+    <div class="recipe-category" onclick="window.location.href = '/recipes/search?q=American'">
       <img src="/images/american.jpg" alt="American">
       <div class="label">American</div>
     </div>
+     <div class="recipe-category" onclick="window.location.href = '/recipes/search?q=Chinese'">
+      <img src="/images/chinesefood.jpg" alt="American">
+      <div class="label">Chinese</div>
+    </div>
   </div>
 
-  <!-- Summary Section -->
-  <div class="summary-section">
-    Summary of Information and update about the website
+    <!-- Recipe Featured Section -->
+<h2 class="carousel-header">Featured Recipes</h2>
+<div class="recipe-categories">
+  <div class="recipe-category" onclick="window.location.href = '/recipes/{{recipes.[0].id}}'">
+    <img src="{{recipes.[0].thumbnail}}" alt="Pizza">
+    <div class="label">{{recipes.[0].name}}</div>
   </div>
-</main>
+  <div class="recipe-category" onclick="window.location.href = '/recipes/{{recipes.[1].id}}'">
+    <img src="{{recipes.[1].thumbnail}}" alt="Pasta">
+    <div class="label">{{recipes.[1].name}}</div>
+  </div>
+  <div class="recipe-category" onclick="window.location.href = '/recipes/{{recipes.[2].id}}'">
+    <img src="{{recipes.[2].thumbnail}}" alt="Burgers">
+    <div class="label">{{recipes.[2].name}}</div>
+  </div>
+  <div class="recipe-category" onclick="window.location.href = '/recipes/{{recipes.[3].id}}'">
+    <img src="{{recipes.[3].thumbnail}}" alt="American">
+    <div class="label">{{recipes.[3].name}}</div>
+  </div>
+   <div class="recipe-category" onclick="window.location.href = '/recipes/{{recipes.[4].id}}'">
+      <img src="{{recipes.[4].thumbnail}}" alt="American">
+      <div class="label">{{recipes.[4].name}}</div>
+    </div>
+</div>
+
+
+

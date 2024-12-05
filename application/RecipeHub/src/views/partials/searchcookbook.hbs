@@ -1,0 +1,13 @@
+<div class="recipe-card-container" onclick="window.location.href = '/cookbooks/{{this.id}}'">
+
+    <div class="card-thumbnail">
+        <img src="{{this.thumbnail}}" alt="Thumbnail Not Available">
+    </div>
+
+    <div class="card-description">
+        <div class="card-title">Cookbook: {{this.name}}</div>
+        <div class="card-username">By: {{this.user.username}}</div>
+        <div class="card-cb-desc">{{this.description}}</div>
+    </div>
+
+</div>
