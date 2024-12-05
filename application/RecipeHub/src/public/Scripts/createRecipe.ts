@@ -18,12 +18,12 @@ document.addEventListener("DOMContentLoaded", () => {
      * @param container - The container element where the new input field will be appended
      * @param placeholder - The placeholder text for the input field
      */
-    function addInputField(container: HTMLElement, placeholder: string): void {
+    function addInputField(container: HTMLElement, placeholder: string, fieldname: string): void {
         const newInputField = document.createElement("div");
         newInputField.classList.add("dynamic-input");
 
         newInputField.innerHTML = `
-            <input type="text" class="form-input" placeholder="${placeholder}" />
+            <input type="text" class="form-input" name="${fieldname}" placeholder="${placeholder}" />
             <button type="button" class="remove-btn">Remove</button>
         `;
 
@@ -39,21 +39,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Add Ingredient
     addIngredientButton.addEventListener("click", () => {
-        addInputField(ingredientsContainer, "E.g., 1 cup of sugar");
+        addInputField(ingredientsContainer, "E.g., 1 cup of sugar", "ingredients[]");
     });
 
     // Add Instruction
     addInstructionButton.addEventListener("click", () => {
-        addInputField(instructionsContainer, "E.g., Preheat oven to 350°F");
+        addInputField(instructionsContainer, "E.g., Preheat oven to 350°F", "instructions[]");
     });
 
     // Add Tag
     addTagButton.addEventListener("click", () => {
-        addInputField(tagsContainer, "E.g., dessert, easy, family");
+        addInputField(tagsContainer, "E.g., dessert, easy, family", "tags[]");
     });
 
     // Add Contributor
     addContributorButton.addEventListener("click", () => {
-        addInputField(contributorsContainer, "E.g., Grandma, John Doe");
+        addInputField(contributorsContainer, "E.g., Grandma, John Doe", "contributors[]");
     });
 });
