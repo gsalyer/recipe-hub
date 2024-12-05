@@ -1,42 +1,40 @@
-<main>
-  <div class="centered-form">
-    <div class="form-container">
-      <h2 class="form-title">Welcome</h2>
-      <form
-        action="/user/login"
-        method="POST"
-        enctype="application/x-www-form-urlencoded"
-      >
-        <label for="username" class="form-label">Username or Email</label>
-        <input
-          type="text"
-          class="form-input"
-          id="username"
-          name="username"
-          placeholder="email@provider.com"
-          required
-        />
+<div class="centered-form">
+  <div class="form-container">
+    <h2 class="form-title">Welcome</h2>
+    <form
+      action="/user/login"
+      method="POST"
+      enctype="application/x-www-form-urlencoded"
+    >
+      <label for="username" class="form-label">Username or Email</label>
+      <input
+        type="text"
+        class="form-input"
+        id="username"
+        name="username"
+        placeholder="email@provider.com"
+        required
+      />
 
-        <div class="split-label">
-          <label for="password" class="form-label">
-          Password
-          </label>
-          <a href="/error" class="forgot-password">Forgot password?</a>
-        </div>
-        
-        <input
-          type="password"
-          class="form-input"
-          id="password"
-          name="password"
-          placeholder="very sneaky password..."
-          required
-        />
+      <div class="split-label">
+        <label for="password" class="form-label">
+        Password
+        </label>
+        <a href="/error" class="forgot-password">Forgot password?</a>
+      </div>
+      
+      <input
+        type="password"
+        class="form-input"
+        id="password"
+        name="password"
+        placeholder="very sneaky password..."
+        required
+      />
 
-        <input type="submit" class="form-button" value="Sign in" />
-      </form>
+      <input type="submit" class="form-button" value="Sign in" />
+    </form>
 
-        <a href="/registration" class="forgot-password" style="padding-top: 0.2rem;">Create an Account</a> 
-    </div>
+      <a href="/registration" class="forgot-password" style="padding-top: 0.2rem;">Create an Account</a> 
   </div>
-</main>
+</div>
