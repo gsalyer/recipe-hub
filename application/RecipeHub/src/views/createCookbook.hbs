@@ -3,9 +3,9 @@
 <div id="createCookbookForm" class="centered-form">
     <div class="form-container">
         <h2 class="form-title">Cookbook Creation</h2>
-        <form method="POST" action="/create-cookbook" enctype="multipart/form-data">
+        <form method="POST" action="/cookbooks/create"enctype="multipart/form-data">
             <label for="title" class="form-label">Title</label>
-            <input type="text" id="title" name="title" class="form-input" placeholder="E.g., Family Favorites">
+            <input type="text" id="title" name="name" class="form-input" placeholder="E.g., Family Favorites">
 
             <label for="description" class="form-label">Description</label>
             <input type="text" id="description" name="description" class="form-input" placeholder="E.g., A collection of our family’s most loved recipes.">
@@ -20,7 +20,7 @@
             <button type="button" id="add-contributor-btn" class="form-button">Add Contributor</button>
 
             <label for="isPrivate" class="form-label">Private?</label>
-            <input type="checkbox" id="isPrivate" name="isPrivate">
+            <input type="checkbox" id="isPrivate" name="private">
 
             <label for="thumbnail" class="form-label">Upload Thumbnail</label>
             <input type="file" id="thumbnail" name="thumbnail" class="form-input" accept="image/*">
@@ -28,7 +28,7 @@
             <button type="submit" class="form-button">Create Cookbook</button>
         </form>
         <div class="footer-link">
-            <a href="/cookbooks">Return to Cookbooks</a>
+            <a href="/mycookbooks">Return to Cookbooks</a>
         </div>
     </div>
 </div>

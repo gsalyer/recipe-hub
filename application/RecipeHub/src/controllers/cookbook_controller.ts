@@ -1,9 +1,10 @@
-import type { Cookbook } from "@entities/cookbook_entity";
+import { Cookbook } from "@entities/cookbook_entity";
 import type { User } from "@entities/user_entity";
 import type {
   CookbookAllData,
   CookbookCreateData,
 } from "@interfaces/cookbook_interface";
+import { UserData } from "@interfaces/user_interface";
 
 import * as CookbookService from "@services/cookbook_service";
 import * as UserService from "@services/user_service";
@@ -19,15 +20,38 @@ export const createCookbook = async (
   console.log("Creating a cookbook");
   const data: CookbookCreateData = req.body as CookbookCreateData;
 
+  if(req.body.private === "on"){
+    data.private = true;
+  }else{
+    data.private = false;
+  }
+  //Get the userID from the req.session.userID
+  const user: UserData = await UserService.getByID(2);
+
+
+  data.user = user;
+
   try {
     if (req.file !== undefined) {
       const {file : {path},} = req;
       data.thumbnail = path;
-      data.thumbnail = data.thumbnail.replace("src\\public\\","");
+      data.thumbnail = data.thumbnail.replace("src\\public\\","\\");
     }
     const cookbook = await CookbookService.create(data);
 
-    res.sendStatus(HTTP_CONST.HTTP_STATUS_CREATED);
+    const contributors = req.body.contributors;
+
+    
+
+    for(const i of contributors){
+      let username = await UserService.getByUsername(i);
+      await CookbookService.addCollaborator(username,cookbook);
+
+    }
+
+    
+
+    
     res.redirect("/myCookbooks");
   } catch (err) {
     next(err);
