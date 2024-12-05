@@ -21,9 +21,9 @@ export const createCookbook = async (
   const data: CookbookCreateData = req.body as CookbookCreateData;
 
   if(req.body.private === "on"){
-    data.private = true;
-  }else{
     data.private = false;
+  }else{
+    data.private = true;
   }
   //Get the userID from the req.session.userID
   const user: UserData = await UserService.getByID(req.session.userId);
