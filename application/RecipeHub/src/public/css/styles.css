@@ -773,6 +773,23 @@ to {opacity: 1;}
     color: black;
 }
 
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    row-gap: 20px;
+}
+
+.about-name {
+    font-size: 30px;
+    margin: 10px;
+    color: #000;
+}
+
+.about-description {
+    color: black;
+}
+
 @keyframes fadeOut {
     0% {opacity: 1;}
     100% {opacity: 0;}
