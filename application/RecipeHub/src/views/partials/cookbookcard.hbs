@@ -1,13 +1,10 @@
 {{!-- REQUIRED LOCALS INFORMATION (Format - attribute : name in locals)
-    Cookbook title : <name>
-    Cookbook author: <user.username>
-    Cookbook thumbnail : <thumbnail>
-    Cookbook description : <description>
-    Cookbook ID (hidden - used for del/view): <id>
+    Cookbook title : <this.cookbook.name>
+    Cookbook author: <this.cookbook.user.username>
+    Cookbook thumbnail : <this.cookbook.thumbnail>
+    Cookbook description : <this.cookbook.description>
+    Cookbook ID (hidden - used for del/view): <this.cookbok.id>
     bookmark status : <>
-
-    TODO: Once items are in the locals, names need to be modified so handlebars will grab info
-    TODO: Change bookmark button text based on bookmarked status
 --}}
 
 {{! Card }}
@@ -41,12 +38,11 @@
             <a class="option" href="">Edit</a>
             <div class="seperator popout-seperator"></div>
             <form action="/{{this.cookbook.id}}" method="DELETE">
-              <button class="option" style="color: red;" type="submit">Delete</button>
+              <a class="option" onclick="this.parentNode.submit()" type="submit">Delete</a>
             </form> 
           </span>
         </div>
       </button>
     </div>
   </div>
-  {{! Card Button }}
 </div>
