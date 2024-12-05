@@ -63,7 +63,6 @@ export const getRecipeByID = async (
     if (recipe === null) {
       throw new HttpError(HTTP_CONST.HTTP_STATUS_NOT_FOUND);
     }
-
     console.log(recipe);
     const instructions: Instruction[] = await InstructionService.getInstructionsFromRecipe(recipe);
     console.log(instructions);
@@ -74,15 +73,14 @@ export const getRecipeByID = async (
     const reviews: Review[] = await ReviewService.getReviewsFromRecipe(recipe);
     console.log(reviews);
 
-
-    res.locals.recipe = recipe;
-    res.locals.instructions = instructions;
-    res.locals.ingredients = ingredients;
-    res.locals.tags = tags;
-    res.locals.reviews = reviews;
-    console.log(res.locals);
-
-    res.send(res.locals);
+    res.render("recipe", {
+      recipe,
+      instructions,
+      ingredients,
+      tags,
+      reviews,
+      css: ["styles.css"], // Include specific CSS for the recipe page
+    });
   } catch (err) {
     next(err);
   }

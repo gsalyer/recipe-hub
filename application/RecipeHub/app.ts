@@ -22,6 +22,10 @@ import session from "express-session";
 import { constants as HTTP_CONST } from "http2";
 import path from "path";
 import "reflect-metadata";
+import { configDotenv } from "dotenv";
+import { addUserToLocals } from "@middleware/username";
+
+configDotenv();
 
 configDotenv();
 
@@ -71,6 +75,7 @@ app.use(
   }),
 );
 
+app.use(addUserToLocals);
 app.use(expressStatic(path.join(__dirname, "/src/public")));
 app.use(json());
 app.use(urlencoded({ extended: false }));
