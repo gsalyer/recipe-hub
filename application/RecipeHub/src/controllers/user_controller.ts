@@ -93,6 +93,7 @@ export const loginUser = async (
       // );
 
       console.log("User could not be found");
+
       res.redirect('/login');
       return;
     }
