@@ -198,11 +198,16 @@ export const getRecipesFromCookbook = async (
     const recipes = await CookbookService.getRecipesByCookbook(+id);
     const users = await CookbookService.collaborators(+id)
 
+    const cookbook = await CookbookService.getByID(+id);
+
     res.locals.rtc = recipes;
     res.locals.users = users;
-   
+    res.locals.rtc.cookbook = cookbook;
 
-    res.status(HTTP_CONST.HTTP_STATUS_OK).send(res.locals.rtc);
+    console.log(res.locals.rtc)
+
+    //redirect viewRecipesInCookbook page
+    res.status(HTTP_CONST.HTTP_STATUS_OK).send(res.locals.rtc.cookbook);
   } catch (err) {
     next(err);
   }
