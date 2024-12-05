@@ -22,12 +22,9 @@ import session from "express-session";
 import { constants as HTTP_CONST } from "http2";
 import path from "path";
 import "reflect-metadata";
-import { configDotenv } from "dotenv";
 import { addUserToLocals } from "@middleware/username";
 
-configDotenv();
-
-configDotenv();
+configDotenv({override: true});
 
 if (
   process.env.HOST === undefined ||

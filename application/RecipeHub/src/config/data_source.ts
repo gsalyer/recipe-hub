@@ -17,7 +17,7 @@ import { configDotenv } from "dotenv";
 import { DataSource } from "typeorm";
 
 
-configDotenv();
+configDotenv({override: true});
 
 export const AppDataSource = new DataSource({
   type: "mysql",
