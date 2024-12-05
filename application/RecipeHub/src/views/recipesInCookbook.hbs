@@ -1,197 +1,82 @@
-<style>
+{{!-- REQUIRED LOCALS INFORMATION (Format - attribute : name in locals) 
+    All cookbooks : <>
+--}}
+
+<script>
+function isVisible() {
+    //Will check whether large new-card is visible
+    var rect = window.document.getElementById('newbtn').getBoundingClientRect();
+    var vheight = Math.max(document.documentElement.clientHeight, window.innerHeight);
+    if (!(rect.bottom < 0 || rect.top - vheight >= 0)) {
+        return true;
+    } else {
+        return false;
+    }
+}
 
 
-        body{
-            background-color:  #4c95bd;
+ window.document.addEventListener("DOMContentLoaded", (e) => {
+    var button = window.document.getElementById('scroll-vis');
+
+    if (!isVisible()) {
+        button.style.visibility = "visible";
+    } else {
+        button.style.visibility = "hidden";        
+    }
+
+    window.document.addEventListener('scroll', (e) => {
+        if (!isVisible()) {
+        button.style.visibility = "visible";
+        } else {
+            button.style.visibility = "hidden";        
         }
-   
-        .recipeCB-page{
-            background-color:  #4b96bd;
-            height: auto;
-        }
-        .cookbook-title{
-            display: flex;
-            align-items: center;
-            margin-left: 20px;
-           
-        }
-       
-        .recipe-wrapper{
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            padding: 20px;
-            row-gap: 20px;
-            column-gap: 20px;
-           
-        }
+    })
+ }) 
+</script>
 
-
-        .recipe-container{
-            border-radius: 20px;
-            background-color: #58B7E7;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            height: 350px;
-            box-shadow: box-shadow 0.3s ease;
-           
-
-
-        }
-        .recipe-container:hover{
-            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
-            cursor: pointer;
-        }
-        .image-info{
-            display: grid;  
-        }
-
-
-        .recipe-info{
-            padding: 20px;
-
-
-        }
-
-
-        .recipe-image{
-            padding: 20px;
-            padding-bottom: 0;
-       
-        }
-
-
-        .image-recipe{
-            border-radius: 10px;
-            height: 200px;
-            width: 300px;
-        }
-
-
-        .recipe-nutrition{
-            position: relative;
-            display: flex;
-            justify-content: left;
-            align-items: leftr;
-            flex-direction: column;
-            overflow: hidden;
-            margin-left: 10px;
-            column-gap: 0;
-        }
-
-        
-
-
-        .recipe-button{
-            border: dashed black 3px;
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 350px;
-            box-shadow: box-shadow 0.3s ease;
-        }
-
-
-        .recipe-button:hover{
-            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
-            cursor: pointer;
-
-
-        }
-
-
-        .description{
-            font: 30px;
-            font-weight: bold;
-       
-        }
-
-        .nutrition-button{
-            background-color: #58B7E7 ;
-            border-radius: 20px;
-            font-weight: bold;
-            position: relative;
-            z-index: 2;
-        }
-        
-
-        .background-text{
-            color: rbg(255,255,255,0.5);
-            text-align: center;
-            position: absolute;
-        }
-
-
-    </style>
-
-    
-   
-
-<div class="recipeCB-page">
-        <div class="cookbook-title">
-            <h1>Book of Enchiladas Verdes Recipes</h1>
-        </div>
-
-
-        <div class="recipe-wrapper">
-            <div class="recipe-container" onclick="window.location.href = '/recipe'">
-                <div class="recipe-info">
-                    <h2>Enchiladas Verdes</h2>
-                    <p>by Mariano Hurtado</p>
-                    <br>
-                    <p class="description">Description: Enchiladas Verdes are a classic Mexican dish with shredded chicked wrapped in warm corn tortillas in enchilada sauce made with tomatillos, serranos chiles and more.</p>
-                </div>
-                <div class="image-info">
-                    <div class="recipe-image">
-                        <img src="./images/enchiladasverdes.jpg" alt="placeholder" height="200px" width="300px" class="image-recipe">
-                    </div>
-                   <div class="recipe-nutrition">
-                     <p class="description" >Nutrition: Total Fat: 9g, Saturated Fat 1.5g, Total Carbohydrates: 53g, Sugars: 5g, Protein 15g</p>
-
-                   </div>
-                </div>
-                </div>
-
-
-                <div class="recipe-container" onclick="window.location.href = '/recipe'">
-                    <div class="recipe-info">
-                        <h2>Enchiladas Verdes</h2>
-                        <p>by Mariano Hurtado</p>
-                        <br>
-                        <br>
-                        <p class="description" >Description: Enchiladas Verdes are a classic Mexican dish with shredded chicked wrapped in warm corn tortillas in enchilada sauce made with tomatillos, serranos chiles and more.</p>
-                    </div>
-                    <div class="image-info">
-                        <div class="recipe-image">
-                            <img src="./images/enchiladasverdes.jpg" alt="placeholder" class="image-recipe">
-                        </div>
-                       <div class="recipe-nutrition">
-                        <p class="description" >Nutrition: Total Fat: 9g, Saturated Fat 1.5g, Total Carbohydrates: 53g, Sugars: 5g, Protein 15g</p>
-                       </div>
-                    </div>
-                    </div>
-
-
-                    <div class="recipe-container" onclick="window.location.href = '/recipe'">
-                        <div class="recipe-info">
-                            <h2>Enchiladas Verdes</h2>
-                            <p>by Mariano Hurtado</p>
-                            <br>
-                            <p class="description" >Description: Enchiladas Verdes are a classic Mexican dish with shredded chicked wrapped in warm corn tortillas in enchilada sauce made with tomatillos, serranos chiles and more.</p>
-                        </div>
-                        <div class="image-info">
-                            <div class="recipe-image">
-                                <img src="./images/enchiladasverdes.jpg" alt="placeholder"  class="image-recipe">
-                            </div>
-                           <div class="recipe-nutrition">
-                            <p class="description" >Nutrition:Total Fat: 9g, Saturated Fat 1.5g, Total Carbohydrates: 53g, Sugars: 5g, Protein 15g</p>
-                            
-                           </div>
-
-                        </div>
-                    </div>
-                    <div class="recipe-button" onclick="window.location.href = '/createRecipe'">
-                        <h1>+ Make a New Recipe...</h1>
-                    </div>                  
-        </div>
+{{!-- TODO: Once cookbooks in locals convert to a for handle helper --}}
+{{!-- TODO: Create space for make new button when card button not visible --}}
+{{!-- TODO: Create my cookbook controls container (1row grid) --}}
+<main>
+    {{!-- Title div --}}
+    <div class="page-title">
+        <h5 class="title-text">{{this.rtc.cookbook.name}}</h5>
     </div>
+    {{!-- My Cookbooks Controls container --}}
+    <div class="cookbook-controls">
+        <form action="/createRecipe/cookbook_id={{this.rtc.cookbook.id}}" method="GET">
+            <button id="scroll-vis" class="newcb-button" type="submit">+ New Recipe</button>
+        </form>  
+    </div>
+    {{!-- Card container --}}
+    <div class="card-container">
+        {{!-- Card --}}
+        {{#each this.rtc}}
+            {{>recipecard}}
+        {{/each}}
+        <form id="newbtn" class="new-card" method="GET" action="/createRecipe/cookbook_id={{this.rtc.cookbook.id}}">
+            <button type="submit" class="new-card">
+            <svg width="350" height="405">
+                <rect x="0" y="0" width="350" height="405" 
+                    fill="none" 
+                    stroke="black" 
+                    stroke-width="4" 
+                    stroke-dasharray="6, 6" />
+                {{!-- Vert line --}}
+                <line x1="80" y1="177" x2="80" y2="227" 
+                    stroke="black" stroke-width="2" />
+                {{!-- Hor line --}}
+                <line x1="55" y1="202" x2="105" y2="202" 
+                    stroke="black" stroke-width="2" />
+                <text x="195" y="202" 
+                    font-size="16" 
+                    text-anchor="middle" 
+                    dominant-baseline="middle">
+                    New Recipe
+                </text>
+        </svg>
+        </button>
+        </form> 
+    </div>
+</main>
+
