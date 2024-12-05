@@ -273,6 +273,7 @@ export const createRecipe = async (
     //TODO: below route doesn't exist yet
     //res.redirect("/recipe/" + recipe.id);
   } catch (err) {
+    res.locals.message = "An error has occured";
     next(err);
   }
 };
