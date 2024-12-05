@@ -96,29 +96,25 @@ export const deleteCookbook = async (
 
     //We will get the user from sessions and cookbook Id from the front end
 
-    const userID = 1;
-    const cookbookID = 7;
+    
+    const {
+      params: { id },
+    } = req;
 
     //Checking if the user has permission to delete the cookbook
-    const isOwner = await CookbookService.cookbookOwner(userID, cookbookID);
+    const isOwner = await CookbookService.cookbookOwner(req.session.userId, +id);
 
     console.log(isOwner);
 
     if (!isOwner) {
-      console.log("User doesnt have permission to delete");
-      res
-        .sendStatus(HTTP_CONST.HTTP_STATUS_NOT_ACCEPTABLE)
-        .send("Permission Denied");
         next();
     }
 
-    await CookbookService.deleteCookbook(cookbookID);
+    await CookbookService.deleteCookbook(+id);
 
     console.log("cookbook deleted");
 
-    res
-      .sendStatus(HTTP_CONST.HTTP_STATUS_OK)
-      .send("Succesfully removed cookbook");
+    res.redirect("/mycookbooks")
   } catch (err) {
     next(err);
   }
