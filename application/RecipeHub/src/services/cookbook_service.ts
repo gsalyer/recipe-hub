@@ -114,7 +114,7 @@ export const getRecipesByCookbook = async (
   try {
     const recipeFromCookbook: RecipeToCookbook[] = await recipeToCookbook.find({
       where: { cookbook: { id: cookbookID } },
-      relations: ["recipe"],
+      relations: ["recipe", "recipe.user"],
     });
 
     console.log("Succesfully fetched the recipes");

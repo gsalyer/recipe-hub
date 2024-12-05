@@ -28,7 +28,7 @@ export const createCookbook = async (
     const cookbook = await CookbookService.create(data);
 
     res.sendStatus(HTTP_CONST.HTTP_STATUS_CREATED);
-    res.redirect("/cookbooks/" + cookbook.id);
+    res.redirect("/myCookbooks");
   } catch (err) {
     next(err);
   }
@@ -46,8 +46,6 @@ export const getCookbooksByUser = async (
     //const userID = req.session.userId;
 
     const userID = 1;
-
-    
 
 
     const myCookbooks = await CookbookService.getByUser(userID as number);
@@ -174,10 +172,11 @@ export const getRecipesFromCookbook = async (
     const recipes = await CookbookService.getRecipesByCookbook(+id);
     const users = await CookbookService.collaborators(+id)
 
-    res.locals.recipes = recipes;
+    res.locals.rtc = recipes;
     res.locals.users = users;
+   
 
-    res.status(HTTP_CONST.HTTP_STATUS_OK).send(res.locals.recipes);
+    res.status(HTTP_CONST.HTTP_STATUS_OK).send(res.locals.rtc);
   } catch (err) {
     next(err);
   }
