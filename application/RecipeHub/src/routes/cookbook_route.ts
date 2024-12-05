@@ -37,9 +37,9 @@ router.get("/public",CookbookController.getallPublicCookbooks);
 
 router.get("/:id(\\d+)", CookbookController.getRecipesFromCookbook);
 
-router.post("/create", upload.single("thumbnail"), CookbookController.createCookbook,);
+router.post("/create", upload.single("thumbnail"), CookbookController.createCookbook);
 
-router.post("/delete", CookbookController.deleteCookbook);
+router.post("/:id(\\d+)/delete", CookbookController.deleteCookbook);
 
 
 router.post("/remove", CookbookController.removeExistingRecipe);

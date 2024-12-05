@@ -28,7 +28,7 @@
   </div>
   <div class="split-btn-container">
     <div class="split-btn">
-      <button class="view-action" onclick=window.location.href='/{{this.cookbook.id}}'>View</button>
+      <button class="view-action" onclick=window.location.href='/cookbooks/{{this.cookbook.id}}'>View</button>
       <button id="test" class="option-action">
         {{createDynamicSVG "options" height="25" width="45" class="options-svg"}}
         <div id="menu" class="popout-menu">
@@ -37,7 +37,7 @@
             <div class="seperator popout-seperator"></div>
             <a class="option" href="">Edit</a>
             <div class="seperator popout-seperator"></div>
-            <form action="/{{this.cookbook.id}}" method="DELETE">
+            <form action='/cookbooks/{{this.cookbook.id}}/delete' method="POST">
               <a class="option" onclick="this.parentNode.submit()" type="submit">Delete</a>
             </form> 
           </span>
