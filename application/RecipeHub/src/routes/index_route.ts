@@ -14,7 +14,7 @@ router.get("/registration", setIsLogged, IndexController.registration);
 //new additions
 router.get("/mycookbooks", setIsLogged, CookbookController.getCookbooksByUser, IndexController.myCookbooks);
 router.get("/cookbook", IndexController.cookbook); //Don't know if this will be used
-router.get("/createCookbook", setIsLogged, IndexController.createCookbook); //Protected
+router.get("/createCookbook", getAuth,setIsLogged, IndexController.createCookbook); //Protected
 router.get("/recipe", IndexController.recipe); //Don't know if this will be used
 router.get("/createRecipe", setIsLogged, IndexController.createRecipe);
 router.get("/bookmarks", setIsLogged, IndexController.bookmarks); //Protected
