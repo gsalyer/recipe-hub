@@ -7,7 +7,7 @@
     bookmark status : <>
 
 --}}
-{{log this}}
+{{!-- {{log this}} --}}
 {{! Card }}
 <div id="" class="card">
   {{! Image }}
@@ -23,9 +23,9 @@
     </div>
     {{! Seperator Line }}
     <div class="seperator"></div>
-    <div class="card-text">
+    {{!-- <div class="card-text">
       {{this.recipe.description}}
-    </div>
+    </div> --}}
   </div>
   <div class="split-btn-container">
     <div class="split-btn">
@@ -39,7 +39,9 @@
             <a class="option" href="">Edit</a>
             <div class="seperator popout-seperator"></div>
             <form action="/{{this.recipe.id}}" method="DELETE">
-              <button class="option" style="color: red;" type="submit">Delete</button>
+              <a class="option" onclick="this.parentNode.submit()" type="submit">Delete</a>
+              {{!-- Do not use the below tag, it breaks the flex items in the flex container for some reason --}}
+              {{!-- <button class="option" style="color: red;" type="submit">Delete</button> --}}
             </form>
           </span>
         </div>
