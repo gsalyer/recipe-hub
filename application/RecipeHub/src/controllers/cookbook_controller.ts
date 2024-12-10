@@ -380,6 +380,12 @@ export const EditCookbookSubmit = async (
       data.private = true;
     }
 
+    if (req.file !== undefined) {
+      const {file : {path},} = req;
+      data.thumbnail = path;
+      data.thumbnail = data.thumbnail.replace("src\\public\\","\\");
+    }
+
 
     await CookbookService.cookbookEdit(+id, data);
 
