@@ -229,10 +229,10 @@ export const collaborators = async (cookbookID: number): Promise<UserToCookbook[
 //Cookbook edits
 
 //Edit Name
-export const cookbookNameEdit = async (cookbookID: number, newName: string): Promise<void> => {
+export const cookbookEdit = async (cookbookID: number, data: CookbookCreateData): Promise<void> => {
   try {
 
-    await repository.update(cookbookID, {name: newName})
+    await repository.update(cookbookID, data);
 
     
   } catch (error) {

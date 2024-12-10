@@ -342,47 +342,49 @@ export const EditCookbook = async (
   next: NextFunction,
 ): Promise<void> => {
   try {
-    
+    const {
+      params: { id },
+    } = req;
+
+    const cookbook = await CookbookService.getByID(+id);
+
+    res.locals.cookbook = cookbook;
 
 
-    const data: CookbookAllData = req.body as CookbookAllData;
+    res.render("editCookbook", {css: ["styles.css"]});
 
-    if (req.file !== undefined) {
-      const {file : {path},} = req;
-      data.thumbnail = path;
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const EditCookbookSubmit = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> => {
+  try {
+
+    const {
+      params: { id },
+    } = req;
+
+    const data: CookbookCreateData = req.body as CookbookCreateData;
+
+    console.log("Start of the controller");
+    console.log(req.body);
+
+    if(req.body.private === "on"){
+      data.private = false;
+    }else{
+      data.private = true;
     }
-    
-    //Get the cookbook ID from the front end
-    //Get the User ID from sessions
 
-    console.log(data.name)
-    const userID = 4;
-    const cookbookID = 5;
 
-    //Check if the user is a contributor
-    const hasPermission = await CookbookService.permission(userID, cookbookID);
+    await CookbookService.cookbookEdit(+id, data);
 
-    if(!hasPermission){
-      console.log("User doesnt have permission to edit cookbook");
-      next();
-    }
+    res.redirect("/mycookbooks")
 
-    //Calling the edit function
-    if(data.name !== null){
-      await CookbookService.cookbookNameEdit(cookbookID, data.name)
-      console.log("Succesfully changed names");
-
-    }
-
-    if(data.description !== null){
-      await CookbookService.cookbookDescriptionEdit(cookbookID, data.description)
-      console.log("Succesfully changed description")
-    }
-
-    if(data.thumbnail !== null){
-      await CookbookService.cookbookThumbnailEdit(cookbookID, data.thumbnail)
-      console.log("Succesfully changed thumbnail")
-    }
 
   } catch (err) {
     next(err);

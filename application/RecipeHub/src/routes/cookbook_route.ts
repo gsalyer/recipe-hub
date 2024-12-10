@@ -37,6 +37,11 @@ router.get("/public",CookbookController.getallPublicCookbooks);
 
 router.get("/:id(\\d+)", CookbookController.getRecipesFromCookbook);
 
+router.get("/:id(\\d+)/edit", CookbookController.EditCookbook);
+
+router.post("/:id(\\d+)/edit", upload.single("thumbnail"), CookbookController.EditCookbookSubmit);
+
+
 router.post("/create", upload.single("thumbnail"), CookbookController.createCookbook);
 
 router.post("/:id(\\d+)/delete", CookbookController.deleteCookbook);
