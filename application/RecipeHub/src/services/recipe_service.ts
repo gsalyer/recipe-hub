@@ -5,8 +5,13 @@ import type { RecipeCreateData } from "@interfaces/recipe_interface";
 import { Like } from "typeorm";
 import { getByID as getUserByID} from "./user_service";
 import { User } from "@entities/user_entity";
+import { RecipeToTag } from "@entities/recipetotag_entity";
+import { recipe } from "@controllers/index_controller";
+import { Ingredient } from "@entities/ingredient_entity";
 
 const repository = AppDataSource.getRepository(Recipe);
+const recipeTagRepo = AppDataSource.getRepository(RecipeToTag);
+const ingredientRepo = AppDataSource.getRepository(Ingredient);
 
 export function calculateAverageRating(reviews: Review[]): number {
   let sum = 0;
@@ -60,30 +65,59 @@ export const search = async (searchStr: string): Promise<Recipe[]> => {
   return recipes;
 };
 
-export const create = async (data: RecipeCreateData, userid : number): Promise<Recipe> => {
-  let recipe: Recipe = repository.create(data);
-  recipe.date = new Date(); //always hardcoded as Date.now()
-  recipe.starRating = 0; //always 0
-  //RecipeCreateData doesn't have user information, but session does.
-  //For now we hardcode the ID, but we still need to grab the User Entity.
-  //FIXME: grab userID from session.
-
-  await getUserByID(userid).then((value) => {
-    if(value instanceof User){
-      recipe.user = value;
+export const searchByTag = async (searchStr: string): Promise<Recipe[]> => {
+  const recipesToTags: RecipeToTag[] = await recipeTagRepo.find({
+    relations : {
+      tag: true,
+      recipe: true
+    },
+    where : {
+      tag : {
+        tag : Like(`%${searchStr}`)
+      }
     }
-    else{
-      //error couldn't find user
-      console.log("Couldn't find the user");
-    }
-  }) //the userID should be fetched from the session
-  // console.log()
-  console.log(recipe);
-  recipe = await repository.save(recipe);
+  })
 
-  console.log(`Recipe has been saved with id: ${recipe.id}`);
-  return recipe;
-};
+  //console.log(recipesToTags);
+
+  const recipes : Recipe[] = [];
+
+  for (const element of recipesToTags) {
+    recipes.push(element.recipe);
+  }
+
+  return recipes;
+}
+
+export const searchByIngredient = async (searchStr: string): Promise<Recipe[]> => {
+  const ingredientsToRecipe : Ingredient[] = await ingredientRepo.find({
+    relations: {
+      recipe : true
+    },
+    where : {
+      name : Like(`%${searchStr}%`)
+    }
+  })
+
+  const recipes: Recipe[] = [];
+
+  for (const element of ingredientsToRecipe){
+    recipes.push(element.recipe);
+  }
+
+  return recipes;
+}
+
+export const searchByDifficulty = async (searchStr: string): Promise<Recipe[]> => {
+  const recipes: Recipe[] = await repository.find({
+    where: {
+      difficultyRating : Like(`%${searchStr}%`)
+    }
+  })
+
+  return recipes;
+}
+
 
 export const deleteRecipe = async (id: number): Promise<boolean> => {
   const result = await repository.delete(id);

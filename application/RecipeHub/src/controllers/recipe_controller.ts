@@ -94,7 +94,7 @@ export const searchRecipes = async (
   try {
     console.log("Enter SearchRecipes");
     let {
-      query: { q, sort },
+      query: { q, tag, ingredient, difficultyRating, sort },
     } = req;
     console.log(req.query);
     if (typeof q !== "string") {
@@ -105,11 +105,36 @@ export const searchRecipes = async (
     q = q.trim();
     console.log(q);
 
-    const recipes: Recipe[] = await RecipeService.search(q);
+
+    // Various Search Options
+    let recipes: Recipe[] = await RecipeService.search(q);
+    if(tag !== undefined){
+      console.log("searching by tag");
+      recipes = recipes.concat(await RecipeService.searchByTag(q));
+    }
+    if(ingredient !== undefined){
+      recipes = recipes.concat(await RecipeService.searchByIngredient(q));
+    }
+    if(difficultyRating !== undefined){
+      recipes = recipes.concat(await RecipeService.searchByDifficulty(q));
+    }
+
+    //Removes duplicate recipes by id
+    recipes = recipes.filter((recipe, index, array) =>
+      array.findIndex(item => JSON.stringify(item.id) === JSON.stringify(recipe.id)) === index
+    );
+
+    //Sort by star rating
+    if(sort !== undefined){
+      recipes.sort(sortDesc)
+    }
+
+    console.log(recipes)
     const cookbooks: Cookbook[] = await CookbookService.search(q);
 
     res.locals.recipes = sort === "desc" ? recipes.sort(sortDesc) : recipes;
     res.locals.cookbooks = cookbooks;
+    res.locals.query = q;
     console.log("Recipes");
     console.log(res.locals.recipes);
     console.log("Cookbooks");
