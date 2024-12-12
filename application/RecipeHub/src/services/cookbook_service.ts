@@ -140,7 +140,7 @@ export const removeRecipe = async (id: number): Promise<void> => {
 export const search = async (searchStr: string): Promise<Cookbook[]> => {
   try {
     const cookbook: Cookbook[] = await repository.find({
-      where: { name: Like(`%${searchStr}%`) },
+      where: { name: Like(`%${searchStr}%`), private: false },
       relations: ['user'], 
     });
 

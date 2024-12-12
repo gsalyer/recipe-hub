@@ -1,4 +1,4 @@
-import { Cookbook } from "@entities/cookbook_entity";
+import { Cookbook, Cookbook } from "@entities/cookbook_entity";
 import type { User } from "@entities/user_entity";
 import type {
   CookbookAllData,
@@ -21,9 +21,9 @@ export const createCookbook = async (
   const data: CookbookCreateData = req.body as CookbookCreateData;
 
   if(req.body.private === "on"){
-    data.private = false;
-  }else{
     data.private = true;
+  }else{
+    data.private = false;
   }
   //Get the userID from the req.session.userID
   const user: UserData = await UserService.getByID(req.session.userId);
@@ -370,20 +370,23 @@ export const EditCookbookSubmit = async (
     } = req;
 
     const data: CookbookCreateData = req.body as CookbookCreateData;
+    const cookbook: Cookbook = await CookbookService.getByID(+id);
 
     console.log("Start of the controller");
     console.log(req.body);
 
     if(req.body.private === "on"){
-      data.private = false;
-    }else{
       data.private = true;
+    }else{
+      data.private = false;
     }
 
     if (req.file !== undefined) {
       const {file : {path},} = req;
       data.thumbnail = path;
       data.thumbnail = data.thumbnail.replace("src\\public\\","\\");
+    }else{
+      data.thumbnail = cookbook.thumbnail;
     }
 
 
