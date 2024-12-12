@@ -141,6 +141,30 @@ export const isOwner = async (userId : number, recipeId : number): Promise<boole
   }
 }
 
+export const create = async (data: RecipeCreateData, userid : number): Promise<Recipe> => {
+  let recipe: Recipe = repository.create(data);
+  recipe.date = new Date(); //always hardcoded as Date.now()
+  recipe.starRating = 0; //always 0
+  //RecipeCreateData doesn't have user information, but session does.
+  //For now we hardcode the ID, but we still need to grab the User Entity.
+  //FIXME: grab userID from session.
+
+  await getUserByID(userid).then((value) => {
+    if(value instanceof User){
+      recipe.user = value;
+    }
+    else{
+      //error couldn't find user
+      console.log("Couldn't find the user");
+    }
+  }) //the userID should be fetched from the session
+  // console.log()
+  console.log(recipe);
+  recipe = await repository.save(recipe);
+
+  console.log(`Recipe has been saved with id: ${recipe.id}`);
+  return recipe;
+};
 
 export const deleteRecipe = async (id: number): Promise<boolean> => {
   const result = await repository.delete(id);
