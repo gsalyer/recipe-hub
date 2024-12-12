@@ -179,10 +179,38 @@
         <!-- Main Content Area -->
         <div class="main-content">
             <h2>Your Bookmarks</h2>
-            <div>
-                 {{> recipecontainer}}
-            </div>
+            <div class="card-container">
+        {{!-- Card --}}
+        {{#each this.recipes}}
+            {{>bookmarkrecipecard}}
+        {{/each}}
 
+        {{!-- <form id="newbtn" class="new-card" method="GET" action="/createRecipe?cookbook_id={{this.rtc.cookbook.id}}" enctype="application/x-www-form-urlencoded">
+            <button type="submit" class="new-card">
+            <input type="hidden" name="cookbook_id" value="{{this.rtc.cookbook.id}}">
+            <svg width="350" height="405">
+                <rect x="0" y="0" width="350" height="405" 
+                    fill="none" 
+                    stroke="black" 
+                    stroke-width="4" 
+                    stroke-dasharray="6, 6" />
+                {{!-- Vert line --}}
+                <line x1="80" y1="177" x2="80" y2="227" 
+                    stroke="black" stroke-width="2" />
+                {{!-- Hor line --}}
+                <line x1="55" y1="202" x2="105" y2="202" 
+                    stroke="black" stroke-width="2" />
+                <text x="195" y="202" 
+                    font-size="16" 
+                    text-anchor="middle" 
+                    dominant-baseline="middle">
+                    New Recipe
+                </text>
+            </svg>
+            </button>
+        </form>  --}}
+            </div>
+        </div>
             {{!-- <!-- Pagination -->
             <nav aria-label="Page navigation">
                 <ul class="pagination">
@@ -190,9 +218,9 @@
                     <li><a class="page-link" href="#">2</a></li>
                     <li><a class="page-link" href="#">3</a></li>
                     <li><a class="page-link" href="#">...</a></li> --}}
-                </ul>
-            </nav>
-        </div>
+                {{!-- </ul>
+            </nav> --}}
     </div>
+</main>
 
 

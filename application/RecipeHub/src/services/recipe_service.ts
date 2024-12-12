@@ -118,6 +118,29 @@ export const searchByDifficulty = async (searchStr: string): Promise<Recipe[]> =
   return recipes;
 }
 
+//Checks to see if the given recipe belongs to a user
+export const isOwner = async (userId : number, recipeId : number): Promise<boolean> => {
+  const recipe = await repository.findOne({
+    relations : {
+      user : true
+    },
+    where : {
+      id : recipeId
+    }
+  })
+
+  if(recipe === null){
+    return false;
+  }
+  
+  if(recipe.user.id === userId){
+    return true;
+  }
+  else{
+    return false;
+  }
+}
+
 
 export const deleteRecipe = async (id: number): Promise<boolean> => {
   const result = await repository.delete(id);

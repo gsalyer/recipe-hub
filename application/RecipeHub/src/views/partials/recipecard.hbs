@@ -29,7 +29,7 @@
   </div>
   <div class="split-btn-container">
     <div class="split-btn">
-      <button class="view-action" onclick=window.location.href='/{{this.recipe.id}}'>View</button>
+      <button class="view-action" onclick=window.location.href='/recipes/{{this.recipe.id}}'>View</button>
       <button id="test" class="option-action">
         {{createDynamicSVG "options" height="25" width="45" class="options-svg"}}
         <div id="menu" class="popout-menu">
@@ -38,7 +38,8 @@
             <div class="seperator popout-seperator"></div>
             <a class="option" href="">Edit</a>
             <div class="seperator popout-seperator"></div>
-            <form action="/{{this.recipe.id}}" method="DELETE">
+            <form action="/recipes/delete" method="POST">
+              <input type="hidden" name="id" value="{{this.recipe.id}}">
               <a class="option" onclick="this.parentNode.submit()" type="submit">Delete</a>
               {{!-- Do not use the below tag, it breaks the flex items in the flex container for some reason --}}
               {{!-- <button class="option" style="color: red;" type="submit">Delete</button> --}}

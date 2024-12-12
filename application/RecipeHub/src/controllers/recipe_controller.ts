@@ -304,9 +304,23 @@ export const createRecipe = async (
 export const deleteRecipe = async (req: Request, res: Response, next : NextFunction) : Promise<void> => {
   const data = req.body as RecipeData;
   try {
-    const result = await RecipeService.deleteRecipe(data.id);
-    console.log(result);
-    res.sendStatus(HTTP_CONST.HTTP_STATUS_OK);
+
+    //need to make sure user has access to delete the recipe
+    const userId : number | undefined = req.session.userId;
+    if(userId === undefined){
+      throw new HttpError(HTTP_CONST.HTTP_STATUS_BAD_REQUEST);
+    }
+    const isOwner = await RecipeService.isOwner(userId, data.id)
+
+
+    if(isOwner){
+      const result = await RecipeService.deleteRecipe(data.id);
+      console.log(result);
+    }
+    else{
+      console.log(isOwner);
+    }
+    res.redirect('/mycookbooks');
   } catch (err) {
     next(err)
   }
