@@ -1,0 +1,22 @@
+<script src="/Scripts/createRecipe.js"></script>
+
+<div id="createCookbookForm" class="centered-form">
+    <div class="form-container">
+        <h2 class="form-title">Collaboration</h2>
+        <form method="POST" action="/cookbooks/{{cookbook.id}}/collaborate">
+            <label for="contributors" class="form-label">Contributors</label>
+            <div id="contributors-container">
+                <div class="dynamic-input">
+                    <input type="text" name="username" class="form-input" placeholder="Enter Username">
+                </div>
+            </div>
+
+
+           
+            <button type="submit" class="form-button">Share Cookbook</button>
+        </form>
+        <div class="footer-link">
+            <a href="/mycookbooks">Return to Cookbooks</a>
+        </div>
+    </div>
+</div>
