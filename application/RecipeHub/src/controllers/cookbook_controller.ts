@@ -41,17 +41,14 @@ export const createCookbook = async (
 
     const contributors = req.body.contributors;
 
-    
-
-    for(const i of contributors){
-      let username = await UserService.getByUsername(i);
-      await CookbookService.addCollaborator(username,cookbook);
-
+    if(contributors){
+      for(const i of contributors){
+        let username = await UserService.getByUsername(i);
+        await CookbookService.addCollaborator(username,cookbook);
+  
+      }
     }
 
-    
-
-    
     res.redirect("/myCookbooks");
   } catch (err) {
     next(err);
