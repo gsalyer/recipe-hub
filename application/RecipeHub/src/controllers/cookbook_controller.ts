@@ -69,7 +69,7 @@ export const getCookbooksByUser = async (
     const userID = 1;
 
     if(!req.session.userId){
-      next;
+      next();
     }
     const myCookbooks = await CookbookService.getByUser(req.session.userId);
 
