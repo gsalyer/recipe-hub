@@ -69,7 +69,7 @@ export const getCookbooksByUser = async (
     const userID = 1;
 
     if(!req.session.userId){
-      next();
+      next;
     }
     const myCookbooks = await CookbookService.getByUser(req.session.userId);
 
@@ -104,7 +104,7 @@ export const deleteCookbook = async (
     console.log(isOwner);
 
     if (!isOwner) {
-        next();
+        next;
     }
 
     await CookbookService.deleteCookbook(+id);
@@ -298,15 +298,15 @@ export const addCollaborator = async (
     console.log(username);
 
     if(!username){
-      res.redirect("/myCookbooks");
-      next();
+      res.redirect("/mycookbooks");
+      next;
     }
     //Check if the username exists
     const user: User | null = await UserService.getByUsername(username);
 
     if(user === null){
-      res.redirect("/myCookbooks");
-      next();
+      res.redirect("/mycookbooks");
+      next;
     }
 
     //Add as a contributor
