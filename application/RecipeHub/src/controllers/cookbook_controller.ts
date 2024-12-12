@@ -41,17 +41,14 @@ export const createCookbook = async (
 
     const contributors = req.body.contributors;
 
-    
-
-    for(const i of contributors){
-      let username = await UserService.getByUsername(i);
-      await CookbookService.addCollaborator(username,cookbook);
-
+    if(contributors){
+      for(const i of contributors){
+        let username = await UserService.getByUsername(i);
+        await CookbookService.addCollaborator(username,cookbook);
+  
+      }
     }
 
-    
-
-    
     res.redirect("/myCookbooks");
   } catch (err) {
     next(err);
@@ -72,7 +69,7 @@ export const getCookbooksByUser = async (
     const userID = 1;
 
     if(!req.session.userId){
-      next();
+      next;
     }
     const myCookbooks = await CookbookService.getByUser(req.session.userId);
 
@@ -107,7 +104,7 @@ export const deleteCookbook = async (
     console.log(isOwner);
 
     if (!isOwner) {
-        next();
+        next;
     }
 
     await CookbookService.deleteCookbook(+id);
@@ -293,42 +290,63 @@ export const addCollaborator = async (
 ): Promise<void> => {
   try {
 
-    //We get the cookbook ID from the routes
-    //We get the user from sessions
-    //We get the username from the body
+    const {
+      params: { id },
+    } = req;
 
-    const userID = 2;
-    const cookbookID = 2;
+    const username = req.body.username;
+    console.log(username);
 
-    const username = "keyroguepuma";
-
-
-    //Check if the User is the owner
-    const isOWner = await CookbookService.cookbookOwner(userID,cookbookID);
-
-    if(!isOWner){
-      res.sendStatus(HTTP_CONST.HTTP_STATUS_NOT_ACCEPTABLE).send("Not owner")
-      console.log("not owner")
-      next();
+    if(!username){
+      res.redirect("/mycookbooks");
+      next;
     }
-
     //Check if the username exists
     const user: User | null = await UserService.getByUsername(username);
 
     if(user === null){
-      res.sendStatus(HTTP_CONST.HTTP_STATUS_NOT_ACCEPTABLE)
-      console.log("Username doesnt exist")
-      next();
+      res.redirect("/mycookbooks");
+      next;
     }
 
     //Add as a contributor
-    const cookbook: Cookbook | null = await CookbookService.getByID(cookbookID);
+    const cookbook: Cookbook | null = await CookbookService.getByID(+id);
 
     await CookbookService.addCollaborator(user,cookbook);
 
     console.log("Succesfully added new user");
 
+    res.redirect("/mycookbooks")
 
+
+
+  } catch (err) {
+    next(err);
+  }
+};
+export const collaboration = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> => {
+  try {
+
+    const {
+      params: { id },
+    } = req;
+
+    const cookbook = await CookbookService.getByID(+id);
+    const users = await CookbookService.collaborators(+id);
+
+    res.locals.cookbook = cookbook;
+    res.locals.users = users;
+
+    console.log(users);
+
+
+    
+
+    res.render("collaboration", {css: ["styles.css"]});
 
   } catch (err) {
     next(err);
