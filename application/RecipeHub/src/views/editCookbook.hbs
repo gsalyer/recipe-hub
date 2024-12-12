@@ -1,0 +1,24 @@
+<script src="/Scripts/createRecipe.js"></script>
+<div id="createCookbookForm" class="centered-form">
+    <div class="form-container">
+        <h2 class="form-title">Edit Cookbook</h2>
+        <form method="POST" action="/cookbooks/{{cookbook.id}}/edit"enctype="multipart/form-data">
+            <label for="title" class="form-label">Title</label>
+            <input type="text" id="title" name="name" class="form-input" value="{{cookbook.name}}">
+
+            <label for="description" class="form-label">Description</label>
+            <input type="text" id="description" name="description" class="form-input" value="{{cookbook.description}}">
+
+            <label for="isPrivate" class="form-label">Private?</label>
+            <input type="checkbox" id="isPrivate" name="private" {{#if cookbook.private}}checked{{/if}}>
+
+            <label for="thumbnail" class="form-label">Upload Thumbnail</label>
+            <input type="file" id="thumbnail" name="thumbnail" class="form-input" accept="image/*">
+
+            <button type="submit" class="form-button">Edit Cookbook</button>
+        </form>
+        <div class="footer-link">
+            <a href="/mycookbooks">Return to Cookbooks</a>
+        </div>
+    </div>
+</div>

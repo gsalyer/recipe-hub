@@ -1,0 +1,54 @@
+{{!-- REQUIRED LOCALS INFORMATION (Format - attribute : name in locals)
+    Cookbook title : <name>
+    Cookbook author: <user.username>
+    Cookbook thumbnail : <thumbnail>
+    Cookbook description : <description>
+    Cookbook ID (hidden - used for del/view): <id>
+    bookmark status : <>
+
+--}}
+{{!-- {{log this}} --}}
+{{! Card }}
+<div id="" class="card">
+  {{! Image }}
+  <img class="thumbnail" src="{{this.thumbnail}}" alt="" />
+  {{! Card title & Author }}
+  <div class="text-container">
+    <div class="card-title">
+      <span class="cb-title">
+        {{this.name}}
+      </span>
+      {{! Will navigate to user profile }}
+      <a href="#" class="cb-author">Not Available</a>
+    </div>
+    {{! Seperator Line }}
+    <div class="seperator"></div>
+    {{!-- <div class="card-text">
+      {{this.recipe.description}}
+    </div> --}}
+  </div>
+  <div class="split-btn-container">
+    <div class="split-btn">
+      <button class="view-action" onclick=window.location.href='/recipes/{{this.id}}'>View</button>
+      <button id="test" class="option-action">
+        {{createDynamicSVG "options" height="25" width="45" class="options-svg"}}
+        <div id="menu" class="popout-menu">
+          <span class="content">
+            <a class="option" href="">Bookmark</a>
+            <div class="seperator popout-seperator"></div>
+            <a class="option" href="">Edit</a>
+            <div class="seperator popout-seperator"></div>
+            <form action="/recipes/delete" method="POST">
+              <input type="hidden" name="id" value="{{this.recipe.id}}">
+              <a class="option" onclick="this.parentNode.submit()" type="submit">Delete</a>
+              {{!-- Do not use the below tag, it breaks the flex items in the flex container for some reason --}}
+              {{!-- <button class="option" style="color: red;" type="submit">Delete</button> --}}
+            </form>
+          </span>
+        </div>
+
+      </button>
+    </div>
+  </div>
+  {{! Card Button }}
+</div>

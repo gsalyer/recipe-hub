@@ -1,5 +1,10 @@
 import type { NextFunction, Request, Response } from "express";
 import * as RecipeService from "@services/recipe_service"
+import * as BookmarkService from "@services/bookmark_service";
+import { getUserByID } from "./user_controller";
+import { getByID } from "@services/user_service";
+import { Recipe } from "@entities/recipe_entity";
+import { HttpError } from "@utils/http_error";
 
 export const index = async (
   req: Request,
@@ -55,8 +60,29 @@ export const myCookbooks = (req: Request, res: Response, next: NextFunction): vo
   }
 };
 
-export const bookmarks = (req: Request, res: Response, next: NextFunction): void => {
+export const bookmarks = async (req: Request, res: Response, next: NextFunction): void => {
   try {
+
+    const userId : number | undefined = req.session.userId
+    if(userId === undefined){
+      console.log('incorrect user');
+      throw new Error();
+    }
+
+    const user = await getByID(userId);
+    let recipes : Recipe[] = []
+    if(user !== null){
+      recipes = await BookmarkService.getAllBookmarkedRecipesFromUser(user);
+    }
+
+    //Removes duplicate recipes by id
+    recipes = recipes.filter((recipe, index, array) =>
+      array.findIndex(item => JSON.stringify(item.id) === JSON.stringify(recipe.id)) === index
+    );
+
+    console.log(recipes);
+    res.locals.recipes = recipes;
+
     res.render("bookmarks", { title: "Recipe Hub" ,css: ["styles.css"]});
   } catch (err) {
     next(err);

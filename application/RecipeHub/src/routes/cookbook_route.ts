@@ -37,20 +37,23 @@ router.get("/public",CookbookController.getallPublicCookbooks);
 
 router.get("/:id(\\d+)", CookbookController.getRecipesFromCookbook);
 
+router.get("/:id(\\d+)/edit", CookbookController.EditCookbook);
+
+router.post("/:id(\\d+)/edit", upload.single("thumbnail"), CookbookController.EditCookbookSubmit);
+
+
 router.post("/create", upload.single("thumbnail"), CookbookController.createCookbook);
 
 router.post("/:id(\\d+)/delete", CookbookController.deleteCookbook);
 
 
-router.post("/remove", CookbookController.removeExistingRecipe);
+router.get("/:id(\\d+)/collaboration", CookbookController.collaboration);
+
+router.post("/:id(\\d+)/collaborate", CookbookController.addCollaborator);
 
 
 
-router.post("/addCollaborator", CookbookController.addCollaborator);
 
 router.post("/removeCollaborator", CookbookController.removeCollaborator);
 
-//edit routes
-router.post("/setVisibility", CookbookController.setVisibility);
 
-router.put("/edit", upload.single("thumbnail"), CookbookController.EditCookbook);

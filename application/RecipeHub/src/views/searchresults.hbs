@@ -135,46 +135,68 @@
         height: 50px;
         overflow-y: auto;
     }
+
+    /*Sidebar Filter Styling*/
+    .sidebar {
+        background-color: #fffde4;
+        color: black;
+    }
+
+
 </style>
 
 <main>
     <div class="container">
         <!-- Sidebar -->
-        {{!-- <div class="sidebar">
-            <div class="list-group">
-                <h4 class="list-group-item">Category</h4>
-
+        <div class="sidebar">
+            <form method="GET" action="/recipes/search" enctype="application/x-www-form-urlencoded">
+                <h4 class="list-group-item">Search by</h4>
+                <input type="hidden" name='q' value="{{this.query}}">
+                <input type="checkbox" name="tag" value="">
+                <label for="tag">Tag</label>
+                <br>
+                <input type="checkbox" name="ingredient" value="">
+                <label for="ingredient">Ingredient</label>
+                <br>
+                <input type="checkbox" name="difficultyRating" value="">
+                <label for="difficultyRating">Difficulty Rating</label>
+                <br>
+                <h4>Sort By</h4>
+                <input type="checkbox" name="sort" value="starRating">
+                <label for="sort">Star Rating</label>
+                <br>
+                <button type="submit">Apply</button>
+            </form>
                 <!-- Popular Category Dropdown -->
-                <div class="list-group-item">
+                {{!-- <div class="list-group-item">
                     <label for="popularDropdown">Popular</label>
                     <select class="form-control" id="filter-rating">
                         <option value="4stars">4 stars and above</option>
                         <option value="subcat2">Subcat 2</option>
                         <option value="subcat3">Subcat 3</option>
                     </select>
-                </div>
+                </div> --}}
 
                 <!-- Diet Category Dropdown -->
-                <div class="list-group-item">
+                {{!-- <div class="list-group-item">
                     <label for="dietDropdown">Diet</label>
                     <select class="form-control" id="dietDropdown">
                         <option value="subcat1">Subcat 1</option>
                         <option value="subcat2">Subcat 2</option>
                         <option value="subcat3">Subcat 3</option>
                     </select>
-                </div>
+                </div> --}}
 
                 <!-- Cuisine Category Dropdown -->
-                <div class="list-group-item">
+                {{!-- <div class="list-group-item">
                     <label for="cuisineDropdown">Cuisine</label>
                     <select class="form-control" id="cuisineDropdown">
                         <option value="subcat1">Subcat 1</option>
                         <option value="subcat2">Subcat 2</option>
                         <option value="subcat3">Subcat 3</option>
                     </select>
-                </div>
-            </div>
-        </div> --}}
+                </div> --}} 
+        </div>
 
         <!-- Main Content Area -->
         <div class="main-content">

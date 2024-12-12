@@ -140,7 +140,7 @@ export const removeRecipe = async (id: number): Promise<void> => {
 export const search = async (searchStr: string): Promise<Cookbook[]> => {
   try {
     const cookbook: Cookbook[] = await repository.find({
-      where: { name: Like(`%${searchStr}%`) },
+      where: { name: Like(`%${searchStr}%`), private: false },
       relations: ['user'], 
     });
 
@@ -229,10 +229,10 @@ export const collaborators = async (cookbookID: number): Promise<UserToCookbook[
 //Cookbook edits
 
 //Edit Name
-export const cookbookNameEdit = async (cookbookID: number, newName: string): Promise<void> => {
+export const cookbookEdit = async (cookbookID: number, data: CookbookCreateData): Promise<void> => {
   try {
 
-    await repository.update(cookbookID, {name: newName})
+    await repository.update(cookbookID, data);
 
     
   } catch (error) {

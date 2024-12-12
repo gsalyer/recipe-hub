@@ -5,8 +5,13 @@ import type { RecipeCreateData } from "@interfaces/recipe_interface";
 import { Like } from "typeorm";
 import { getByID as getUserByID} from "./user_service";
 import { User } from "@entities/user_entity";
+import { RecipeToTag } from "@entities/recipetotag_entity";
+import { recipe } from "@controllers/index_controller";
+import { Ingredient } from "@entities/ingredient_entity";
 
 const repository = AppDataSource.getRepository(Recipe);
+const recipeTagRepo = AppDataSource.getRepository(RecipeToTag);
+const ingredientRepo = AppDataSource.getRepository(Ingredient);
 
 export function calculateAverageRating(reviews: Review[]): number {
   let sum = 0;
@@ -59,6 +64,82 @@ export const search = async (searchStr: string): Promise<Recipe[]> => {
   console.log(recipes);
   return recipes;
 };
+
+export const searchByTag = async (searchStr: string): Promise<Recipe[]> => {
+  const recipesToTags: RecipeToTag[] = await recipeTagRepo.find({
+    relations : {
+      tag: true,
+      recipe: true
+    },
+    where : {
+      tag : {
+        tag : Like(`%${searchStr}`)
+      }
+    }
+  })
+
+  //console.log(recipesToTags);
+
+  const recipes : Recipe[] = [];
+
+  for (const element of recipesToTags) {
+    recipes.push(element.recipe);
+  }
+
+  return recipes;
+}
+
+export const searchByIngredient = async (searchStr: string): Promise<Recipe[]> => {
+  const ingredientsToRecipe : Ingredient[] = await ingredientRepo.find({
+    relations: {
+      recipe : true
+    },
+    where : {
+      name : Like(`%${searchStr}%`)
+    }
+  })
+
+  const recipes: Recipe[] = [];
+
+  for (const element of ingredientsToRecipe){
+    recipes.push(element.recipe);
+  }
+
+  return recipes;
+}
+
+export const searchByDifficulty = async (searchStr: string): Promise<Recipe[]> => {
+  const recipes: Recipe[] = await repository.find({
+    where: {
+      difficultyRating : Like(`%${searchStr}%`)
+    }
+  })
+
+  return recipes;
+}
+
+//Checks to see if the given recipe belongs to a user
+export const isOwner = async (userId : number, recipeId : number): Promise<boolean> => {
+  const recipe = await repository.findOne({
+    relations : {
+      user : true
+    },
+    where : {
+      id : recipeId
+    }
+  })
+
+  if(recipe === null){
+    return false;
+  }
+  
+  if(recipe.user.id === userId){
+    return true;
+  }
+  else{
+    return false;
+  }
+}
 
 export const create = async (data: RecipeCreateData, userid : number): Promise<Recipe> => {
   let recipe: Recipe = repository.create(data);

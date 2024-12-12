@@ -43,7 +43,7 @@ router.get("/search", setIsLogged, RecipeController.searchRecipes);
  * thumbnail : image
  */
 router.post("/create", /*validateBody,*/ upload.fields([{name: 'instructionsImage'} ,{name: 'thumbnail'}]), RecipeController.createRecipe);
-router.get("/delete", RecipeController.deleteRecipe);
+router.post("/delete", RecipeController.deleteRecipe);
 router.post("/review", /*validateBody,*/ RecipeController.reviewRecipe); // TODO: Proper reviews
 
 
